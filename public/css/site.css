@@ -168,6 +168,37 @@ legend,.f>span{font-weight:600;margin-bottom:10px;display:block;padding:0}
 .done h3{font-size:clamp(1.7rem,3vw,2.5rem)}
 .done .again{border:0;background:none;text-decoration:underline;text-underline-offset:.3em;cursor:pointer;padding:12px 0}
 
+/* articles */
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px)}
+.head-row .head{margin:0}
+.all{font-weight:600;color:var(--accent);padding:10px 0;text-underline-offset:.35em}
+.arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.arts li{position:relative}
+.arts img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);margin-bottom:18px}
+.arts h3{line-height:1.45}
+.arts h3 a{text-decoration:none}.arts h3 a::after{content:"";position:absolute;inset:0}
+.arts li:hover h3 a{text-decoration:underline;text-underline-offset:.3em}
+.arts p{color:var(--mute);margin-top:8px}
+.a-top{padding-top:150px;padding-bottom:clamp(44px,6vw,80px)}
+.a-top h1{max-width:17em;font-size:clamp(2.1rem,4.3vw,3.9rem)}
+.a-top p{max-width:36em;margin-top:18px;font-size:1.15rem}
+.a-top .meta{display:flex;gap:24px;color:var(--mute);font-size:1rem}
+.crumb{display:flex;gap:22px;margin-bottom:20px}.crumb a{padding-block:8px;text-underline-offset:.35em}
+.a-body>.wrap{display:grid;grid-template-columns:minmax(0,40rem) minmax(200px,1fr);gap:clamp(32px,7vw,110px);align-items:start}
+.a-body .wrap>img{grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);position:sticky;top:28px}
+.prose{grid-column:1;grid-row:1;min-width:0}
+.prose h2{font-size:clamp(1.45rem,2.2vw,1.85rem);margin:2em 0 .6em}
+.prose>p,.prose li{font-size:1.12rem;line-height:1.95}html[lang=en] .prose :is(p,li){line-height:1.75}
+.prose>p+p{margin-top:1em}
+.prose>:is(ul,ol){margin-top:1em;padding-inline-start:1.4em;list-style:disc}.prose>ol{list-style:decimal}
+.prose>:is(ul,ol) li{padding-block:4px;padding-inline-start:6px}.prose li::marker{color:var(--accent);font-weight:600}
+.prose a:not(.btn){color:var(--accent);text-underline-offset:.3em}
+.tbl{overflow-x:auto;margin-block:1.6em}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl :is(th,td){text-align:start;padding:13px 14px 13px 0;border-bottom:1px solid var(--rule)}[dir=rtl] .tbl :is(th,td){padding:13px 0 13px 14px}
+.tbl thead :is(th,td){border-bottom:2px solid var(--accent)}.tbl th{font-weight:600}
+.a-cta{margin-top:56px}.prose .a-cta h2{margin:0}.a-cta p{color:var(--mute);margin:10px 0 24px}.a-cta .btn{align-self:start;margin:0}
+
 /* optional sections the dashboard can add */
 .custom{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
 .custom.solo{grid-template-columns:1fr}
@@ -228,6 +259,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;
   .lessons .note{grid-row:span 2;align-self:center}
   .lessons li p{grid-column:2}
   .teacher,.split,.two,.custom{grid-template-columns:1fr}
+  .a-top{padding-top:120px}.a-body>.wrap{grid-template-columns:minmax(0,1fr)}.a-body .wrap>img{grid-column:1;position:static;aspect-ratio:4/3}.prose{grid-row:2}
   .teacher .tall{height:300px;object-position:50% 78%}
   .soon li{grid-template-columns:72px 1fr auto;gap:0 16px}
   .soon img{width:72px;height:72px;grid-row:span 2}

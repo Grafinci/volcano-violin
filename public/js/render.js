@@ -31,16 +31,44 @@ export const sprite = () => `<svg class="sprite" aria-hidden="true" width="0" he
 
 const icon = (id, cls = '') => `<svg class="i-${id} ${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+export const slugOf = a => String(a.slug || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+export const articlesOf = c => (c.articles || []).filter(a => a.visible !== false && slugOf(a));
+
+// Small text format for articles: ## heading, - list, 1. steps, | table |, **bold**, [text](link)
+export function article(text, home = '') {
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u.startsWith('/#') ? `<a href="${home}${u.slice(1)}">${t}</a>` : safeUrl(u.replace(/&amp;/g, '&')) ? `<a href="${u}">${t}</a>` : t);
+  const out = []; let kind = '', buf = [];
+  const flush = () => {
+    if (kind === 'ul' || kind === 'ol') out.push(`<${kind}>${buf.map(x => `<li>${inl(x)}</li>`).join('')}</${kind}>`);
+    if (kind === 'tb') { const r = buf.map(x => x.replace(/^\||\|$/g, '').split('|').map(y => inl(y.trim()))); out.push(`<div class="tbl"><table><thead><tr>${r[0].map(x => x ? `<th scope="col">${x}</th>` : '<td></td>').join('')}</tr></thead><tbody>${r.slice(1).map(x => `<tr>${x.map((y, i) => i ? `<td>${y}</td>` : `<th scope="row">${y}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
+    if (kind === 'p') out.push(`<p>${buf.map(inl).join('<br>')}</p>`);
+    kind = ''; buf = [];
+  };
+  const put = (k, v) => { if (kind !== k) flush(); kind = k; buf.push(v); };
+  for (const raw of String(text || '').split('\n')) {
+    const s = raw.trim();
+    if (!s) flush(); else if (s.startsWith('## ')) { flush(); out.push(`<h2>${inl(s.slice(3))}</h2>`); }
+    else if (/^[-*] /.test(s)) put('ul', s.slice(2)); else if (/^\d+\. /.test(s)) put('ol', s.replace(/^\d+\. /, '')); else if (s.startsWith('|')) put('tb', s); else put('p', s);
+  }
+  flush(); return out.join('\n');
+}
+
+export function cards(c, lang, list, pre, blog) {
+  const T = v => esc(pick(v, lang));
+  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(s.startsWith('assets/') ? pre + s : s); return `<li>${src ? `<img src="${src}" alt="" loading="lazy" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
+}
+
+// o.main: ready HTML for another page (article), wrapped in the same header and footer. o.home: path back to the home page.
 export function renderBody(c, lang, o = {}) {
-  const pre = o.pre || '', T = v => esc(pick(v, lang)), R = v => rich(pick(v, lang)), U = k => T((c.ui || {})[k]);
+  const pre = o.pre || '', home = o.home || '', blog = home + 'blog/', T = v => esc(pick(v, lang)), R = v => rich(pick(v, lang)), U = k => T((c.ui || {})[k]);
   const src = u => { const s = safeUrl(u); return esc(s.startsWith('assets/') ? pre + s : s); };
   const S = c.settings, cur = T(S.currency);
-  const secs = (c.sections || []).filter(s => s.visible !== false);
+  const secs = (c.sections || []).filter(s => s.visible !== false && (s.type !== 'articles' || articlesOf(c).length));
   const courses = (c.courses || []).filter(x => x.visible !== false);
   const wa = esc(waLink(c, pick(S.waMessage, lang)));
   const booking = secs.find(s => s.type === 'booking');
-  const bookHref = booking ? '#' + esc(booking.id) : wa;
-  const navs = secs.filter(s => pick(s.nav, lang) && s !== booking);
+  const bookHref = booking ? home + '#' + esc(booking.id) : wa;
+  const arts = articlesOf(c), navs = secs.filter(s => pick(s.nav, lang) && s !== booking && (s.type !== 'articles' || arts.length));
   const other = lang === 'ar' ? 'en' : 'ar';
   const otherHref = o.otherHref || (lang === 'ar' ? 'en/' : '../');
   const img = (s, cls = '', eager = false) => src(s.image) ? `<img class="${cls}" src="${src(s.image)}" alt="${T(s.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${s.image === 'assets/hero.webp' ? ` srcset="${pre}assets/hero-640.webp 640w, ${pre}assets/hero.webp 1280w" sizes="(max-width:820px) 90vw, 56vw" width="1280" height="1645"` : ''}>` : '';
@@ -85,18 +113,20 @@ export function renderBody(c, lang, o = {}) {
       </form></div>`;
     },
 
+    articles: s => arts.length ? `<div class="head-row">${head(s)}${pick(s.cta, lang) ? `<a class="all" href="${blog}">${T(s.cta)}</a>` : ''}</div>${cards(c, lang, arts.slice(0, Number(s.count) || 3), pre, blog)}` : '',
+
     custom: s => `<div class="custom ${src(s.image) ? '' : 'solo'}">${img(s)}<div>${head(s)}${btn(s.button, safeUrl(s.link) || bookHref)}</div></div>`,
     gallery: s => `${head(s)}<div class="gallery">${(s.items || []).map(x => img(x)).join('')}</div>`,
     reviews: s => `${head(s)}<div class="reviews">${(s.items || []).map(x => `<figure><blockquote>${R(x.text)}</blockquote><figcaption>${T(x.name)}</figcaption></figure>`).join('')}</div>`,
     video: s => { const m = /(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(s.youtube || ''); return `${head(s)}${m ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${T(s.title)}" loading="lazy" allowfullscreen></iframe></div>` : ''}`; }
   };
 
-  const links = navs.map(s => `<a href="#${esc(s.id)}">${T(s.nav)}</a>`).join('');
+  const links = navs.map(s => `<a href="${s.type === 'articles' && o.main ? blog : `${home}#${esc(s.id)}`}">${T(s.nav)}</a>`).join('');
   const langLink = `<a class="lang" href="${otherHref}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'عربي'}</a>`;
-  return `<header class="top"><a class="logo" href="#${esc(secs[0] ? secs[0].id : '')}" aria-label="${T(S.name)}">${icon('mark')}${icon('word')}</a>
+  return `<header class="top"><a class="logo" href="${o.main ? home || './' : '#' + esc(secs[0] ? secs[0].id : '')}" aria-label="${T(S.name)}">${icon('mark')}${icon('word')}</a>
   <nav class="nav" aria-label="${U('menu')}">${links}</nav>${langLink}<a class="btn sm" href="${bookHref}">${T(S.headerCta)}</a>
   ${links ? `<details class="menu"><summary aria-label="${U('menu')}"><i></i><i></i></summary><div>${links}</div></details>` : ''}</header>
-  <main>${secs.map(s => V[s.type] ? `<section id="${esc(s.id)}" class="s is-${esc(s.type)} ${s.dark || s.type === 'hero' ? 'dark' : ''}"><div class="wrap">${V[s.type](s)}</div></section>` : '').join('\n')}</main>
+  <main>${o.main || secs.map(s => V[s.type] ? `<section id="${esc(s.id)}" class="s is-${esc(s.type)} ${s.dark || s.type === 'hero' ? 'dark' : ''}"><div class="wrap">${V[s.type](s)}</div></section>` : '').join('\n')}</main>
   <footer><div class="wrap"><div class="f-brand">${icon('mark')}<div>${icon('word')}<p>${T(S.footerNote)}</p></div></div>
   <div class="f-links">${links}<a href="${wa}" target="_blank" rel="noopener" dir="ltr">${esc(prettyPhone(S.whatsapp))}</a>${S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ''}${(S.socials || []).filter(x => safeUrl(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener me">${T(x.label)}</a>`).join('')}${langLink}</div></div></footer>
   ${S.waFloat !== false ? `<a class="wa" href="${wa}" target="_blank" rel="noopener" data-wa>${icon('wa')}<span>${T(S.waLabel)}</span></a>` : ''}`;

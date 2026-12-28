@@ -351,6 +351,29 @@
       ]
     },
     {
+      "id": "articles",
+      "type": "articles",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "مقالات",
+        "en": "Articles"
+      },
+      "title": {
+        "ar": "اقرا قبل ما تبدأ",
+        "en": "Read before you start"
+      },
+      "text": {
+        "ar": "إجابات طويلة على الأسئلة اللي بتيجي قبل أول حصة.",
+        "en": "Longer answers to the questions that come before a first lesson."
+      },
+      "cta": {
+        "ar": "كل المقالات",
+        "en": "All articles"
+      },
+      "count": 3
+    },
+    {
       "id": "faq",
       "type": "faq",
       "visible": true,
@@ -583,6 +606,180 @@
     "menu": {
       "ar": "القائمة",
       "en": "Menu"
+    },
+    "home": {
+      "ar": "الرئيسية",
+      "en": "Home"
+    },
+    "articleCta": {
+      "ar": "جاهز تبدأ؟",
+      "en": "Ready to start?"
+    },
+    "articleCtaText": {
+      "ar": "4 حصص كمانجا، كل حصة ساعة ونص، برايفت أو جروب.",
+      "en": "4 violin lessons of 90 minutes, private or group."
+    },
+    "more": {
+      "ar": "اقرا كمان",
+      "en": "Read next"
     }
-  }
+  },
+  "articles": [
+    {
+      "slug": "learn-violin-beginners",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "تعلّم الكمانجا للمبتدئين: تبدأ منين؟",
+        "en": "Learning the violin for beginners: where to start"
+      },
+      "seoTitle": {
+        "ar": "تعلم الكمانجا للمبتدئين من الصفر خطوة خطوة | Volcano",
+        "en": "Learn Violin for Beginners, Step by Step | Volcano"
+      },
+      "excerpt": {
+        "ar": "ابدأ بالمسكة، بعدها القوس على الأوتار المفتوحة، بعدها الصوابع، وبعدها أول لحن. ده الترتيب وليه مهم.",
+        "en": "Start with the hold, then the bow on open strings, then the fingers, then a first tune. Here is the order and why it matters."
+      },
+      "image": "assets/a-start.webp",
+      "imageAlt": {
+        "ar": "كمانجا وقوس على مفرش فاتح",
+        "en": "A violin and bow on a light cover"
+      },
+      "body": {
+        "ar": "الترتيب الصح لتعلّم الكمانجا (أو الكمان، نفس الآلة) هو: المسكة، بعدها القوس على الأوتار المفتوحة، بعدها صوابع الإيد الشمال، وبعدها أول لحن. اللي بيبدأ باللحن على طول بيرجع يصلّح المسكة بعدين، وده بياخد وقت أطول.\n\n## 1. المسكة\nالكمانجا بتقعد على الترقوة والكتف الشمال، والفك بيرتاح على مسند الدقن من غير ضغط. جرّب تسيب رقبة الكمانجا من إيدك الشمال ثانيتين: لو ثابتة، المسكة سليمة. لو بتقع أو كتفك مرفوع، محتاج مسند كتف أو مقاس تاني.\n\n## 2. القوس\nالصوت بيطلع من القوس مش من الصوابع. في الأول اعزف على الأوتار المفتوحة بس، من غير أي صابع. خلّي القوس موازي للفرسة (الحتة الخشب اللي شايلة الأوتار)، وفي النص بينها وبين آخر لوحة الصوابع.\n\n- صوت مبحوح أو بيزيّق: القوس بيضغط زيادة أو ماشي ببطء.\n- صوت مهزوز وخفيف: القوس بيضغط قليل أو ماشي بسرعة.\n- صوت وترين مع بعض: كوعك اليمين محتاج يطلع أو ينزل شوية.\n\n## 3. الصوابع\nالكمانجا مفيهاش علامات زي الجيتار، فودنك هي اللي بتقولك الصابع في مكانه ولا لأ. كتير من المدرّسين بيحطوا لزق رفيع مكان أول 3 صوابع في البداية، وبيتشال بعد ما ودنك تتعوّد.\n\n## 4. أول لحن\nأغنية من 5 أو 6 نوتات كفاية. الهدف مش الأغنية، الهدف إن الإيدين يشتغلوا مع بعض.\n\n## محتاج إيه عشان تبدأ؟\n- كمانجا بمقاسك وقوس.\n- قلفونية (الرزين اللي بيتحط على شعر القوس). من غيرها القوس مش بيطلّع صوت.\n- مسند كتف.\n- تطبيق دوزان مجاني على الموبايل.\n\n## أشهر غلطات البداية\n- تشتري كمانجا قبل ما تعرف مقاسك.\n- تتمرّن ساعتين يوم الجمعة بس. ربع ساعة كل يوم بتفرق أكتر.\n- تشد كتفك وإيدك. لو حسيت بوجع، وقّف وارجع للمسكة.",
+        "en": "The right order for learning the violin is: the hold, then the bow on open strings, then the left-hand fingers, then a first tune. People who jump straight to a tune end up going back to fix the hold, and that takes longer.\n\n## 1. The hold\nThe violin rests on your collarbone and left shoulder, with your jaw resting on the chin rest without pressing. Let go of the neck with your left hand for two seconds. If the violin stays put, the hold is fine. If it slips or your shoulder is raised, you need a shoulder rest or another size.\n\n## 2. The bow\nThe sound comes from the bow, not the fingers. At first, play open strings only, with no fingers down. Keep the bow parallel to the bridge, about halfway between the bridge and the end of the fingerboard.\n\n- A scratchy sound: the bow is pressing too hard or moving too slowly.\n- A thin, shaky sound: the bow is too light or moving too fast.\n- Two strings at once: your right elbow needs to go slightly up or down.\n\n## 3. The fingers\nA violin has no frets like a guitar, so your ear tells you whether a finger is in the right place. Many teachers put thin tape where the first three fingers go, and take it off once your ear settles.\n\n## 4. The first tune\nA song with 5 or 6 notes is enough. The point is not the song. It is getting both hands to work together.\n\n## What do you need to start?\n- A violin in your size and a bow.\n- Rosin for the bow hair. Without it the bow makes no sound.\n- A shoulder rest.\n- A free tuning app on your phone.\n\n## Common beginner mistakes\n- Buying a violin before you know your size.\n- Practising two hours once a week. Fifteen minutes a day does more.\n- Tensing your shoulder and hand. If it hurts, stop and go back to the hold."
+      }
+    },
+    {
+      "slug": "violin-lessons-price-egypt",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "سعر حصص الكمانجا في مصر: بتدفع في إيه؟",
+        "en": "Violin lesson prices in Egypt: what are you paying for?"
+      },
+      "seoTitle": {
+        "ar": "سعر حصص الكمانجا في مصر | برايفت وجروب | Volcano",
+        "en": "Violin Lesson Prices in Egypt | Volcano"
+      },
+      "excerpt": {
+        "ar": "في Volcano البرايفت 1200 ج والجروب 600 ج للطالب، الاتنين 4 حصص ساعة ونص. وإزاي تقارن أي سعر تاني صح.",
+        "en": "At Volcano, private is 1200 EGP and group is 600 EGP per student, both for 4 lessons of 90 minutes. Plus how to compare any other price fairly."
+      },
+      "image": "assets/a-price.webp",
+      "imageAlt": {
+        "ar": "كمانجا على ترابيزة خشب جنب القوس",
+        "en": "A violin on a wooden table beside its bow"
+      },
+      "body": {
+        "ar": "في Volcano حصص الكمانجا البرايفت بـ 1200 ج للطالب، والجروب بـ 600 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص.\n\n| | برايفت | جروب |\n| عدد الطلاب | 1 | 5 |\n| الحصص | 4 | 4 |\n| مدة الحصة | ساعة ونص | ساعة ونص |\n| السعر للطالب | 1200 ج | 600 ج |\n| سعر الحصة | 300 ج | 150 ج |\n| سعر الساعة | 200 ج | 100 ج |\n\n## إزاي تقارن بين الأسعار صح؟\nمتقارنش سعر الشهر بسعر الشهر. اقسم السعر على عدد الساعات. باكدج 4 حصص ساعة ونص يعني 6 ساعات، وباكدج 4 حصص 45 دقيقة يعني 3 ساعات بس. السعرين ممكن يبانوا زي بعض، والوقت نص.\n\n## اسأل عن إيه قبل ما تدفع؟\n- الحصة كام دقيقة بالظبط؟\n- كام طالب في الجروب؟\n- لو اعتذرت عن حصة، بتتعوّض ولا لأ؟\n- المدرّب بيبدأ من الصفر، ولا لازم أكون عارف حاجة؟\n- في تمرين للبيت بين الحصص؟\n\n## مصاريف تانية غير الحصص\nهتحتاج كمانجا بمقاسك، وقلفونية، ومسند كتف. الأوتار بتتغيّر كل فترة حسب عزفك. اسأل المدرّب قبل ما تشتري، عشان المقاس الغلط معناه تشتري مرتين.\n\n## برايفت ولا جروب؟\n- **برايفت** لو مواعيدك صعبة، أو بتجهّز لحاجة معيّنة، أو عايز الحصة كلها على سرعتك.\n- **جروب** لو عايز سعر أقل، وبتتحمّس لما تعزف مع ناس.",
+        "en": "At Volcano, private violin lessons are 1200 EGP per student and group lessons are 600 EGP per student. Both are 4 lessons of 90 minutes.\n\n| | Private | Group |\n| Students | 1 | 5 |\n| Lessons | 4 | 4 |\n| Lesson length | 90 minutes | 90 minutes |\n| Price per student | 1200 EGP | 600 EGP |\n| Price per lesson | 300 EGP | 150 EGP |\n| Price per hour | 200 EGP | 100 EGP |\n\n## How do you compare prices fairly?\nDon't compare one monthly price with another. Divide the price by the hours. Four lessons of 90 minutes is 6 hours. Four lessons of 45 minutes is only 3. The two prices can look the same while you get half the time.\n\n## What should you ask before paying?\n- How many minutes is each lesson, exactly?\n- How many students are in the group?\n- If I miss a lesson, can I make it up?\n- Do you start from zero, or do I need to know something first?\n- Is there practice to do at home between lessons?\n\n## Costs besides lessons\nYou will need a violin in your size, rosin and a shoulder rest. Strings need changing from time to time, depending on how much you play. Ask the teacher before you buy, because the wrong size means buying twice.\n\n## Private or group?\n- **Private** if your schedule is difficult, you are preparing for something specific, or you want the lesson to move at your pace.\n- **Group** if you want a lower price and enjoy playing with other people."
+      }
+    },
+    {
+      "slug": "violin-size-guide",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "مقاسات الكمانجا: تعرف مقاسك أو مقاس ابنك إزاي؟",
+        "en": "Violin sizes: how to find yours or your child’s"
+      },
+      "seoTitle": {
+        "ar": "مقاسات الكمانجا حسب السن وطول الدراع (جدول) | Volcano",
+        "en": "Violin Size Chart by Age and Arm Length | Volcano"
+      },
+      "excerpt": {
+        "ar": "قيس من الرقبة لنص كف الإيد والدراع مفرود. 59 سم أو أكتر يعني مقاس 4/4. الجدول الكامل للأطفال والكبار.",
+        "en": "Measure from the neck to the middle of the palm with the arm straight. 59 cm or more means full size, 4/4. Full chart for children and adults."
+      },
+      "image": "assets/a-size.webp",
+      "imageAlt": {
+        "ar": "كمانجا كاملة على خلفية فاتحة",
+        "en": "A full violin on a light background"
+      },
+      "body": {
+        "ar": "قيس المسافة من الرقبة لنص كف الإيد الشمال والدراع مفرود. لو 59 سم أو أكتر، مقاسك 4/4، وده مقاس أغلب الكبار. لو أقل، شوف الجدول.\n\n| المقاس | طول الدراع تقريبًا | السن تقريبًا |\n| 1/16 | 35 لـ 38 سم | 3 لـ 5 سنين |\n| 1/8 | 39 لـ 43 سم | 4 لـ 6 سنين |\n| 1/4 | 44 لـ 48 سم | 5 لـ 7 سنين |\n| 1/2 | 49 لـ 53 سم | 7 لـ 9 سنين |\n| 3/4 | 54 لـ 58 سم | 9 لـ 11 سنة |\n| 4/4 | 59 سم أو أكتر | 11 سنة والكبار |\n\nالأرقام تقريبية، وبتفرق سنتي أو اتنين من مصنع للتاني. طول الدراع أدق من السن دايمًا.\n\n## إزاي تقيس في البيت؟\n1. اقف وافرد دراعك الشمال على الجنب في مستوى الكتف.\n2. خلّي حد يقيس من جنب الرقبة لنص كف إيدك.\n3. قيس مرتين وخد المتوسط.\n\n## جرّبها بإيدك\nحط الكمانجا على كتفك ومد إيدك لآخرها (الحلزونة). المفروض كفك يلف حواليها وكوعك متني شوية. لو دراعك مفرود على الآخر، المقاس كبير.\n\n## لو بين مقاسين؟\nخد الأصغر. الكمانجا الكبيرة بتخلّي الكتف يشد والصوابع متوصلش مكانها، والطفل بيزهق بسرعة. متشتريش مقاس كبير على أساس إنه هيكبر عليه.\n\n## قبل ما تشتري\nابعتلنا طول الدراع على واتساب، ونقولك المقاس المناسب.",
+        "en": "Measure from the neck to the middle of the left palm with the arm straight. If it is 59 cm or more, you need a full size, 4/4, which fits most adults. If it is less, use the chart.\n\n| Size | Arm length, approx. | Age, approx. |\n| 1/16 | 35 to 38 cm | 3 to 5 |\n| 1/8 | 39 to 43 cm | 4 to 6 |\n| 1/4 | 44 to 48 cm | 5 to 7 |\n| 1/2 | 49 to 53 cm | 7 to 9 |\n| 3/4 | 54 to 58 cm | 9 to 11 |\n| 4/4 | 59 cm or more | 11 and adults |\n\nThese numbers are approximate and vary by a centimetre or two between makers. Arm length is always a better guide than age.\n\n## How do you measure at home?\n1. Stand and hold your left arm straight out to the side at shoulder height.\n2. Ask someone to measure from the side of your neck to the middle of your palm.\n3. Measure twice and take the average.\n\n## Try it in your hands\nPut the violin on your shoulder and reach for the scroll at the end. Your palm should wrap around it with your elbow slightly bent. If your arm is fully stretched, the violin is too big.\n\n## Between two sizes?\nTake the smaller one. A violin that is too big tenses the shoulder and keeps the fingers from reaching, and children give up quickly. Don't buy a bigger size for a child to grow into.\n\n## Before you buy\nSend us the arm length on WhatsApp and we'll tell you which size fits."
+      }
+    },
+    {
+      "slug": "how-long-to-learn-violin",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "هتتعلّم الكمانجا في قد إيه؟",
+        "en": "How long does it take to learn the violin?"
+      },
+      "seoTitle": {
+        "ar": "مدة تعلم الكمانجا: هتعزف بعد قد إيه؟ | Volcano",
+        "en": "How Long Does It Take to Learn Violin? | Volcano"
+      },
+      "excerpt": {
+        "ar": "المتوسط عندنا حوالي 6 شهور لحد ما تقدر تكمّل لوحدك. وده اللي بيحصل في الطريق، واللي بيسرّع أو يبطّأ.",
+        "en": "Our average is about 6 months until you can carry on by yourself. Here is what happens on the way, and what speeds it up or slows it down."
+      },
+      "image": "assets/a-time.webp",
+      "imageAlt": {
+        "ar": "فتحة صوت الكمانجا عن قرب",
+        "en": "A violin f-hole close up"
+      },
+      "body": {
+        "ar": "المتوسط عندنا حوالي 6 شهور من الحصص والتمرين لحد ما الطالب يقدر يكمّل لوحده. مش معناها إنك هتبقى محترف، معناها إنك بتقرا وتتمرّن وتتعلّم مقطوعة جديدة من غير ما حد يمسك إيدك. وبتختلف من واحد للتاني.\n\n## الطريق شكله إيه؟\n- **أول شهر:** المسكة، صوت نضيف على الأوتار المفتوحة، وأول نوتات.\n- **الشهر التاني والتالت:** الصوابع بتثبت في مكانها، وبتعزف ألحان بسيطة كاملة.\n- **من الرابع للسادس:** قراية نوتة أسرع، وتحكّم أحسن في القوس، ومقطوعات أطول.\n\nده شكل تقريبي، مش جدول ثابت. في ناس أسرع وفي ناس محتاجة وقت أكتر، والاتنين عادي.\n\n## إيه اللي بيفرق فعلًا؟\n- **التمرين كل يوم.** 15 لـ 20 دقيقة يوميًا أحسن من ساعتين مرة في الأسبوع.\n- **الكمانجا مظبوطة.** مقاس غلط أو أوتار قديمة بتصعّب كل حاجة.\n- **حد يصلّحلك بدري.** الغلطة في المسكة بتتثبت بسرعة، وتصليحها بعدين أصعب.\n- **ودنك.** اسمع اللحن كذا مرة قبل ما تعزفه.\n\n## خطة تمرين 20 دقيقة\n1. 3 دقايق: دوزان ومسكة من غير عزف.\n2. 5 دقايق: قوس طويل على الأوتار المفتوحة.\n3. 5 دقايق: صوابع أو سلّم واحد ببطء.\n4. 7 دقايق: الحتة الصعبة في المقطوعة، مش من أولها كل مرة.\n\n## ليه الكمانجا بتاخد وقت؟\nلأنك بتتعلّم 3 حاجات سوا: مكان الصابع من غير علامات، وحركة القوس، والسمع. أصعب فترة هي أول كام أسبوع. بعدها الصوت بيتحسّن بسرعة وبتحس بفرق.",
+        "en": "Our average is about 6 months of lessons and practice until a student can carry on alone. That doesn't mean becoming a professional. It means you can read, practise and learn a new piece without someone guiding your hand. It varies from person to person.\n\n## What does the road look like?\n- **First month:** the hold, a clean sound on open strings, and first notes.\n- **Months two and three:** the fingers settle into place and you play simple tunes from start to finish.\n- **Months four to six:** faster reading, better bow control and longer pieces.\n\nThis is a rough picture, not a fixed timetable. Some people are faster and some need longer, and both are normal.\n\n## What really makes a difference?\n- **Daily practice.** Fifteen to twenty minutes a day beats two hours once a week.\n- **A violin that is set up properly.** The wrong size or old strings make everything harder.\n- **Early correction.** Mistakes in the hold stick quickly and are harder to fix later.\n- **Your ear.** Listen to the tune a few times before you play it.\n\n## A 20-minute practice plan\n1. 3 minutes: tune, then hold the violin without playing.\n2. 5 minutes: long bows on open strings.\n3. 5 minutes: finger exercises or one slow scale.\n4. 7 minutes: the hard bit of your piece, not always from the beginning.\n\n## Why does the violin take time?\nYou are learning three things at once: where the fingers go without frets, how the bow moves, and how to listen. The first few weeks are the hardest. After that the sound improves quickly and you can hear the difference."
+      }
+    },
+    {
+      "slug": "how-to-tune-a-violin",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "دوزان الكمانجا: تظبط الأوتار إزاي لوحدك؟",
+        "en": "How to tune a violin by yourself"
+      },
+      "seoTitle": {
+        "ar": "دوزان الكمانجا: ترتيب الأوتار وخطوات الظبط | Volcano",
+        "en": "How to Tune a Violin: String Order and Steps | Volcano"
+      },
+      "excerpt": {
+        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بـ لا على 440 هرتز، ولفّ المفتاح ببطء.",
+        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz and turn the peg slowly."
+      },
+      "image": "assets/a-tune.webp",
+      "imageAlt": {
+        "ar": "رأس كمانجا ومفاتيح الدوزان",
+        "en": "A violin scroll and tuning pegs"
+      },
+      "body": {
+        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بوتر لا على 440 هرتز، وبعده ري، وبعده صول، وآخر حاجة مي لأنه أرفع واحد وأسهل واحد يتقطع.\n\n| الوتر | الرمز على التطبيق | التردد |\n| صول | G3 | 196 هرتز |\n| ري | D4 | 293.7 هرتز |\n| لا | A4 | 440 هرتز |\n| مي | E5 | 659.3 هرتز |\n\n## الخطوات\n1. افتح أي تطبيق دوزان مجاني، واختار Violin لو الاختيار موجود.\n2. اعزف وتر لا لوحده بالقوس أو بصباعك.\n3. لو الصوت واطي، لفّ المفتاح لقدّام ببطء وإنت بتزقّه لجوّه، عشان يثبت.\n4. لو الصوت قريب جدًا، استعمل البرغي الصغير اللي تحت عند آخر الوتر. ده للفرق البسيط بس.\n5. كرّر مع باقي الأوتار، وارجع راجع الأول، لأن شد وتر بيأثّر على الباقي.\n\n## عشان الوتر ميتقطعش\n- لفّ ربع لفة أو أقل في المرة.\n- لو تايه، نزّل الوتر الأول وبعدين اطلع لحد الصوت المظبوط.\n- اتأكد إنك بتقارن بنفس الرقم: E5 مش E4. الغلطة في الرقم معناها شد زيادة بكتير.\n\n## المفتاح بيفلت؟\nده بيحصل كتير لما الجو ينشف أو يتغيّر. زقّه لجوّه وإنت بتلف. لو فضل يفلت، ورّيه لحد بيصلّح آلات، ومتحطش عليه أي زيت.\n\n## الدوزان الشرقي\nفي الموسيقى العربي كتير من العازفين بيدوزنوا صول، ري، صول، ري بدل صول، ري، لا، مي. لو بتبدأ، خليك على الدوزان العادي، لأن أغلب كتب التعليم ماشية عليه.\n\nتقدر تسمع صوت كل وتر من [أول صفحة في الموقع](/#home): الأوتار اللي هناك بتتعزف.",
+        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz, then D, then G, and leave E for last because it is the thinnest and the easiest to snap.\n\n| String | On the app | Frequency |\n| G | G3 | 196 Hz |\n| D | D4 | 293.7 Hz |\n| A | A4 | 440 Hz |\n| E | E5 | 659.3 Hz |\n\n## The steps\n1. Open any free tuning app and choose Violin if it is an option.\n2. Play the A string alone with the bow or your finger.\n3. If the note is low, turn the peg slowly while pushing it inwards so it stays put.\n4. If the note is very close, use the small screw at the tailpiece end of the string. It is for small changes only.\n5. Repeat with the other strings, then check the first one again, because tightening one string affects the rest.\n\n## How to avoid snapping a string\n- Turn a quarter turn or less at a time.\n- If you are lost, loosen the string first, then come up to the right note.\n- Check the number as well as the letter: E5, not E4. The wrong number can mean far too much tension.\n\n## Is the peg slipping?\nThis is common when the weather turns dry or changes. Push the peg inwards as you turn. If it keeps slipping, take it to a repairer, and don't put oil on it.\n\n## Arabic tuning\nIn Arabic music many players tune to G, D, G, D instead of G, D, A, E. If you are starting out, stay with the standard tuning, because most teaching books use it.\n\nYou can hear each string on [our home page](/#home). The strings there really play."
+      }
+    },
+    {
+      "slug": "learn-violin-as-an-adult",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "ينفع أتعلّم كمانجا وأنا كبير؟",
+        "en": "Can I learn the violin as an adult?"
+      },
+      "seoTitle": {
+        "ar": "تعلم الكمانجا للكبار: ينفع تبدأ بعد الـ 20 والـ 30؟ | Volcano",
+        "en": "Learning Violin as an Adult: Is It Too Late? | Volcano"
+      },
+      "excerpt": {
+        "ar": "أيوه، ينفع في أي سن. الكبار بيفهموا أسرع، والأطفال بيتعوّدوا أسرع. الفرق الحقيقي في التمرين مش السن.",
+        "en": "Yes, at any age. Adults understand faster and children adapt faster. Practice makes the real difference, not age."
+      },
+      "image": "assets/a-adult.webp",
+      "imageAlt": {
+        "ar": "كمانجا ونوت موسيقية على كرسي أبيض",
+        "en": "A violin and sheet music on a white chair"
+      },
+      "body": {
+        "ar": "أيوه، ينفع تتعلّم كمانجا في أي سن، ومش محتاج تكون عزفت أي آلة قبل كده. لو هدفك تعزف اللي بتحبه وتستمتع، البداية في العشرينات أو التلاتينات أو بعد كده عادية جدًا.\n\n## الكبار أحسن في إيه؟\n- بيفهموا الشرح من أول مرة، وبيعرفوا ليه بيعملوا التمرين.\n- بيختاروا الآلة بنفسهم، فبيكمّلوا.\n- بيعرفوا ينظّموا وقتهم ويتمرّنوا من غير ما حد يفكّرهم.\n\n## وإيه الأصعب؟\n- **الشد في الكتف والرقبة**، خصوصًا لو شغلك على مكتب. الحل راحة قصيرة كل 10 دقايق ومسند كتف مظبوط.\n- **الاستعجال.** الكبير عنده ذوق عالي، فبيتضايق من صوته في الأول. ده طبيعي وبيعدّي.\n- **الوقت.** ربع ساعة ثابتة كل يوم أسهل من ساعة مش بتيجي.\n\n## تبدأ إزاي وإنت بتشتغل؟\n1. اختار ميعاد ثابت للحصة في الأسبوع.\n2. سيب الكمانجا في مكان شايفه، مش في الدولاب. التمرين هيبقى أسهل.\n3. اتمرّن 15 دقيقة، ولو معاك وقت كمّل.\n4. سجّل نفسك مرة كل أسبوعين. هتسمع الفرق.\n\n## لازم أعرف أقرا نوتة؟\nلأ. النوتة بتتعلّمها مع العزف خطوة خطوة.\n\n## الجيران هيشتكوا؟\nفيه حتة بلاستيك أو كاوتش اسمها كاتم (mute) بتتركّب على الفرسة وبتوطّي الصوت كتير. مفيدة لو بتتمرّن بالليل.",
+        "en": "Yes, you can learn the violin at any age, and you don't need to have played anything before. If your goal is to play what you love and enjoy it, starting in your twenties, thirties or later is completely normal.\n\n## What are adults better at?\n- They understand an explanation the first time and know why they are doing an exercise.\n- They chose the instrument themselves, so they keep going.\n- They can organise their time and practise without being reminded.\n\n## And what is harder?\n- **Tension in the shoulder and neck**, especially with a desk job. Take a short break every 10 minutes and use a shoulder rest that fits.\n- **Impatience.** Adults have good taste, so their first sounds annoy them. That is normal and it passes.\n- **Time.** A fixed fifteen minutes a day is easier than an hour that never comes.\n\n## How do you start while working?\n1. Pick a fixed time for your weekly lesson.\n2. Leave the violin where you can see it, not in a cupboard. Practising gets easier.\n3. Practise for 15 minutes, and carry on if you have time.\n4. Record yourself every two weeks. You will hear the difference.\n\n## Do I need to read music?\nNo. You learn to read as you play, step by step.\n\n## Will the neighbours complain?\nA small rubber or plastic mute fits on the bridge and makes the violin much quieter. It is useful if you practise at night."
+      }
+    }
+  ]
 }
