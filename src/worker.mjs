@@ -91,6 +91,7 @@ async function api(b, env, ip) {
 export default {
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname;
+    if (u.protocol === 'http:' && u.hostname.endsWith(new URL(SITE).hostname)) return Response.redirect(SITE.slice(0, -1) + p + u.search, 301);
     if (u.hostname === 'www.' + new URL(SITE).hostname) return Response.redirect(SITE.slice(0, -1) + p + u.search, 301);
     try {
       if (p === '/api') {
@@ -103,6 +104,7 @@ export default {
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
       const im = /^\/img\/([a-f0-9]{24})$/.exec(p);
       if (im) { const r = await env.DB.prepare('SELECT type, data FROM images WHERE id = ?').bind(im[1]).first(); return r ? new Response(new Uint8Array(r.data), { headers: { 'Content-Type': r.type, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } }) : new Response('Not found', { status: 404 }); }
+      if (p.startsWith('/dash/') && p !== '/dash/config.js') return env.ASSETS.fetch(req);
       const { map } = await site(env), f = p.slice(1), k = f === '' || f.endsWith('/') ? f + 'index.html' : f;
       if (Object.hasOwn(map, k) && !f.endsWith('index.html')) return new Response(map[k](), { headers: { 'Content-Type': TYPES[k.split('.').pop()], 'Cache-Control': 'public, max-age=0, must-revalidate', ...SAFE } });
       if (Object.hasOwn(map, f + '/index.html')) return Response.redirect(u.origin + p + '/' + u.search, 301);
