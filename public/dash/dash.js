@@ -65,7 +65,7 @@ function shell() {
   ${Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" ${view === k ? 'aria-current="page"' : ''}>${v}${k === 'leads' && fresh ? `<b>${fresh}</b>` : ''}</button>`).join('')}<div class="sp"></div>
   <a href="${live()}" target="_blank" rel="noopener">افتح الموقع</a>${DEMO ? '' : '<button data-out>خروج</button>'}</nav>
   <main class="main">${DEMO ? '<p class="demo"><b>وضع التجربة.</b> كل حاجة شغالة، بس محفوظة على المتصفح ده بس. الداشبورد الحقيقية على volcano-academy.com/dash.</p>' : ''}<div id="v"></div></main></div><div id="sv"></div>`;
-  root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view = b.dataset.tab; shell(); scrollTo(0, 0); });
+  root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view = b.dataset.tab; openArt = ''; arr.arts?.clear(); shell(); scrollTo(0, 0); });
   const o = $('[data-out]'); if (o) o.onclick = async () => { await api('logout').catch(() => { }); sessionStorage.removeItem('vlc_token'); token = null; login(); };
   V[view](); saveBar();
 }
@@ -123,7 +123,7 @@ const V = {
 
   content() { editor('محتوى الموقع', el => sections(el)); },
   courses() { editor('الكورسات والأسعار', el => { const b = document.createElement('div'); el.append(b); arr(b, C, 'courses', 'courses', true); }, 'prices'); },
-  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. المقال الجديد بيبدأ مخفي: اضغط العين عشان يظهر، وبعدها انشر.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
+  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. المقال الجديد بيبدأ مخفي: اضغط العين عشان يظهر، وبعدها انشر. افتح أي مقال وهتشوفه كامل في المعاينة.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
   theme() {
     editor('الشكل', el => {
       const t = C.theme, box = document.createElement('div'); box.className = 'box'; el.append(box);
@@ -205,18 +205,33 @@ function session(s) {
 }
 
 /* ---------- content editor with live preview ---------- */
-let frame, plang = 'ar', mob = false, pt;
-const push = focus => { if (frame?.contentWindow) frame.contentWindow.postMessage({ content: C, focus }, location.origin); };
+let openArt = '', refill = null, frame, plang = 'ar', mob = false, pt;
+const push = focus => { if (frame?.contentWindow) frame.contentWindow.postMessage({ content: C, focus, article: view === 'articles' ? openArt : '' }, location.origin); };
 const changed = () => { saveBar(); clearTimeout(pt); pt = setTimeout(push, 220); };
 function editor(title, fill, focus) {
-  $('#v').innerHTML = `<div class="hd"><h1>${title}</h1></div><div class="edit"><div id="ed"></div><div class="pv"><div class="bar"><span class="m">معاينة</span><button class="b" data-l="ar">عربي</button><button class="b" data-l="en">English</button><button class="b" data-m="">كمبيوتر</button><button class="b" data-m="1">موبايل</button></div><div class="frame"><iframe title="معاينة الموقع"></iframe></div></div></div>`;
+  $('#v').innerHTML = `<div class="hd"><h1>${title}</h1></div><div class="edit"><div id="ed"></div><div class="pv"><div class="bar"><span class="m">دوس على أي كلمة أو سعر أو صورة وعدّلها</span><button class="b" data-l="ar">عربي</button><button class="b" data-l="en">English</button><button class="b" data-m="">كمبيوتر</button><button class="b" data-m="1">موبايل</button></div><div class="frame"><iframe title="معاينة الموقع"></iframe></div></div></div>`;
   frame = $('iframe'); const box = $('.frame');
   const fit = () => { const w = mob ? 390 : 1280, k = Math.min(1, box.clientWidth / w); frame.style.cssText = `width:${w}px;height:${box.clientHeight / k}px;transform:scale(${k});left:${Math.max(0, (box.clientWidth - w * k) / 2)}px`; document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === plang)); document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', !!b.dataset.m === mob)); };
   const load = () => { frame.src = (plang === 'en' ? '../en/' : '../') + '?preview=1'; fit(); };
   editor.focus = focus; document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { plang = b.dataset.l; load(); }); document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mob = !!b.dataset.m; fit(); });
-  new ResizeObserver(fit).observe(box); load(); fill($('#ed'));
+  new ResizeObserver(fit).observe(box); load(); refill = () => { const y = scrollY; $('#ed').innerHTML = ''; fill($('#ed')); scrollTo(0, y); }; fill($('#ed'));
 }
-addEventListener('message', e => { if (e.origin === location.origin && e.data?.ready) push(editor.focus); });
+const dig = p => { const k = p.split('.'), last = k.pop(); return [k.reduce((o, x) => o?.[x], C), last]; };
+addEventListener('message', e => {
+  if (e.origin !== location.origin || e.source !== frame?.contentWindow || !e.data) return; const d = e.data;
+  if (d.ready) return push(editor.focus);
+  if (d.set) { // typed directly on the page
+    const [o, k] = dig(d.set.path); if (!o || !(k in o)) return;
+    if (d.set.num) o[k] = Math.max(0, Number(norm2(d.value)) || 0);
+    else if (d.set.line != null) { const L = o[k][d.lang].split('\n'); L[d.set.line] = d.set.pre + d.value.replace(/\n/g, ' '); o[k][d.lang] = L.join('\n'); }
+    else o[k][d.lang] = d.value;
+    saveBar(); if (d.done) { refill?.(); push(); }
+  }
+  if (d.image) run(null, async () => { const [o, k] = dig(d.image); o[k] = d.clear ? '' : await putImage(d.file); saveBar(); refill?.(); }).finally(() => push());
+  if (d.openArticle && view === 'articles') { openArt = d.openArticle; const a = C.articles.find(x => x.slug === openArt); if (a && arr.open) { arr.open(a); push(); } }
+  if (d.goto != null) { const ta = $(`textarea[data-path="${d.path}"][data-g="${d.lang}"]`); if (ta) { const p = ta.value.split('\n').slice(0, d.goto).join('\n').length + 1; ta.focus(); ta.setSelectionRange(p, p); ta.scrollIntoView({ block: 'center' }); ta.scrollTop = Math.max(0, d.goto * 28 - 60); toast('الجداول بتتعدّل من هنا.'); } }
+});
+const norm2 = v => String(v).replace(/[٠-٩]/g, x => '٠١٢٣٤٥٦٧٨٩'.indexOf(x)).replace(/[^\d.]/g, '');
 
 const B = (ar = '', en = '') => ({ ar, en });
 const TYPES = {
@@ -236,31 +251,35 @@ function obj(el, o, path) { const ks = Object.keys(o).filter(k => !['id', 'type'
 function field(el, o, k, path) {
   const v = o[k], w = document.createElement('div'), l = LBL[k] || k; el.append(w);
   if (isBi(v)) {
-    const inp = (g, d) => LONG.test(k) ? `<textarea data-g="${g}" dir="${d}" rows="${k === 'body' ? 18 : Math.min(6, 1 + Math.ceil(v[g].length / 46))}" aria-label="${l} ${g === 'ar' ? 'عربي' : 'إنجليزي'}">${esc(v[g])}</textarea>` : `<input data-g="${g}" dir="${d}" value="${esc(v[g])}" aria-label="${l} ${g === 'ar' ? 'عربي' : 'إنجليزي'}">`;
+    const inp = (g, d) => LONG.test(k) ? `<textarea data-g="${g}" data-path="${path === 'articles' ? 'articles.' + C.articles.indexOf(o) + '.' + k : ''}" dir="${d}" rows="${k === 'body' ? 18 : Math.min(6, 1 + Math.ceil(v[g].length / 46))}" aria-label="${l} ${g === 'ar' ? 'عربي' : 'إنجليزي'}">${esc(v[g])}</textarea>` : `<input data-g="${g}" dir="${d}" value="${esc(v[g])}" aria-label="${l} ${g === 'ar' ? 'عربي' : 'إنجليزي'}">`;
     w.innerHTML = `<span class="l">${l}</span><div class="bi"><div>${inp('ar', 'rtl')}<i>ع</i></div><div>${inp('en', 'ltr')}<i>EN</i></div></div>`; w.querySelectorAll('[data-g]').forEach(i => i.oninput = () => { v[i.dataset.g] = i.value; changed(); });
   } else if (Array.isArray(v)) { w.innerHTML = `<span class="l">${l}</span>`; const b = document.createElement('div'); w.append(b); arr(b, o, k, path); }
   else if (typeof v === 'boolean') { w.innerHTML = `<label class="sw"><input type="checkbox" role="switch" ${v ? 'checked' : ''}>${l}</label>`; $('input', w).onchange = e => { o[k] = e.target.checked; changed(); }; }
   else if (k === 'image' || k === 'imageNight') image(w, o, k, l);
   else { const num = typeof v === 'number'; w.innerHTML = fld(l, `<input ${num ? 'type="number" min="0"' : 'dir="ltr"'} value="${esc(v)}">`); $('input', w).oninput = e => { o[k] = num ? Number(e.target.value) || 0 : k === 'whatsapp' ? norm(e.target.value) : e.target.value.trim(); changed(); }; }
 }
+async function putImage(f) {
+  const im = await createImageBitmap(f).catch(() => { throw Error(ERR.image); }), m = DEMO ? 900 : 1600, r = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * r; c.height = im.height * r; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    let u = c.toDataURL('image/webp', .8); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .82);
+  return (await api('upload', { data: u, name: f.name })).url;
+}
 function image(w, o, k, l) {
   const s = o[k]; w.innerHTML = `<span class="l">${l}</span><div class="imgf">${s ? `<img src="${esc(/^(assets|img)\//.test(s) ? '../' + s : s)}" alt="">` : ''}<label class="b">${s ? 'غيّرها' : 'ارفع صورة'}<input type="file" accept="image/*" hidden></label>${s ? '<button type="button" class="b d">شيلها</button>' : ''}</div>`;
   $('input', w).onchange = e => { const f = e.target.files[0]; if (!f) return; $('.b', w).firstChild.textContent = 'بترفع…'; run(null, async () => {
-    const im = await createImageBitmap(f).catch(() => { throw Error(ERR.image); }), m = DEMO ? 900 : 1600, r = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * r; c.height = im.height * r; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-    let u = c.toDataURL('image/webp', .8); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .82);
-    o[k] = (await api('upload', { data: u, name: f.name })).url; changed();
+    o[k] = await putImage(f); changed();
   }).then(() => image(w, o, k, l)); };
   const d = $('.d', w); if (d) d.onclick = () => { o[k] = ''; changed(); image(w, o, k, l); };
 }
 const short = x => { if (isBi(x)) return x.ar || x.en; for (const k of ['name', 'title', 'q', 'label', 'text']) if (x[k] && pick(x[k], 'ar')) return pick(x[k], 'ar'); return 'جديد'; };
+const OPEN = new WeakMap();
 function arr(el, o, key, path) {
-  const list = o[key], opened = el._o ||= new Set(), re = () => { arr(el, o, key, path); changed(); }; el.className = 'list'; el.innerHTML = '';
+  const list = o[key], opened = key === 'articles' ? (arr.arts ||= new Set()) : (list => (OPEN.get(list) || OPEN.set(list, new Set()).get(list)))(o[key]), re = () => { arr(el, o, key, path); changed(); }; el.className = 'list'; el.innerHTML = ''; if (key === 'articles') arr.open = a => { opened.clear(); opened.add(a); arr(el, o, key, path); el.children[list.indexOf(a)]?.scrollIntoView({ block: 'start' }); };
   list.forEach((x, i) => {
     const bi = isBi(x), it = document.createElement('div'); it.className = 'item' + (x.visible === false ? ' sec off' : '');
     const btns = `${'visible' in x ? ic(x.visible ? 'eye' : 'off', x.visible ? 'اخفيه' : 'اظهره', 'data-v') : ''}${ic('up', 'لفوق', `data-u ${i ? '' : 'disabled'}`)}${ic('down', 'لتحت', `data-d ${i < list.length - 1 ? '' : 'disabled'}`)}${bi ? '' : ic('copy', 'انسخه', 'data-c')}${ic('bin', 'امسحه', 'data-x')}`;
     it.innerHTML = `<div class="sh"><button type="button" class="t" aria-expanded="${opened.has(x)}">${esc(short(x)) || '(فاضي)'}</button>${btns}</div>`;
     const on = (s, f) => { const b = $(s, it); if (b) b.onclick = f; };
-    on('.t', () => { opened.has(x) ? opened.delete(x) : opened.add(x); arr(el, o, key, path); }); on('[data-v]', () => { x.visible = !x.visible; re(); });
+    on('.t', () => { const was = opened.has(x); if (key === 'articles') { opened.clear(); openArt = was ? '' : x.slug; } was ? opened.delete(x) : opened.add(x); arr(el, o, key, path); if (key === 'articles') push(); }); on('[data-v]', () => { x.visible = !x.visible; re(); });
     on('[data-u]', () => { list.splice(i - 1, 0, ...list.splice(i, 1)); re(); }); on('[data-d]', () => { list.splice(i + 1, 0, ...list.splice(i, 1)); re(); });
     on('[data-c]', () => { const n = clone(x); if (n.id) n.id = 'c' + uid(); if (n.slug) n.slug = 'article-' + uid(); list.splice(i + 1, 0, n); re(); }); on('[data-x]', () => { if (confirm(`تمسح "${short(x)}"؟`)) { list.splice(i, 1); re(); } });
     if (opened.has(x)) { const b = document.createElement('div'); b.className = 'sb'; it.append(b); bi ? field(b, list, i, path) : obj(b, x, path); if (bi) $('.l', b).textContent = 'الكلام'; }

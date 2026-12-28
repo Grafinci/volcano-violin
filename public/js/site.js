@@ -1,4 +1,4 @@
-import { renderBody, themeCSS, pick, waLink, money } from './render.js';
+import { renderBody, themeCSS, pick, waLink, money, paths, articlePage, slugOf } from './render.js';
 
 const root = document.documentElement, app = document.getElementById('app');
 const cfg = JSON.parse(document.getElementById('cfg').textContent);
@@ -98,20 +98,22 @@ function form(f, on) {
 }
 
 /* ---------- fresh content from the dashboard, without waiting for a rebuild ---------- */
+let edit = null, open = '';
 function apply(c) {
-  const y = scrollY; content = c;
-  document.getElementById('theme').textContent = themeCSS(c, lang);
-  document.title = pick(c.seo.title, lang);
-  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre }); init(); scrollTo({ top: y, behavior: 'instant' });
+  const y = scrollY; content = c; document.getElementById('theme').textContent = themeCSS(c, lang); document.title = pick(c.seo.title, lang);
+  const P = edit && paths(c), a = open && (c.articles || []).find(x => slugOf(x) === open);
+  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre, edit: P, main: a ? articlePage(c, lang, a, { pre, P }) : '' }); if (edit) edit.decorate(app); init(); scrollTo({ top: y, behavior: 'instant' });
 }
 if (preview) {
-  addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data) return;
-    if (e.data.content) apply(e.data.content);
-    if (e.data.focus) document.getElementById(e.data.focus)?.scrollIntoView({ behavior: 'smooth' });
+  import('./edit.js').then(m => {
+    edit = m; m.start({ lang, app, content: () => content });
+    addEventListener('message', e => {
+      if (e.origin !== location.origin || !e.data) return; const d = e.data;
+      if ('article' in d && d.article !== open) { open = d.article || ''; scrollTo({ top: 0, behavior: 'instant' }); }
+      if (d.content) apply(d.content); if (d.focus) document.getElementById(d.focus)?.scrollIntoView({ behavior: 'smooth' });
+    });
+    parent.postMessage({ ready: true }, location.origin);
   });
-  document.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !a.getAttribute('href').startsWith('#')) e.preventDefault(); }, true);
-  parent.postMessage({ ready: true }, location.origin);
 } else if (cfg.backend) {
   let touched = false; const t = () => touched = true;
   app.addEventListener('input', t, { once: true });

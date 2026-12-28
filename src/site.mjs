@@ -1,6 +1,6 @@
 // Every page of the site as { path: () => text }. Used by the Worker (live content) and by build.mjs (local copy).
 import { renderBody, renderHead } from './page.mjs';
-import { modeOf, themeCSS, sprite, jsonLd, pick, money, esc, article, cards, slugOf, articlesOf } from '../public/js/render.js';
+import { modeOf, themeCSS, sprite, jsonLd, pick, money, esc, articlePage, cards, slugOf, articlesOf } from '../public/js/render.js';
 
 export function pages(c, { site, backend = '', ssr = false }, rawCss) {
   const out = {}, write = (p, f) => { out[p] = f; }, cfg = { backend, ssr };
@@ -28,12 +28,8 @@ if (arts.length) {
       url => [{ '@type': 'CollectionPage', '@id': url, url, name: pick(S.title, lang), inLanguage: lang }, crumbs(url)]);
     for (const a of arts) {
       const g = slugOf(a), p = { ar: base.ar + g + '/', en: base.en + g + '/', title: pick(a.seoTitle, lang) ? a.seoTitle : a.title, desc: a.excerpt, image: abs(a.image), type: 'article' };
-      const date = /^\d{4}-\d\d-\d\d$/.test(a.date) ? a.date : new Date().toISOString().slice(0, 10), rest = arts.filter(x => x !== a), at = arts.indexOf(a), next = [...rest.slice(at), ...rest.slice(0, at)].slice(0, 3);
-      const booking = c.sections.find(s => s.type === 'booking' && s.visible !== false), shown = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { dateStyle: 'long' }).format(new Date(date + 'T12:00:00Z'));
-      page(`${root}blog/${g}/index.html`, lang, d0 + 1, p, (home, pre) => `<article><header class="s a-top"><div class="wrap"><nav class="crumb"><a href="${home}">${U('home')}</a><a href="../">${T(S.title)}</a></nav><h1>${T(a.title)}</h1><p>${T(a.excerpt)}</p><p class="meta"><time datetime="${date}">${shown}</time></p></div></header>
-<div class="s a-body"><div class="wrap">${a.image ? `<img src="${esc(/^(assets|img)\//.test(a.image) ? pre + a.image : a.image)}" alt="${T(a.imageAlt)}" width="1000" height="1000" decoding="async">` : ''}<div class="prose">${article(pick(a.body, lang), home || './')}
-<aside class="a-cta"><h2>${U('articleCta')}</h2><p>${U('articleCtaText')}</p><a class="cta" href="${booking ? home + '#' + esc(booking.id) : esc('https://wa.me/' + c.settings.whatsapp)}">${U('articleBtn')}</a></aside></div></div></div></article>
-${next.length ? `<section class="s"><div class="wrap"><div class="head"><h2>${U('more')}</h2></div>${cards(c, lang, next, pre, '../')}</div></section>` : ''}`,
+      const date = /^\d{4}-\d\d-\d\d$/.test(a.date) ? a.date : new Date().toISOString().slice(0, 10);
+      page(`${root}blog/${g}/index.html`, lang, d0 + 1, p, (home, pre) => articlePage(c, lang, a, { home, pre }),
         url => [{ '@type': 'Article', '@id': url + '#article', headline: pick(a.title, lang), description: pick(a.excerpt, lang), image: abs(a.image), datePublished: date, dateModified: date, inLanguage: lang === 'ar' ? 'ar-EG' : 'en', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Volcano', url: site }, publisher: { '@type': 'EducationalOrganization', '@id': site + '#org', name: 'Volcano', logo: site + 'assets/icon-512.png' } }, crumbs(url, pick(a.title, lang))]);
     }
   }
