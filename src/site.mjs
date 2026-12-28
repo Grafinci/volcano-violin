@@ -23,7 +23,7 @@ if (arts.length) {
   for (const lang of ['ar', 'en']) {
     const T = v => esc(pick(v, lang)), root = lang === 'en' ? 'en/' : '', d0 = lang === 'en' ? 2 : 1, U = k => T(c.ui[k]), base = { ar: site + 'blog/', en: site + 'en/blog/' };
     const crumbs = (url, name) => ({ '@type': 'BreadcrumbList', itemListElement: [[pick(c.settings.name, lang), site + root], [pick(S.title, lang), base[lang]], ...(name ? [[name, url]] : [])].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: u })) });
-    page(root + 'blog/index.html', lang, d0, { ...base, title: { ar: 'مقالات عن تعلّم الكمانجا | Volcano', en: 'Articles on Learning the Violin | Volcano' }, desc: S.text },
+    page(root + 'blog/index.html', lang, d0, { ...base, title: { ar: 'مقالات عن تعليم الكمان والكمانجا للمبتدئين | Volcano', en: 'Violin Guides for Beginners in Egypt | Volcano' }, desc: { ar: 'كل اللي محتاج تعرفه قبل ما تبدأ الكمان: أماكن التعليم في مصر، الأسعار، المقاسات، المسكة، الدوزان، السلالم، وأول لحن بأرقام الصوابع.', en: 'What to know before you start the violin: where to learn in Egypt, prices, sizes, the hold, tuning, scales, and a first tune with finger numbers.' } },
       (home, pre) => `<section class="s a-top"><div class="wrap"><h1>${T(S.title)}</h1><p>${T(S.text)}</p></div></section><section class="s"><div class="wrap">${cards(c, lang, arts, pre, '')}</div></section>`,
       url => [{ '@type': 'CollectionPage', '@id': url, url, name: pick(S.title, lang), inLanguage: lang }, crumbs(url)]);
     for (const a of arts) {
