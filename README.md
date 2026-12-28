@@ -10,7 +10,7 @@ https://volcano-academy.com: Arabic (`/`), English (`/en/`), articles (`/blog/`)
 - Local check: `npx cf dev --port 8799`, then `python test/check.py`.
 - `python test/og.py` remakes the share images. Run it if prices change.
 
-- `public/js/season.js`: New Year ribbon opening (home, once a day) and snow. Defaults are `SEASON` in `render.js`; edited in the dashboard (theme tab). See it any time with `/?open=1`.
+- `public/js/season.js`: New Year ribbon opening (home, each time the site is opened) and snow. Defaults are `SEASON` in `render.js`; edited in the dashboard (theme tab). See it any time with `/?open=1`.
 - `public/js/mode.js`: day / night. The default is set in the dashboard (theme). `python test/look.py ar "" 1440 900 day` takes local screenshots.
 - After each publish the Worker tells Bing and others about the pages through IndexNow.
 

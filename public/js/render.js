@@ -15,6 +15,7 @@ export const FONTS_EN = ['Poppins', 'Figtree', 'Alexandria', 'Readex Pro', 'Cair
 
 // New Year opening and snow. Content saved before this existed simply uses these values.
 export const SEASON = { ribbon: true, snow: true, until: '2027-01-15', openTitle: { ar: 'السنة دي هتعزف.', en: 'This is the year you play.' }, openBtn: { ar: 'قصّ الشريط وادخل', en: 'Cut the ribbon' }, openSkip: { ar: 'ادخل على طول', en: 'Go straight in' } };
+export const STOP = { ar: 'وقّف اللحن', en: 'Stop the tune' };
 export const seasonOf = c => ({ ...SEASON, ...(c.season || {}) });
 export const modeOf = c => (c.theme || {}).mode === 'night' ? 'night' : 'day';
 export function themeCSS(c, lang) {

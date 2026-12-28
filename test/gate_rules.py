@@ -9,7 +9,7 @@ with sync_playwright() as p:
         if date:g.clock.set_fixed_time(date)
         g.goto(B+path);g.wait_for_timeout(700);return g
     A=new();ok('gate on first visit',S(A)==1)
-    g=new();g.keyboard.press('Enter');g.wait_for_timeout(3000);ok('keyboard cuts it',S(g)==0 and not shut(g));g.goto(B+'en/');g.wait_for_timeout(700);ok('not twice the same day',S(g)==0)
+    g=new();g.keyboard.press('Enter');g.wait_for_timeout(4200);ok('keyboard cuts it',S(g)==0 and not shut(g));g.click('a[hreflang=en],a[href$="en/"]');g.wait_for_timeout(1500);ok('not again when moving inside the site',S(g)==0 and '/en/' in g.url);g.go_back();g.wait_for_timeout(1000);ok('not on back',S(g)==0);g=g.context.new_page();g.goto(B);g.wait_for_timeout(900);ok('again when opened again',S(g)==1);g.reload();g.wait_for_timeout(900);ok('again on refresh',S(g)==1)
     g=new();g.keyboard.press('Escape');g.wait_for_timeout(500);ok('escape goes straight in',S(g)==0 and not shut(g))
     g=new();g.click('.g-skip');g.wait_for_timeout(500);ok('skip button',S(g)==0 and not shut(g))
     g=new('blog/violin-size-guide/');ok('articles: snow, no gate',S(g)==0 and g.locator('.snow').count()==1 and not shut(g))

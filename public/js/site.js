@@ -1,4 +1,4 @@
-import { renderBody, themeCSS, pick, waLink, money, paths, articlePage, slugOf, seasonOf } from './render.js';
+import { renderBody, themeCSS, pick, waLink, money, paths, articlePage, slugOf, seasonOf, STOP } from './render.js';
 
 const root = document.documentElement, app = document.getElementById('app');
 const cfg = JSON.parse(document.getElementById('cfg').textContent);
@@ -8,25 +8,27 @@ const preview = new URLSearchParams(location.search).has('preview') && window.pa
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- sound: a bowed violin note (sawtooth, late vibrato, body resonances, a small room) ---------- */
-let ac, out;
-function audio() {
+let ac, out; const voices = new Set();
+function build() {
   if (!ac) {
     ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
     const n = Math.floor(ac.sampleRate * 1.6), ir = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.4); }
     const v = ac.createConvolver(), g = ac.createGain(); v.buffer = ir; g.gain.value = .22; out.connect(v); v.connect(g).connect(ac.destination);
   }
-  ac.resume(); return ac;
 }
+function audio() { build(); if (ac.state !== 'running') ac.resume(); return ac; }
 function bow(hz, dur, vol, when) {
   const t = audio().currentTime + when, o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), l = ac.createOscillator(), lg = ac.createGain();
   o.type = 'sawtooth'; o.frequency.value = hz; l.frequency.value = 5.6; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(hz * .006, t + .28); l.connect(lg).connect(o.frequency); lp.type = 'lowpass'; lp.frequency.value = 4200;
   let x = o; for (const [f, q, db] of [[480, 1.6, 6], [1150, 2, 5], [2900, 1.8, 7]]) { const b = ac.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = f; b.Q.value = q; b.gain.value = db; x.connect(b); x = b; }
   x.connect(lp).connect(g).connect(out); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .07); g.gain.setValueAtTime(vol, t + dur - .09); g.gain.linearRampToValueAtTime(0, t + dur + .06); o.start(t); l.start(t); o.stop(t + dur + .1); l.stop(t + dur + .1);
+  const v = () => { const n = ac.currentTime; g.gain.cancelScheduledValues(n); g.gain.setTargetAtTime(0, n, .035); for (const s of [o, l]) try { s.stop(n + .25); } catch (e) { } }; voices.add(v); o.onended = () => voices.delete(v);
 }
 // Twinkle in A: A A E E F# F# E, D D C# C# B B A
 const TUNE = [[440], [440], [659.25], [659.25], [740], [740], [659.25, 2], [587.33], [587.33], [554.37], [554.37], [493.88], [493.88], [440, 2]];
 
 // The ribbon is cut: two snips of the blades, then two open strings.
+if (root.matches('.shut,.gated')) setTimeout(() => { try { build(); } catch (e) { } }, 350); // ready while the door is still closed, so the cut itself never stutters
 addEventListener('vlc-open', () => {
   try {
     const t = audio().currentTime + .15; for (const [d, v] of [[0, .3], [.035, .5]]) { const n = Math.floor(ac.sampleRate * .05), b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0), s = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 5); s.buffer = b; h.type = 'highpass'; h.frequency.value = 3200; g.gain.value = v; s.connect(h).connect(g).connect(out); s.start(t + d); }
@@ -35,7 +37,7 @@ addEventListener('vlc-open', () => {
 });
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), all = (s, r = app) => [...r.querySelectorAll(s)];
-let ctl, pulse = 0, busy = false;
+let ctl, pulse = 0, busy = false, quiet = () => { };
 function init() {
   ctl?.abort(); ctl = new AbortController();
   const bye = fn => ctl.signal.addEventListener('abort', fn, { once: true }), on = (el, ev, fn, o) => el && el.addEventListener(ev, fn, { signal: ctl.signal, ...o });
@@ -57,10 +59,13 @@ function init() {
   all('.six').forEach(s => { const li = all('.steps li', s), sets = ['.dy.st', '.nt.st'].map(q => all(q, s)), io = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { const i = li.indexOf(e.target); sets.forEach(a => a.forEach((m, k) => m.classList.toggle('on', k === i))); } }), { rootMargin: '-45% 0px -50% 0px' }); li.forEach(l => io.observe(l)); bye(() => io.disconnect()); });
   // The tune: every note is a breath of light.
   all('[data-play]').forEach(b => on(b, 'click', () => {
-    if (busy) return; busy = true; let t = 0; const M = all('.is-moment');
-    TUNE.forEach(([hz, n = 1]) => { const d = .5 * n; bow(hz, d * .94, .26, t); setTimeout(() => { pulse = .4; M.forEach(m => { m.style.setProperty('--b', 1.15); m.style.setProperty('--b2', 1.09); setTimeout(() => { m.style.setProperty('--b', .5); m.style.setProperty('--b2', .97); }, d * 520); }); }, t * 1000); t += d; });
-    setTimeout(() => { busy = false; M.forEach(m => m.removeAttribute('style')); }, t * 1000 + 300);
+    if (busy) return quiet(); busy = true; let t = 0; const M = all('.is-moment'), timers = [], later = (f, ms) => timers.push(setTimeout(f, ms));
+    const label = b.innerHTML; b.style.minWidth = b.offsetWidth + 'px'; b.textContent = pick(content.ui.stop || STOP, lang); // the same button now stops it
+    quiet = () => { timers.forEach(clearTimeout); voices.forEach(v => v()); voices.clear(); b.innerHTML = label; b.style.minWidth = ''; M.forEach(m => m.removeAttribute('style')); busy = false; quiet = () => { }; };
+    TUNE.forEach(([hz, n = 1]) => { const d = .5 * n; bow(hz, d * .94, .26, t); later(() => { pulse = .4; M.forEach(m => { m.style.setProperty('--b', 1.15); m.style.setProperty('--b2', 1.09); later(() => { m.style.setProperty('--b', .5); m.style.setProperty('--b2', .97); }, d * 520); }); }, t * 1000); t += d; });
+    later(() => { voices.clear(); quiet(); }, t * 1000 + 300);
   }));
+  on(document, 'visibilitychange', () => document.hidden && quiet()); bye(() => quiet());
   on(app, 'click', e => { if (e.target.closest('a[href^="https://wa.me"]')) count('whatsapp'); const m = app.querySelector('.menu[open]'); if (m && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
   const f = app.querySelector('[data-form]'); if (f) form(f, on);
 }

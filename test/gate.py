@@ -11,7 +11,7 @@ with sync_playwright() as p:
         def s():
             f=f'test/shots/{n}-{len(F)}.png';g.screenshot(path=f);F.append(Image.open(f))
         g.wait_for_timeout(1500);s();g.mouse.click(w*.3,h*.5);t0=g.evaluate('performance.now()')
-        for ms in (330,700,1150,1700,3600):
+        for ms in (300,620,1150,1500,4200):
             g.wait_for_timeout(max(1,ms-(g.evaluate('performance.now()')-t0)));s()
         print(n,'gate left',g.locator('.gate').count(),'inert',g.evaluate("document.getElementById('app').inert"),'class',g.evaluate('document.documentElement.className'))
         g.reload();g.wait_for_timeout(900);print(n,'again on reload',g.locator('.gate').count(),'snow',g.locator('.snow').count())
