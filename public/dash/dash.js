@@ -64,7 +64,7 @@ function shell() {
   root.innerHTML = `<div class="app"><nav class="side" aria-label="أقسام الداشبورد"><div class="brand"><img src="../assets/icon-light.svg" alt=""><span>Volcano</span></div>
   ${Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" ${view === k ? 'aria-current="page"' : ''}>${v}${k === 'leads' && fresh ? `<b>${fresh}</b>` : ''}</button>`).join('')}<div class="sp"></div>
   <a href="${live()}" target="_blank" rel="noopener">افتح الموقع</a>${DEMO ? '' : '<button data-out>خروج</button>'}</nav>
-  <main class="main">${DEMO ? '<p class="demo"><b>وضع التجربة.</b> كل حاجة شغالة، بس محفوظة على المتصفح ده بس. بعد ربط Google Sheet (الخطوات في backend/SETUP.md) الحجوزات والتعديلات هتوصل لكل الناس.</p>' : ''}<div id="v"></div></main></div><div id="sv"></div>`;
+  <main class="main">${DEMO ? '<p class="demo"><b>وضع التجربة.</b> كل حاجة شغالة، بس محفوظة على المتصفح ده بس. بعد ربط Google Sheet (الخطوات في backend/SETUP.md) تعديلاتك هتظهر لكل الناس، وبياناتك هتفتح من أي جهاز.</p>' : ''}<div id="v"></div></main></div><div id="sv"></div>`;
   root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view = b.dataset.tab; shell(); scrollTo(0, 0); });
   const o = $('[data-out]'); if (o) o.onclick = async () => { await api('logout').catch(() => { }); sessionStorage.removeItem('vlc_token'); token = null; login(); };
   V[view](); saveBar();
@@ -99,7 +99,7 @@ const V = {
     <div class="tools"><input type="search" placeholder="دوّر بالاسم أو الرقم" aria-label="دوّر" value="${esc(q)}"><select aria-label="الحالة"><option value="">كل الحالات</option>${opts(STATUS, fs)}</select></div><div id="t"></div>`;
     const list = () => {
       const s = q.trim().toLowerCase(), r = L.filter(l => (!fs || l.status === fs) && (!s || (l.name + ' ' + l.phone + ' 0' + String(l.phone).slice(2) + ' ' + l.group).toLowerCase().includes(s)));
-      $('#t').innerHTML = !L.length ? `<div class="empty"><h2>لسه مفيش حجوزات</h2><p class="m">أول ما حد يملا الفورم هيظهر هنا. تقدر تضيف حجز جالك على واتساب بإيدك.</p><button class="b" data-add>ضيف حجز</button></div>` : !r.length ? '<div class="empty"><p>مفيش نتايج بالبحث ده.</p></div>' :
+      $('#t').innerHTML = !L.length ? `<div class="empty"><h2>لسه مفيش حجوزات</h2><p class="m">الحجوزات بتوصلك على واتساب. ضيفها هنا عشان تتابع المواعيد والدفع.</p><button class="b" data-add>ضيف حجز</button></div>` : !r.length ? '<div class="empty"><p>مفيش نتايج بالبحث ده.</p></div>' :
         `<table><thead><tr><th>الاسم</th><th>الرقم</th><th>النوع</th><th>يناسبه</th><th>الحالة</th><th>الدفع</th><th>التاريخ</th></tr></thead><tbody>${r.map(l => `<tr data-id="${esc(l.id)}"><td><button class="nameb">${esc(l.name)}</button></td><td><bdi dir="ltr">${esc(prettyPhone(l.phone))}</bdi></td><td>${esc(cname(l.course))}${l.group ? ` <span class="m">(${esc(l.group)})</span>` : ''}</td><td class="m">${esc([l.days, l.times].filter(Boolean).join(' / ') || '-')}</td><td><span class="st ${esc(l.status)}">${STATUS[l.status] || esc(l.status)}</span></td><td>${money(l.paid)} / ${money(l.price)}</td><td class="m">${l.created ? fmt(new Date(l.created), { day: 'numeric', month: 'short' }) : ''}</td></tr>`).join('')}</tbody></table>`;
       $('#t').querySelectorAll('[data-id]').forEach(tr => tr.onclick = () => lead(D.leads.find(l => l.id === tr.dataset.id)));
       document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => lead(null));

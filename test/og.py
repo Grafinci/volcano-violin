@@ -7,7 +7,7 @@ import re
 L=open('public/js/logo.js',encoding='utf8').read();g=lambda n:re.search(n+r'="([^"]*)',L).group(1)
 word=f'<svg viewBox="2 352 530 97" height="40" style="display:block"><path fill="#F4EFE9" stroke="#F4EFE9" stroke-width="3.6" d="{g("WORD")}"/></svg>'
 badge=f'<svg viewBox="118.34 0 294.69 294.69" height="76"><defs><clipPath id="c"><path d="{g("BADGE")}"/></clipPath></defs><path fill="#F4EFE9" d="{g("BADGE")}"/><path clip-path="url(#c)" fill="#5B1E24" d="{g("CLEF")}"/></svg>'
-T={'ar':('rtl','اتعلّم كمانجا،<br>وتر وتر.','برايفت 1200 ج، جروب 800 ج للطالب','Alexandria','alexandria-arabic-wght-normal'),'en':('ltr','Learn the violin,<br>string by string.','Private 1200 EGP, group 800 EGP','Poppins','poppins-latin-600-normal')}
+T={'ar':('rtl','اتعلّم كمانجا،<br>وتر وتر.','برايفت 1200 ج، جروب 600 ج للطالب','Alexandria','alexandria-arabic-wght-normal'),'en':('ltr','Learn the violin,<br>string by string.','Private 1200 EGP, group 600 EGP','Poppins','poppins-latin-600-normal')}
 with sync_playwright() as p:
     br=p.chromium.launch();pg=br.new_page(viewport={'width':1200,'height':630})
     for l,(d,h,s,f,ff) in T.items():

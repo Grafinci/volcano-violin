@@ -6,7 +6,7 @@ Arabic (`/`) and English (`/en/`) landing page, booking form, and a dashboard at
 - `src/config.json`: site address and backend link.
 - `public/js/render.js`: the one renderer used by the build, the live site and the dashboard preview.
 - `backend/Code.gs`: Google Apps Script + Sheets backend. Setup: [backend/SETUP.md](backend/SETUP.md) (Arabic).
-- `node build.mjs` builds `dist/`. `node test/backend.test.mjs` tests the backend. `python test/e2e.py real|demo` tests the whole flow (needs Playwright).
+- `node build.mjs` builds `dist/`. `node test/backend.test.mjs` tests the backend. `python test/e2e.py real|demo` tests the whole flow (needs Playwright; written before the form became WhatsApp only, so its form steps need updating).
 - `python test/og.py` remakes the share images. Run it if prices change.
 
 Own domain: set `siteUrl` in `src/config.json`, then add the domain in the repo's Pages settings.

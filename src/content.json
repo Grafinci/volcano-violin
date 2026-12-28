@@ -40,8 +40,8 @@
       "en": "Violin Lessons in Egypt | Private & Group | Volcano"
     },
     "description": {
-      "ar": "اتعلّم كمانجا من الصفر مع Volcano. برايفت 1200 ج أو جروب من 5 طلاب 800 ج للطالب، 4 حصص، كل حصة ساعة ونص. احجز في دقيقة أو كلّمنا واتساب.",
-      "en": "Learn violin from scratch with Volcano. Private 1,200 EGP or a group of 5 at 800 EGP each, 4 lessons of 90 minutes. Book in a minute or message us on WhatsApp."
+      "ar": "اتعلّم كمانجا من الصفر مع Volcano. برايفت 1200 ج أو جروب من 5 طلاب 600 ج للطالب، 4 حصص، كل حصة ساعة ونص. احجز في دقيقة أو كلّمنا واتساب.",
+      "en": "Learn violin from scratch with Volcano. Private 1,200 EGP or a group of 5 at 600 EGP each, 4 lessons of 90 minutes. Book in a minute or message us on WhatsApp."
     },
     "llmsSummary": {
       "ar": "Volcano أكاديمية موسيقى في مصر متخصصة في تعليم الكمانجا للمبتدئين وكل المستويات، برايفت أو في جروب من 5 طلاب.",
@@ -103,7 +103,7 @@
         "ar": "5 طلاب بيتعلّموا ويعزفوا مع بعض.",
         "en": "Five students learning and playing together."
       },
-      "price": 800,
+      "price": 600,
       "sessions": 4,
       "minutes": 90,
       "seats": 5,
@@ -370,8 +370,8 @@
             "en": "How much do violin lessons cost?"
           },
           "a": {
-            "ar": "البرايفت 1200 ج للطالب، والجروب 800 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص. يعني حصة البرايفت بـ 300 ج وحصة الجروب بـ 200 ج.",
-            "en": "Private is 1,200 EGP per student and group is 800 EGP per student. Both are 4 lessons of 90 minutes. That is 300 EGP per private lesson and 200 EGP per group lesson."
+            "ar": "البرايفت 1200 ج للطالب، والجروب 600 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص. يعني حصة البرايفت بـ 300 ج وحصة الجروب بـ 150 ج.",
+            "en": "Private is 1,200 EGP per student and group is 600 EGP per student. Both are 4 lessons of 90 minutes. That is 300 EGP per private lesson and 150 EGP per group lesson."
           }
         },
         {
@@ -440,8 +440,8 @@
         "en": "Book in a minute"
       },
       "text": {
-        "ar": "ابعت بياناتك، وهنكلّمك على واتساب نأكّد الميعاد.",
-        "en": "Send your details and we'll confirm the time with you on WhatsApp."
+        "ar": "املا البيانات وهيفتحلك واتساب برسالة جاهزة. ابعتها ونأكّد معاك الميعاد.",
+        "en": "Fill this in and WhatsApp opens with a ready message. Send it and we'll confirm the time with you."
       },
       "days": [
         {
@@ -533,12 +533,8 @@
       "en": "Anything to add? (optional)"
     },
     "submit": {
-      "ar": "ابعت الحجز",
-      "en": "Send booking"
-    },
-    "sending": {
-      "ar": "بيتبعت…",
-      "en": "Sending…"
+      "ar": "ابعت على واتساب",
+      "en": "Send on WhatsApp"
     },
     "errName": {
       "ar": "اكتب اسمك.",
@@ -548,21 +544,13 @@
       "ar": "الرقم مش مظبوط. اكتبه كده: 01012345678",
       "en": "That number doesn't look right. Write it like 01012345678"
     },
-    "doneTitle": {
-      "ar": "وصلنا حجزك.",
-      "en": "We got your booking."
-    },
-    "doneText": {
-      "ar": "هنكلّمك على واتساب نأكّد الميعاد. لو مستعجل، ابعتلنا إنت.",
-      "en": "We'll message you on WhatsApp to confirm the time. In a hurry? Message us first."
-    },
     "waTitle": {
       "ar": "فاضل خطوة واحدة.",
       "en": "One last step."
     },
     "waText": {
-      "ar": "ابعت الرسالة الجاهزة على واتساب عشان حجزك يوصلنا.",
-      "en": "Send the ready message on WhatsApp so your booking reaches us."
+      "ar": "واتساب اتفتح برسالة جاهزة. اضغط إرسال عشان حجزك يوصلنا. لو مفتحش، افتحه من هنا.",
+      "en": "WhatsApp opened with a ready message. Press send so your booking reaches us. If it didn't open, use this button."
     },
     "waButton": {
       "ar": "افتح واتساب",

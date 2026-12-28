@@ -108,32 +108,28 @@ const post = b => fetch(cfg.backend, { method: 'POST', body: JSON.stringify(b), 
 function count(name) { if (!preview && cfg.backend) post({ a: 'event', name }).catch(() => { }); }
 
 function form(f, on) {
-  const ui = k => pick(content.ui[k], lang), t0 = Date.now(), blank = f.innerHTML;
+  const ui = k => pick(content.ui[k], lang), blank = f.innerHTML;
   const bad = (n, msg) => { const el = f.elements[n]; el.setAttribute('aria-invalid', !!msg); document.getElementById('e-' + n).textContent = msg || ''; return !msg; };
   const vName = () => bad('name', f.elements.name.value.trim().length > 1 ? '' : ui('errName'));
   const vPhone = () => bad('phone', normPhone(f.elements.phone.value) ? '' : ui('errPhone'));
   on(f, 'input', e => { if (e.target.getAttribute('aria-invalid') === 'true') (e.target.name === 'name' ? vName : vPhone)(); });
-  on(f, 'submit', async e => {
+  on(f, 'submit', e => {
     e.preventDefault(); if (f.classList.contains('done')) return;
     const a = vName(), b = vPhone(); if (!a || !b) { f.elements[a ? 'phone' : 'name'].focus(); return; }
     const fd = new FormData(f), course = (content.courses || []).find(c => c.id === fd.get('course'));
     const lead = {
-      name: fd.get('name').trim(), phone: normPhone(fd.get('phone')), course: course ? course.id : '', price: course ? course.price : 0,
-      level: fd.get('level') || '', days: fd.getAll('days').join('، '), times: fd.getAll('times').join('، '), note: fd.get('note').trim(),
-      lang, source: new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).host !== location.host ? new URL(document.referrer).host : ''), website: fd.get('website'), ms: Date.now() - t0
+      name: fd.get('name').trim(), phone: normPhone(fd.get('phone')), course: course ? course.id : '', 
+      level: fd.get('level') || '', days: fd.getAll('days').join('، '), times: fd.getAll('times').join('، '), note: fd.get('note').trim()
     };
     const L = (k, v) => v ? `\n${ui(k).replace(/\s*\(.*\)/, '')}: ${v}` : '';
     const msg = (lang === 'ar' ? 'أهلًا Volcano، عايز أحجز حصص كمانجا.' : "Hi Volcano, I'd like to book violin lessons.") + L('name', lead.name) + (course ? L('course', `${pick(course.name, lang)} (${money(course.price)} ${pick(content.settings.currency, lang)})`) : '') + L('level', lead.level) + L('days', lead.days) + L('times', lead.times) + L('note', lead.note);
-    const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = ui('sending');
-    let saved = false;
-    if (!preview && cfg.backend) { try { saved = (await post({ a: 'lead', lead })).ok === true; } catch { } }
-    if (!cfg.backend) { // demo: the dashboard opened in this same browser can read it
-      try { const k = 'vlc_demo_leads', l = JSON.parse(localStorage.getItem(k) || '[]'); l.unshift({ ...lead, id: crypto.randomUUID(), created: new Date().toISOString(), status: 'new', paid: 0, group: '', memo: '' }); localStorage.setItem(k, JSON.stringify(l)); } catch { }
-    }
+    // WhatsApp only: nothing is stored. Opened inside the click so the browser does not block it.
+    const href = waLink(content, msg);
+    if (!preview) { count('whatsapp'); window.open(href, '_blank', 'noopener'); }
     const d = document.createElement('div'); d.className = 'form done'; d.tabIndex = -1;
     d.innerHTML = `<h3></h3><p></p><a class="btn" target="_blank" rel="noopener"></a><button type="button" class="again"></button>`;
-    d.children[0].textContent = ui(saved ? 'doneTitle' : 'waTitle'); d.children[1].textContent = ui(saved ? 'doneText' : 'waText');
-    d.children[2].textContent = ui('waButton'); d.children[2].href = waLink(content, msg); d.children[3].textContent = ui('again');
+    d.children[0].textContent = ui('waTitle'); d.children[1].textContent = ui('waText');
+    d.children[2].textContent = ui('waButton'); d.children[2].href = href; d.children[3].textContent = ui('again');
     f.replaceWith(d); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center' });
     d.children[3].onclick = () => { f.innerHTML = blank; d.replaceWith(f); f.elements.name.focus(); };
   });
