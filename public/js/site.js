@@ -6,92 +6,54 @@ let content = JSON.parse(document.getElementById('content').textContent);
 const lang = root.lang === 'en' ? 'en' : 'ar', pre = lang === 'en' ? '../' : '';
 const preview = new URLSearchParams(location.search).has('preview') && window.parent !== window;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const NS = 'http://www.w3.org/2000/svg';
 
-/* ---------- sound: Karplus-Strong plucked string, open violin strings G D A E ---------- */
-const HZ = [196, 293.66, 440, 659.25], buffers = [];
-let ac;
-function sound(i, vol = .5) {
-  if (!ac) return;
-  if (!buffers[i]) {
-    const sr = ac.sampleRate, n = Math.floor(sr * 1.8), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0);
-    const N = Math.round(sr / HZ[i]), ring = Float32Array.from({ length: N }, () => Math.random() * 2 - 1);
-    for (let k = 0; k < 3; k++) for (let j = 1; j < N; j++) ring[j] = (ring[j] + ring[j - 1]) / 2;
-    for (let j = 0, p = 0; j < n; j++) { const q = (p + 1) % N; d[j] = ring[p] * Math.min(1, (n - j) / 4000); ring[p] = (ring[p] + ring[q]) * .4975; p = q; }
-    let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); for (let j = 0; j < n; j++) d[j] /= m || 1;
-    buffers[i] = b;
+/* ---------- sound: a bowed violin note (sawtooth, late vibrato, body resonances, a small room) ---------- */
+let ac, out;
+function audio() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+    const n = Math.floor(ac.sampleRate * 1.6), ir = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.4); }
+    const v = ac.createConvolver(), g = ac.createGain(); v.buffer = ir; g.gain.value = .22; out.connect(v); v.connect(g).connect(ac.destination);
   }
-  const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buffers[i]; g.gain.value = Math.min(.6, vol); s.connect(g).connect(ac.destination); s.start();
+  ac.resume(); return ac;
 }
-const unlock = () => { try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch { } };
+function bow(hz, dur, vol, when) {
+  const t = audio().currentTime + when, o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter(), l = ac.createOscillator(), lg = ac.createGain();
+  o.type = 'sawtooth'; o.frequency.value = hz; l.frequency.value = 5.6; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(hz * .006, t + .28); l.connect(lg).connect(o.frequency); lp.type = 'lowpass'; lp.frequency.value = 4200;
+  let x = o; for (const [f, q, db] of [[480, 1.6, 6], [1150, 2, 5], [2900, 1.8, 7]]) { const b = ac.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = f; b.Q.value = q; b.gain.value = db; x.connect(b); x = b; }
+  x.connect(lp).connect(g).connect(out); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .07); g.gain.setValueAtTime(vol, t + dur - .09); g.gain.linearRampToValueAtTime(0, t + dur + .06); o.start(t); l.start(t); o.stop(t + dur + .1); l.stop(t + dur + .1);
+}
+// Twinkle in A: A A E E F# F# E, D D C# C# B B A
+const TUNE = [[440], [440], [659.25], [659.25], [740], [740], [659.25, 2], [587.33], [587.33], [554.37], [554.37], [493.88], [493.88], [440, 2]];
 
-/* ---------- string motion ---------- */
-const live = new Set(); let raf = 0;
-function tick(t) {
-  for (const s of live) {
-    const k = (t - s.t0) / 1000, a = s.amp * Math.exp(-k * 2.6);
-    if (a < .15) { live.delete(s); s.draw(0); } else s.draw(a * Math.cos(k * s.w));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), all = (s, r = app) => [...r.querySelectorAll(s)];
+let ctl, pulse = 0, busy = false;
+function init() {
+  ctl?.abort(); ctl = new AbortController();
+  const bye = fn => ctl.signal.addEventListener('abort', fn, { once: true }), on = (el, ev, fn, o) => el && el.addEventListener(ev, fn, { signal: ctl.signal, ...o });
+
+  // The light comes up on its own, then follows the pointer (or drifts, on a phone).
+  const pic = app.querySelector('[data-light]');
+  if (pic && !still) {
+    let x = .2, y = -.1, tx = .46, ty = .3, o = 0, run = false; const drift = matchMedia('(hover:none)').matches;
+    const step = t => { if (!run) return; if (drift) { tx = .46 + .16 * Math.sin(t / 2600); ty = .34 + .2 * Math.cos(t / 3400); } x += (tx - x) * .045; y += (ty - y) * .045; o += (.86 - o) * .03; pulse *= .93; const s = pic.style; s.setProperty('--x', x * 100 + '%'); s.setProperty('--y', y * 100 + '%'); s.setProperty('--o', Math.min(1, o + pulse)); s.setProperty('--p', pulse * .7); requestAnimationFrame(step); };
+    on(pic.parentElement, 'pointermove', e => { if (e.pointerType !== 'mouse') return; const r = pic.getBoundingClientRect(); tx = clamp((e.clientX - r.left) / r.width); ty = clamp((e.clientY - r.top) / r.height); });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !run) { run = true; requestAnimationFrame(step); } else if (!e.isIntersecting) run = false; }); io.observe(pic); bye(() => { run = false; io.disconnect(); });
   }
-  raf = live.size ? requestAnimationFrame(tick) : 0;
-}
-function pluck(s, amp) { if (!still) { s.amp = amp; s.t0 = performance.now(); live.add(s); raf ||= requestAnimationFrame(tick); } }
-function makeString(svg, i, width) {
-  const p = document.createElementNS(NS, 'path'); p.setAttribute('pathLength', 1); p.style.setProperty('--i', i); p.setAttribute('stroke-width', width); svg.append(p);
-  const s = { i, w: 46 + i * 9, amp: 0, t0: 0, x1: 0, y1: 0, x2: 0, y2: 0 };
-  s.draw = a => { const dx = s.x2 - s.x1, dy = s.y2 - s.y1, L = Math.hypot(dx, dy) || 1; p.setAttribute('d', `M${s.x1} ${s.y1}Q${(s.x1 + s.x2) / 2 - dy / L * a * 2} ${(s.y1 + s.y2) / 2 + dx / L * a * 2} ${s.x2} ${s.y2}`); };
-  return s;
-}
-
-let ctl;
-function init(first) {
-  ctl?.abort(); ctl = new AbortController(); live.clear();
-  const bye = fn => ctl.signal.addEventListener('abort', fn, { once: true });
-  const on = (el, ev, fn, o) => el && el.addEventListener(ev, fn, { signal: ctl.signal, ...o });
-
-  const stage = app.querySelector('[data-stage]');
-  if (stage) {
-    const svg = stage.querySelector('.strings'), pegs = [...stage.querySelectorAll('.peg')];
-    const strs = [5, 3.6, 2.5, 1.6].map((w, i) => makeString(svg, i, w));
-    const place = () => {
-      const cs = getComputedStyle(stage), v = n => parseFloat(cs.getPropertyValue(n)), W = stage.clientWidth, H = stage.clientHeight;
-      strs.forEach((s, i) => { s.x1 = W * (v('--kx') + v('--kg') * (i + 1)); s.y1 = -4; s.x2 = s.x1 - H * v('--ks'); s.y2 = H + 4; s.draw(0); pegs[i].style.left = s.x2 + (H * v('--ks')) * (34 / H) + 'px'; });
-    };
-    place(); const ro = new ResizeObserver(place); ro.observe(stage); bye(() => ro.disconnect());
-    const hit = (i, amp, vol) => { pluck(strs[i], amp); sound(i, vol); pegs[i].classList.add('on'); setTimeout(() => pegs[i].classList.remove('on'), 260); };
-    let last = null;
-    on(stage, 'pointermove', e => {
-      const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const side = strs.map(s => Math.sign(x - (s.x1 + (s.x2 - s.x1) * (y - s.y1) / (s.y2 - s.y1))));
-      if (last) side.forEach((v, i) => { if (v !== last.side[i]) { const sp = Math.min(26, 5 + Math.abs(x - last.x) * .6); hit(i, sp, sp / 50); } });
-      last = { side, x };
-    });
-    on(stage, 'pointerleave', () => last = null);
-    on(stage, 'pointerdown', e => {
-      unlock(); if (e.target.closest('.peg')) return;
-      const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const d = strs.map(s => Math.abs(x - (s.x1 + (s.x2 - s.x1) * (y - s.y1) / (s.y2 - s.y1)))), m = Math.min(...d);
-      if (m < 30) hit(d.indexOf(m), 18, .45);
-    });
-    pegs.forEach((b, i) => on(b, 'click', () => { unlock(); hit(i, 20, .5); }));
-    if (first) strs.forEach((s, i) => setTimeout(() => pluck(s, 14), 900 + i * 130));
-  }
-
-  app.querySelectorAll('.lessons li').forEach(li => {
-    const i = +li.dataset.row, svg = li.querySelector('.line'), s = makeString(svg, 0, [5, 3.6, 2.5, 1.6][i]); s.w = 46 + i * 9;
-    const place = () => { s.x2 = li.clientWidth; s.y1 = s.y2 = 1; s.draw(0); }; place();
-    const ro = new ResizeObserver(place); ro.observe(li); bye(() => ro.disconnect());
-    on(li, 'pointerenter', e => { if (e.pointerType === 'mouse') pluck(s, 7); });
-    on(li.querySelector('.note'), 'click', () => { unlock(); pluck(s, 12); sound(i, .5); });
+  // Words light up as you read.
+  if (!still) all('[data-say]').forEach(p => {
+    const w = p.textContent.split(' '); p.textContent = ''; const I = w.map((a, i) => { const e = document.createElement('i'); e.textContent = a; if (i) p.append(' '); p.append(e); return e; });
+    const rd = () => { const r = p.getBoundingClientRect(), k = clamp((innerHeight * .82 - r.top) / (r.height + innerHeight * .34)); I.forEach((a, i) => a.style.setProperty('--a', clamp(k * I.length * 1.06 - i, .22, 1))); }; on(window, 'scroll', rd, { passive: true }); rd();
   });
-
-  // Hide the floating button while the form is on screen, so it never covers a field.
-  const wa = app.querySelector('.wa'), bk = app.querySelector('.is-booking');
-  if (wa && bk) { const io = new IntersectionObserver(([e]) => wa.classList.toggle('away', e.isIntersecting), { rootMargin: '-25% 0px -25% 0px' }); io.observe(bk); bye(() => io.disconnect()); }
-  on(app, 'click', e => {
-    const c = e.target.closest('[data-course]'); if (c) { const r = [...app.querySelectorAll('[name=course]')].find(x => x.value === c.dataset.course); if (r) r.checked = true; }
-    if (e.target.closest('a[href^="https://wa.me"]')) count('whatsapp');
-    const m = app.querySelector('.menu[open]'); if (m && (!m.contains(e.target) || e.target.closest('a'))) m.open = false;
-  });
+  // The photo follows the step.
+  all('.six').forEach(s => { const li = all('.steps li', s), sets = ['.dy.st', '.nt.st'].map(q => all(q, s)), io = new IntersectionObserver(E => E.forEach(e => { if (e.isIntersecting) { const i = li.indexOf(e.target); sets.forEach(a => a.forEach((m, k) => m.classList.toggle('on', k === i))); } }), { rootMargin: '-45% 0px -50% 0px' }); li.forEach(l => io.observe(l)); bye(() => io.disconnect()); });
+  // The tune: every note is a breath of light.
+  all('[data-play]').forEach(b => on(b, 'click', () => {
+    if (busy) return; busy = true; let t = 0; const M = all('.is-moment');
+    TUNE.forEach(([hz, n = 1]) => { const d = .5 * n; bow(hz, d * .94, .26, t); setTimeout(() => { pulse = .4; M.forEach(m => { m.style.setProperty('--b', 1.15); m.style.setProperty('--b2', 1.09); setTimeout(() => { m.style.setProperty('--b', .5); m.style.setProperty('--b2', .97); }, d * 520); }); }, t * 1000); t += d; });
+    setTimeout(() => { busy = false; M.forEach(m => m.removeAttribute('style')); }, t * 1000 + 300);
+  }));
+  on(app, 'click', e => { if (e.target.closest('a[href^="https://wa.me"]')) count('whatsapp'); const m = app.querySelector('.menu[open]'); if (m && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
   const f = app.querySelector('[data-form]'); if (f) form(f, on);
 }
 
@@ -127,7 +89,7 @@ function form(f, on) {
     const href = waLink(content, msg);
     if (!preview) { count('whatsapp'); window.open(href, '_blank', 'noopener'); }
     const d = document.createElement('div'); d.className = 'form done'; d.tabIndex = -1;
-    d.innerHTML = `<h3></h3><p></p><a class="btn" target="_blank" rel="noopener"></a><button type="button" class="again"></button>`;
+    d.innerHTML = `<h3></h3><p></p><a class="cta" target="_blank" rel="noopener"></a><button type="button" class="lk"></button>`;
     d.children[0].textContent = ui('waTitle'); d.children[1].textContent = ui('waText');
     d.children[2].textContent = ui('waButton'); d.children[2].href = href; d.children[3].textContent = ui('again');
     f.replaceWith(d); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center' });
@@ -140,7 +102,7 @@ function apply(c) {
   const y = scrollY; content = c;
   document.getElementById('theme').textContent = themeCSS(c, lang);
   document.title = pick(c.seo.title, lang);
-  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre }); init(false); scrollTo({ top: y, behavior: 'instant' });
+  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre }); init(); scrollTo({ top: y, behavior: 'instant' });
 }
 if (preview) {
   addEventListener('message', e => {
@@ -156,4 +118,4 @@ if (preview) {
   if (!cfg.ssr) fetch(`${cfg.backend}?a=content&rev=${content.rev || 0}`).then(r => r.json()).then(r => { if (r.content && r.content.rev > (content.rev || 0) && !touched) apply(r.content); }).catch(() => { });
   if (!sessionStorage.vlc_v) { sessionStorage.vlc_v = 1; count('visit'); }
 }
-init(true);
+init();

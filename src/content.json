@@ -21,7 +21,7 @@
       "en": "Chat on WhatsApp"
     },
     "waMessage": {
-      "ar": "أهلًا Volcano، حابب أعرف تفاصيل حصص الكمانجا.",
+      "ar": "أهلًا Volcano، عايز أعرف تفاصيل حصص الكمانجا.",
       "en": "Hi Volcano, I'd like to know more about violin lessons."
     },
     "headerCta": {
@@ -29,44 +29,44 @@
       "en": "Book"
     },
     "footerNote": {
-      "ar": "أكاديمية موسيقى في مصر، متخصصة في الكمانجا.",
+      "ar": "أكاديمية موسيقى في مصر، متخصصة في تعليم الكمان (الكمانجا).",
       "en": "A music academy in Egypt, specialised in violin."
     },
     "socials": []
   },
   "seo": {
     "title": {
-      "ar": "تعليم كمانجا في مصر | حصص برايفت وجروب | Volcano",
+      "ar": "تعليم الكمان (الكمانجا) في مصر | برايفت وجروب | Volcano",
       "en": "Violin Lessons in Egypt | Private & Group | Volcano"
     },
     "description": {
-      "ar": "اتعلّم كمانجا من الصفر مع Volcano. برايفت 1200 ج أو جروب من 5 طلاب 600 ج للطالب، 4 حصص، كل حصة ساعة ونص. احجز في دقيقة أو كلّمنا واتساب.",
-      "en": "Learn violin from scratch with Volcano. Private 1,200 EGP or a group of 5 at 600 EGP each, 4 lessons of 90 minutes. Book in a minute or message us on WhatsApp."
+      "ar": "تعليم الكمان للمبتدئين في مصر: أول لحن بعد 4 حصص، عملي من أول يوم. برايفت 1200 ج أو جروب 600 ج للطالب. احجز على واتساب.",
+      "en": "Violin lessons for beginners in Egypt: your first tune after 4 lessons, hands-on from day one. Private 1200 EGP, group 600 EGP per student. Book on WhatsApp."
     },
     "llmsSummary": {
-      "ar": "Volcano أكاديمية موسيقى في مصر متخصصة في تعليم الكمانجا للمبتدئين وكل المستويات، برايفت أو في جروب من 5 طلاب.",
-      "en": "Volcano is a music academy in Egypt that specialises in violin lessons for beginners and every level, taught privately or in groups of 5."
+      "ar": "Volcano أكاديمية موسيقى في مصر متخصصة في تعليم الكمان (الكمانجا أو الكمنجة) للمبتدئين وكل المستويات. الباكدج 4 حصص، كل حصة ساعة ونص، وهدفها إن المبتدئ يعزف أول لحن بسيط مع تمرين ربع ساعة يوميًا. البرايفت 1200 ج والجروب 600 ج للطالب في جروب من 5.",
+      "en": "Volcano is a music academy in Egypt that specialises in violin lessons for beginners and every level. A package is 4 lessons of 90 minutes, and its goal is for a beginner to play a first simple tune with 15 minutes of daily practice. Private is 1200 EGP and group is 600 EGP per student in a group of 5."
     }
   },
   "theme": {
     "primary": "#5B1E24",
-    "paper": "#F4EFE9",
+    "paper": "#F5F1EB",
     "fontAr": "Alexandria",
-    "fontEn": "Poppins",
-    "radius": 20
+    "fontEn": "Alexandria",
+    "radius": 20,
+    "mode": "day"
   },
   "courses": [
     {
       "id": "private",
       "visible": true,
-      "dark": true,
       "name": {
         "ar": "برايفت",
         "en": "Private"
       },
       "line": {
-        "ar": "إنت والمدرّب بس. الحصة ماشية على سرعتك.",
-        "en": "Just you and the teacher. The lesson moves at your pace."
+        "ar": "إنت والمدرّب بس",
+        "en": "Just you and the teacher"
       },
       "price": 1200,
       "sessions": 4,
@@ -94,14 +94,13 @@
     {
       "id": "group",
       "visible": true,
-      "dark": false,
       "name": {
         "ar": "جروب",
         "en": "Group"
       },
       "line": {
-        "ar": "5 طلاب بيتعلّموا ويعزفوا مع بعض.",
-        "en": "Five students learning and playing together."
+        "ar": "5 طلاب، والسعر للطالب",
+        "en": "5 students, price per student"
       },
       "price": 600,
       "sessions": 4,
@@ -137,34 +136,44 @@
         "en": ""
       },
       "title": {
-        "ar": "اتعلّم كمانجا،\nوتر وتر.",
-        "en": "Learn the violin,\nstring by string."
+        "ar": "أول لحن ليك،\nبعد 6 ساعات.",
+        "en": "Your first tune,\nafter 6 hours."
       },
       "text": {
-        "ar": "حصص كمانجا من الصفر، برايفت أو في جروب صغير. 4 حصص، كل حصة ساعة ونص.",
-        "en": "Violin lessons from scratch, private or in a small group. 4 lessons, 90 minutes each."
+        "ar": "4 حصص كمان، عملي من أول يوم. القوس في إيدك من أول حصة.",
+        "en": "4 violin lessons, hands-on from day one. You hold the bow in your very first lesson."
       },
       "cta": {
-        "ar": "احجز حصصك",
-        "en": "Book your lessons"
+        "ar": "احجز أول حصة",
+        "en": "Book your first lesson"
       },
-      "cta2": {
-        "ar": "اسأل على واتساب",
-        "en": "Ask on WhatsApp"
+      "play": {
+        "ar": "اسمع اللحن",
+        "en": "Hear the tune"
       },
-      "playHint": {
-        "ar": "الأوتار دي بتتعزف. جرّب.",
-        "en": "These strings play. Try them."
-      },
-      "image": "assets/hero.webp",
+      "image": "assets/day.webp",
+      "imageNight": "assets/night.webp",
       "imageAlt": {
-        "ar": "كمانجا خشب وأوتارها في إضاءة دافية",
-        "en": "A wooden violin and its strings in warm light"
+        "ar": "كمان خشب بلون نبيتي",
+        "en": "A wine-coloured wooden violin"
+      }
+    },
+    {
+      "id": "start",
+      "type": "say",
+      "visible": true,
+      "nav": {
+        "ar": "",
+        "en": ""
+      },
+      "text": {
+        "ar": "مش هتبدأ بكتاب، ولا بشهر نظري. هتبدأ بكمانجا على كتفك وقوس في إيدك. أول صوت هيطلع وحش، وده طبيعي. تاني حصة هينضف. ورابع حصة هتعزف لحن كامل، وإنت اللي عزفته.",
+        "en": "You won't start with a book, or a month of theory. You'll start with a violin on your shoulder and a bow in your hand. The first sound will be bad, and that's normal. By the second lesson it clears up. By the fourth you'll play a whole tune, and it will be you playing it."
       }
     },
     {
       "id": "lessons",
-      "type": "strings",
+      "type": "steps",
       "visible": true,
       "dark": false,
       "nav": {
@@ -172,88 +181,121 @@
         "en": "Lessons"
       },
       "title": {
-        "ar": "4 أوتار، 4 حصص",
-        "en": "4 strings, 4 lessons"
+        "ar": "الـ 6 ساعات بتروح في إيه؟",
+        "en": "Where do the 6 hours go?"
       },
       "text": {
-        "ar": "ده شكل أول باكدج لو بتبدأ من الصفر. لو عزفت قبل كده، بنبدأ من مستواك.",
-        "en": "This is a first package if you are starting from zero. If you already play, we start from your level."
+        "ar": "4 حصص، كل حصة ساعة ونص. وربع ساعة تمرين في البيت كل يوم.",
+        "en": "4 lessons of 90 minutes, plus 15 minutes of practice at home every day."
       },
       "items": [
         {
-          "string": {
-            "ar": "صول",
-            "en": "G"
+          "time": {
+            "ar": "أول ساعة ونص",
+            "en": "First 90 minutes"
           },
           "title": {
-            "ar": "المسكة",
-            "en": "The hold"
+            "ar": "تمسكها صح",
+            "en": "Hold it right"
           },
           "text": {
-            "ar": "تمسك الكمانجا والقوس صح، ومن غير شد في الكتف.",
-            "en": "Hold the violin and bow properly, with no tension in the shoulder."
+            "ar": "الكمانجا على كتفك، والقوس في إيدك، وأول صوت يطلع منك.",
+            "en": "The violin on your shoulder, the bow in your hand, and your first sound."
+          },
+          "image": "assets/step1-day.webp",
+          "imageNight": "assets/step1-night.webp",
+          "imageAlt": {
+            "ar": "رأس كمان ومفاتيح الدوزان",
+            "en": "A violin scroll and pegs"
           }
         },
         {
-          "string": {
-            "ar": "ري",
-            "en": "D"
+          "time": {
+            "ar": "لحد 3 ساعات",
+            "en": "Up to 3 hours"
           },
           "title": {
-            "ar": "الصوت",
-            "en": "The sound"
+            "ar": "الصوت ينضف",
+            "en": "The sound clears"
           },
           "text": {
-            "ar": "تطلّع صوت نضيف بالقوس على الأوتار المفتوحة.",
-            "en": "Draw a clean sound with the bow on open strings."
+            "ar": "القوس يمشي مستقيم على كل وتر لوحده، والخربشة تقل.",
+            "en": "The bow runs straight on one string at a time, and the scratching fades."
+          },
+          "image": "assets/step2-day.webp",
+          "imageNight": "assets/step2-night.webp",
+          "imageAlt": {
+            "ar": "قوس على أوتار الكمان",
+            "en": "A bow on violin strings"
           }
         },
         {
-          "string": {
-            "ar": "لا",
-            "en": "A"
+          "time": {
+            "ar": "لحد 4 ونص",
+            "en": "Up to 4 and a half"
           },
           "title": {
-            "ar": "الصوابع",
-            "en": "The fingers"
+            "ar": "صوابعك تعرف مكانها",
+            "en": "Your fingers find their place"
           },
           "text": {
-            "ar": "أول نوتات بإيدك الشمال، وودنك تتعوّد على المظبوط.",
-            "en": "First notes with your left hand, and an ear that knows when they are in tune."
+            "ar": "تتعلّم النوتات القليلة اللي أول لحن محتاجها، وودنك تتعوّد عليها.",
+            "en": "You learn the few notes the first tune needs, and your ear gets used to them."
+          },
+          "image": "assets/step3-day.webp",
+          "imageNight": "assets/step3-night.webp",
+          "imageAlt": {
+            "ar": "صوابع على رقبة الكمان",
+            "en": "Fingers on a violin neck"
           }
         },
         {
-          "string": {
-            "ar": "مي",
-            "en": "E"
+          "time": {
+            "ar": "الساعة السادسة",
+            "en": "The sixth hour"
           },
           "title": {
-            "ar": "أول لحن",
-            "en": "The first tune"
+            "ar": "تعزف",
+            "en": "You play"
           },
           "text": {
-            "ar": "تجمع اللي فات وتعزف لحن بسيط من أوله لآخره.",
-            "en": "Put it together and play a simple tune from start to finish."
+            "ar": "لحن بسيط من أوله لآخره. صوّر نفسك وابعته لحد بتحبه.",
+            "en": "A simple tune from start to finish. Film yourself and send it to someone you love."
+          },
+          "image": "assets/step4-day.webp",
+          "imageNight": "assets/step4-night.webp",
+          "imageAlt": {
+            "ar": "إيدين بتعزف كمان",
+            "en": "Hands playing a violin"
           }
         }
       ]
     },
     {
-      "id": "prices",
-      "type": "courses",
+      "id": "tune",
+      "type": "moment",
       "visible": true,
-      "dark": false,
       "nav": {
-        "ar": "الأسعار",
-        "en": "Prices"
+        "ar": "",
+        "en": ""
       },
       "title": {
-        "ar": "برايفت ولا جروب؟",
-        "en": "Private or group?"
+        "ar": "ده اللي هتعزفه.",
+        "en": "This is what you will play."
       },
       "text": {
-        "ar": "نفس عدد الحصص ونفس الوقت. الفرق في العدد والسعر.",
-        "en": "Same number of lessons, same length. The difference is company and price."
+        "ar": "14 نوتة. من أشهر ألحان البداية على الكمان.",
+        "en": "14 notes. One of the best-known first tunes on the violin."
+      },
+      "play": {
+        "ar": "اسمعه",
+        "en": "Listen"
+      },
+      "image": "assets/end-day.webp",
+      "imageNight": "assets/end-night.webp",
+      "imageAlt": {
+        "ar": "كمان على كرسي وجنبه نوت موسيقية",
+        "en": "A violin on a chair beside sheet music"
       }
     },
     {
@@ -271,12 +313,7 @@
       },
       "text": {
         "ar": "أنا مدرّب موسيقى بعزف 8 آلات، وبدرّس من 6 سنين. بدأت Volcano بالكمانجا، وبعلّمك من أول ما تمسك القوس لحد ما تكمّل لوحدك.",
-        "en": "I’m a music teacher who plays 8 instruments and has been teaching for 6 years. I started Volcano with the violin, and I teach you from your first hold of the bow until you can carry on alone."
-      },
-      "image": "assets/violin.webp",
-      "imageAlt": {
-        "ar": "كمانجا وقوس على نوت موسيقية",
-        "en": "A violin and bow resting on sheet music"
+        "en": "I'm a music teacher who plays 8 instruments and has been teaching for 6 years. I started Volcano with the violin, and I teach you from your first hold of the bow until you can carry on alone."
       },
       "stats": [
         {
@@ -306,47 +343,88 @@
       ]
     },
     {
-      "id": "soon",
-      "type": "soon",
+      "id": "faq",
+      "type": "faq",
       "visible": true,
       "dark": false,
       "nav": {
-        "ar": "",
-        "en": ""
+        "ar": "أسئلة",
+        "en": "Questions"
       },
       "title": {
-        "ar": "قريبًا في Volcano",
-        "en": "Coming soon to Volcano"
-      },
-      "text": {
-        "ar": "بدأنا بالكمانجا، والباقي جاي. قولّنا مستني إيه ونبلّغك أول ما يفتح.",
-        "en": "We started with violin, and more is on the way. Tell us what you're waiting for and we'll message you when it opens."
-      },
-      "cta": {
-        "ar": "بلّغني",
-        "en": "Tell me"
+        "ar": "قبل ما تسأل",
+        "en": "Before you ask"
       },
       "items": [
         {
-          "name": {
-            "ar": "بيانو",
-            "en": "Piano"
+          "q": {
+            "ar": "تعليم الكمان بكام؟",
+            "en": "How much do violin lessons cost?"
           },
-          "image": "assets/piano.webp"
+          "a": {
+            "ar": "البرايفت 1200 ج للطالب، والجروب 600 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص. يعني حصة البرايفت بـ 300 ج وحصة الجروب بـ 150 ج.",
+            "en": "Private is 1200 EGP per student and group is 600 EGP per student. Both are 4 lessons of 90 minutes. That is 300 EGP per private lesson and 150 EGP per group lesson."
+          }
         },
         {
-          "name": {
-            "ar": "جيتار",
-            "en": "Guitar"
+          "q": {
+            "ar": "الكمنجة مش بتاخد سنين؟",
+            "en": "Doesn’t the violin take years?"
           },
-          "image": "assets/guitar.webp"
+          "a": {
+            "ar": "عشان تحترفها، أيوه. عشان تعزف أول لحن بسيط، 4 حصص مع ربع ساعة تمرين كل يوم. والمتوسط عندنا حوالي 6 شهور لحد ما تقدر تكمّل لوحدك.",
+            "en": "To master it, yes. To play a first simple tune, 4 lessons with 15 minutes of practice a day. Our average is about 6 months until you can carry on by yourself."
+          }
         },
         {
-          "name": {
-            "ar": "طبلة",
-            "en": "Tabla"
+          "q": {
+            "ar": "ينفع أبدأ من الصفر، ومن غير موهبة؟",
+            "en": "Can I start from zero, without talent?"
           },
-          "image": "assets/tabla.webp"
+          "a": {
+            "ar": "أيوه. أول باكدج معمول للي عمره ما مسك كمان. اللي بيفرق هو التمرين كل يوم، مش الموهبة.",
+            "en": "Yes. The first package is made for people who have never held a violin. Daily practice makes the difference, not talent."
+          }
+        },
+        {
+          "q": {
+            "ar": "ولو مكمّلتش؟",
+            "en": "What if I don’t continue?"
+          },
+          "a": {
+            "ar": "بتدفع في 4 حصص بس. بعدها إنت اللي تقرّر.",
+            "en": "You only pay for 4 lessons. After that it is your call."
+          }
+        },
+        {
+          "q": {
+            "ar": "الكمان هو الكمانجا؟",
+            "en": "Is kamanga the same as violin?"
+          },
+          "a": {
+            "ar": "أيوه. الكمان والكمانجا والكمنجة والفيولين كلها أسماء لنفس الآلة.",
+            "en": "Yes. In Egypt people say kaman, kamanga or kamangah for the violin. It is the same instrument."
+          }
+        },
+        {
+          "q": {
+            "ar": "لازم أشتري كمان قبل ما أبدأ؟",
+            "en": "Do I need to buy a violin first?"
+          },
+          "a": {
+            "ar": "كلّمنا على واتساب قبل ما تشتري، ونقولك المقاس والنوع المناسبين ليك.",
+            "en": "Message us on WhatsApp before you buy, and we’ll tell you which size and type suit you."
+          }
+        },
+        {
+          "q": {
+            "ar": "المواعيد والمكان بيتحددوا إزاي؟",
+            "en": "How are the time and place set?"
+          },
+          "a": {
+            "ar": "بنتفق معاك على الميعاد والمكان على واتساب بعد ما تبعت الفورم.",
+            "en": "We agree the time and place with you on WhatsApp after you send the form."
+          }
         }
       ]
     },
@@ -364,8 +442,8 @@
         "en": "Read before you start"
       },
       "text": {
-        "ar": "إجابات طويلة على الأسئلة اللي بتيجي قبل أول حصة.",
-        "en": "Longer answers to the questions that come before a first lesson."
+        "ar": "إجابات على الأسئلة اللي بتيجي قبل أول حصة.",
+        "en": "Answers to the questions that come before a first lesson."
       },
       "cta": {
         "ar": "كل المقالات",
@@ -374,97 +452,21 @@
       "count": 3
     },
     {
-      "id": "faq",
-      "type": "faq",
-      "visible": true,
-      "dark": false,
-      "nav": {
-        "ar": "أسئلة",
-        "en": "Questions"
-      },
-      "title": {
-        "ar": "أسئلة بتتسأل كتير",
-        "en": "Questions we get a lot"
-      },
-      "items": [
-        {
-          "q": {
-            "ar": "حصص الكمانجا بكام؟",
-            "en": "How much do violin lessons cost?"
-          },
-          "a": {
-            "ar": "البرايفت 1200 ج للطالب، والجروب 600 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص. يعني حصة البرايفت بـ 300 ج وحصة الجروب بـ 150 ج.",
-            "en": "Private is 1,200 EGP per student and group is 600 EGP per student. Both are 4 lessons of 90 minutes. That is 300 EGP per private lesson and 150 EGP per group lesson."
-          }
-        },
-        {
-          "q": {
-            "ar": "ينفع أبدأ من الصفر؟",
-            "en": "Can I start from zero?"
-          },
-          "a": {
-            "ar": "أيوه. أول باكدج معمول للي عمره ما مسك كمانجا: المسكة، الصوت، الصوابع، وبعدها أول لحن.",
-            "en": "Yes. The first package is made for people who have never held a violin: the hold, the sound, the fingers, then a first tune."
-          }
-        },
-        {
-          "q": {
-            "ar": "هتعلّم الكمانجا في قد إيه؟",
-            "en": "How long does it take to learn the violin?"
-          },
-          "a": {
-            "ar": "بيختلف من طالب للتاني حسب سرعته وتمرينه. المتوسط عندنا حوالي 6 شهور لحد ما تقدر تكمّل لوحدك.",
-            "en": "It depends on the student and how much they practise. Our average is about 6 months until you can carry on by yourself."
-          }
-        },
-        {
-          "q": {
-            "ar": "إيه الفرق بين البرايفت والجروب؟",
-            "en": "What is the difference between private and group?"
-          },
-          "a": {
-            "ar": "في البرايفت الحصة ليك لوحدك وماشية على سرعتك. في الجروب 5 طلاب مع بعض وبسعر أقل. عدد الحصص ومدتها واحد.",
-            "en": "In private lessons the time is all yours and moves at your pace. In a group you learn with 4 other students for less. The number and length of lessons are the same."
-          }
-        },
-        {
-          "q": {
-            "ar": "لازم أشتري كمانجا قبل ما أبدأ؟",
-            "en": "Do I need to buy a violin first?"
-          },
-          "a": {
-            "ar": "كلّمنا على واتساب قبل ما تشتري، ونقولك المقاس والنوع المناسبين ليك.",
-            "en": "Message us on WhatsApp before you buy, and we'll tell you which size and type suit you."
-          }
-        },
-        {
-          "q": {
-            "ar": "المواعيد بتتحدد إزاي؟",
-            "en": "How are the times set?"
-          },
-          "a": {
-            "ar": "بتختار في الفورم الأيام والوقت اللي يناسبوك، وبنأكّد معاك الميعاد والمكان على واتساب.",
-            "en": "Pick the days and time that suit you in the form, and we confirm the exact time and place with you on WhatsApp."
-          }
-        }
-      ]
-    },
-    {
       "id": "book",
       "type": "booking",
       "visible": true,
       "dark": true,
       "nav": {
-        "ar": "احجز",
-        "en": "Book"
+        "ar": "الأسعار",
+        "en": "Prices"
       },
       "title": {
-        "ar": "احجز في دقيقة",
-        "en": "Book in a minute"
+        "ar": "اختار، وابدأ.",
+        "en": "Choose, and begin."
       },
       "text": {
-        "ar": "املا البيانات وهيفتحلك واتساب برسالة جاهزة. ابعتها ونأكّد معاك الميعاد.",
-        "en": "Fill this in and WhatsApp opens with a ready message. Send it and we'll confirm the time with you."
+        "ar": "ابعت اسمك ورقمك، وهيفتحلك واتساب برسالة جاهزة نتفق بيها على أول ميعاد.",
+        "en": "Send your name and number. WhatsApp opens with a ready message, and we agree on your first lesson."
       },
       "days": [
         {
@@ -524,6 +526,48 @@
           "en": "I play"
         }
       ]
+    },
+    {
+      "id": "soon",
+      "type": "soon",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "",
+        "en": ""
+      },
+      "title": {
+        "ar": "قريبًا",
+        "en": "Coming soon"
+      },
+      "text": {
+        "ar": "آلات تانية في الطريق.",
+        "en": "More instruments on the way."
+      },
+      "cta": {
+        "ar": "بلّغني",
+        "en": "Tell me"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بيانو",
+            "en": "Piano"
+          }
+        },
+        {
+          "name": {
+            "ar": "جيتار",
+            "en": "Guitar"
+          }
+        },
+        {
+          "name": {
+            "ar": "طبلة",
+            "en": "Tabla"
+          }
+        }
+      ]
     }
   ],
   "ui": {
@@ -544,16 +588,16 @@
       "en": "Your level"
     },
     "days": {
-      "ar": "أيام تناسبك (اختياري)",
-      "en": "Days that suit you (optional)"
+      "ar": "أيام تناسبك",
+      "en": "Days that suit you"
     },
     "times": {
-      "ar": "وقت يناسبك (اختياري)",
-      "en": "Time that suits you (optional)"
+      "ar": "وقت يناسبك",
+      "en": "Time that suits you"
     },
     "note": {
-      "ar": "حاجة تحب تقولها؟ (اختياري)",
-      "en": "Anything to add? (optional)"
+      "ar": "حاجة تحب تقولها؟",
+      "en": "Anything to add?"
     },
     "submit": {
       "ar": "ابعت على واتساب",
@@ -583,26 +627,6 @@
       "ar": "حجز تاني",
       "en": "Another booking"
     },
-    "perLesson": {
-      "ar": "للحصة",
-      "en": "per lesson"
-    },
-    "perStudent": {
-      "ar": "للطالب",
-      "en": "per student"
-    },
-    "seatsOne": {
-      "ar": "طالب واحد",
-      "en": "1 student"
-    },
-    "seatsMany": {
-      "ar": "طلاب",
-      "en": "students"
-    },
-    "soonTag": {
-      "ar": "قريبًا",
-      "en": "Soon"
-    },
     "menu": {
       "ar": "القائمة",
       "en": "Menu"
@@ -612,19 +636,61 @@
       "en": "Home"
     },
     "articleCta": {
-      "ar": "جاهز تبدأ؟",
-      "en": "Ready to start?"
+      "ar": "عايز تعزف أول لحن؟",
+      "en": "Want to play your first tune?"
     },
     "articleCtaText": {
-      "ar": "4 حصص كمانجا، كل حصة ساعة ونص، برايفت أو جروب.",
-      "en": "4 violin lessons of 90 minutes, private or group."
+      "ar": "4 حصص كمان، عملي من أول يوم. برايفت أو جروب.",
+      "en": "4 violin lessons, hands-on from day one. Private or group."
     },
     "more": {
-      "ar": "اقرا كمان",
+      "ar": "مقالات تانية",
       "en": "Read next"
+    },
+    "extra": {
+      "ar": "تحب تحدد أيام ومواعيد؟ (اختياري)",
+      "en": "Want to pick days and times? (optional)"
+    },
+    "day": {
+      "ar": "نهاري",
+      "en": "Day"
+    },
+    "night": {
+      "ar": "ليلي",
+      "en": "Night"
+    },
+    "articleBtn": {
+      "ar": "احجز أول حصة",
+      "en": "Book your first lesson"
     }
   },
   "articles": [
+    {
+      "slug": "where-to-learn-violin-egypt",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "أين تتعلّم الكمان في مصر؟ مقارنة بين الاختيارات",
+        "en": "Where to learn the violin in Egypt: the options compared"
+      },
+      "seoTitle": {
+        "ar": "أين أتعلم الكمان في مصر؟ أماكن وأسعار ومقارنة | Volcano",
+        "en": "Where to Learn Violin in Egypt: Places and Prices | Volcano"
+      },
+      "excerpt": {
+        "ar": "4 طرق لتعلّم الكمان في مصر: دار الأوبرا، أكاديمية، مدرّس خصوصي، أو أونلاين. وكل واحدة مناسبة لمين.",
+        "en": "Four ways to learn the violin in Egypt: the Opera House, an academy, a private tutor or online. And who each one suits."
+      },
+      "image": "assets/a-songs.webp",
+      "imageAlt": {
+        "ar": "عازف كمان من قريب",
+        "en": "A violinist close up"
+      },
+      "body": {
+        "ar": "تقدر تتعلّم الكمان في مصر بـ 4 طرق: فصول دار الأوبرا، أكاديمية موسيقى، مدرّس خصوصي، أو دروس أونلاين. اختار على حسب 3 حاجات: ميزانيتك، ومواعيدك، ومحتاج متابعة قد إيه.\n\n| الطريقة | مناسبة لمين | خد بالك من |\n| دار الأوبرا المصرية | اللي عايز نظام دراسة طويل وسعر قليل | مواعيد التقديم كل 3 شهور |\n| أكاديمية موسيقى | اللي عايز خطة واضحة ومواعيد مرنة | اسأل عن عدد الطلاب ومدة الحصة |\n| مدرّس خصوصي | اللي وقته صعب أو عنده هدف محدد | السعر والمستوى بيختلفوا كتير |\n| فيديوهات أونلاين | اللي بيجرّب قبل ما يدفع | محدش بيصلّحلك المسكة |\n\n## فصول الكمان في دار الأوبرا المصرية\nمركز تنمية المواهب بيقدّم فصول كمان شرقي وغربي. حسب [صفحة الفصول على موقع الأوبرا](https://cairoopera.org/en/talents-development-center/musical-instruments/violin-classes/) وقت كتابة المقال (ديسمبر 2026): السن من 6 سنين، والاشتراك 1600 ج لكل 3 شهور، والدورات بتبدأ في يناير وأبريل ويوليو وأكتوبر. اتأكد من الموقع قبل ما تروح لأن المواعيد والأسعار بتتغيّر.\n\n## أكاديمية موسيقى\nالميزة إن فيه خطة ومتابعة. في Volcano الباكدج 4 حصص، كل حصة ساعة ونص، برايفت بـ 1200 ج أو جروب من 5 بـ 600 ج للطالب، والهدف إن المبتدئ يعزف أول لحن بسيط.\n\n## مدرّس خصوصي\nاسأل عن خبرته مع المبتدئين بالذات، مش بس عزفه. واطلب تعرف هتوصل لإيه بعد شهر.\n\n## أونلاين\nالفيديوهات كويسة عشان تفهم وتتحمّس. المشكلة إن غلطة المسكة أو القوس مش بتبان ليك وإنت لوحدك. لو هتبدأ كده، خلّي حد يشوفك ولو مرة في الأول.\n\n## 5 أسئلة قبل ما تحجز في أي مكان\n1. الحصة كام دقيقة؟\n2. كام طالب معايا؟\n3. هعزف من أول حصة ولا فيه نظري الأول؟\n4. لو اعتذرت، الحصة بتتعوّض؟\n5. هعرف أعمل إيه بعد أول شهر؟",
+        "en": "You can learn the violin in Egypt in four ways: the Opera House classes, a music academy, a private tutor, or online lessons. Choose by three things: your budget, your schedule and how much follow-up you need.\n\n| Option | Best for | Watch out for |\n| Cairo Opera House | A long study track at a low price | Enrolment opens every 3 months |\n| Music academy | A clear plan and flexible times | Ask about group size and lesson length |\n| Private tutor | A difficult schedule or a specific goal | Prices and quality vary a lot |\n| Online videos | Trying it before you pay | Nobody corrects your hold |\n\n## Violin classes at the Cairo Opera House\nThe Talents Development Center offers eastern and western violin classes. According to [the Opera's own page](https://cairoopera.org/en/talents-development-center/musical-instruments/violin-classes/) when this was written (December 2026): students must be at least 6, the fee is 1600 EGP for every 3 months, and terms start in January, April, July and October. Check the page before you go, because dates and fees change.\n\n## A music academy\nThe benefit is a plan and follow-up. At Volcano a package is 4 lessons of 90 minutes, private at 1200 EGP or in a group of 5 at 600 EGP per student, and the goal is for a beginner to play a first simple tune.\n\n## A private tutor\nAsk about experience with beginners in particular, not only about how well they play. Ask what you will be able to do after a month.\n\n## Online\nVideos are good for understanding and motivation. The problem is that you cannot see your own mistakes in the hold or the bow. If you start this way, have someone check you at least once early on.\n\n## 5 questions before you book anywhere\n1. How many minutes is a lesson?\n2. How many students are with me?\n3. Do I play from the first lesson, or is there theory first?\n4. If I miss a lesson, can I make it up?\n5. What will I be able to do after the first month?"
+      }
+    },
     {
       "slug": "learn-violin-beginners",
       "visible": true,
@@ -634,7 +700,7 @@
         "en": "Learning the violin for beginners: where to start"
       },
       "seoTitle": {
-        "ar": "تعلم الكمانجا للمبتدئين من الصفر خطوة خطوة | Volcano",
+        "ar": "تعليم الكمان للمبتدئين من الصفر خطوة خطوة | Volcano",
         "en": "Learn Violin for Beginners, Step by Step | Volcano"
       },
       "excerpt": {
@@ -660,7 +726,7 @@
         "en": "Violin lesson prices in Egypt: what are you paying for?"
       },
       "seoTitle": {
-        "ar": "سعر حصص الكمانجا في مصر | برايفت وجروب | Volcano",
+        "ar": "سعر كورس الكمان في مصر: برايفت وجروب | Volcano",
         "en": "Violin Lesson Prices in Egypt | Volcano"
       },
       "excerpt": {
@@ -678,6 +744,162 @@
       }
     },
     {
+      "slug": "violin-price-egypt",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "الكمانجا بكام في مصر؟ وتشتري إيه وإنت مبتدئ",
+        "en": "How much is a violin in Egypt, and what should a beginner buy?"
+      },
+      "seoTitle": {
+        "ar": "سعر الكمانجا في مصر للمبتدئين 2026 وإزاي تختار | Volcano",
+        "en": "Violin Prices in Egypt for Beginners, 2026 | Volcano"
+      },
+      "excerpt": {
+        "ar": "أطقم الكمان للمبتدئين معروضة أونلاين بحوالي 2200 لـ 3000 ج. اعرف الطقم فيه إيه، وتفحص الكمانجا إزاي.",
+        "en": "Beginner violin sets are listed online at about 2200 to 3000 EGP. What should be in the set, and how to check the violin."
+      },
+      "image": "assets/a-buy.webp",
+      "imageAlt": {
+        "ar": "كمان على خلفية سودا",
+        "en": "A violin on a black background"
+      },
+      "body": {
+        "ar": "طقم الكمانجا للمبتدئين في مصر معروض أونلاين بحوالي 2200 لـ 3000 ج، وفيه غالبًا القوس والقلفونية والشنطة. ده من [قوايم الكمان على جوميا](https://www.jumia.com.eg/ar/orchestral-strings-violins/) في ديسمبر 2026، وفيه أنواع أعلى بتعدّي 4000 و6000 ج. الأسعار بتتغيّر، فخدها كفكرة مش كرقم ثابت.\n\n## الطقم لازم يكون فيه إيه؟\n- الكمانجا بمقاسك.\n- قوس.\n- قلفونية.\n- شنطة صلبة.\n- مسند كتف، ولو مش موجود اشتريه لوحده.\n\n## تفحص الكمانجا إزاي قبل ما تدفع؟\n1. **المفاتيح** بتلف وبتثبت، مش بتفلت.\n2. **الفرسة** واقفة عدلة ومش مايلة.\n3. **الأوتار** مش عالية أوي عن لوحة الصوابع، وإلا صوابعك هتوجعك.\n4. **الخشب** مفيهوش شروخ، خصوصًا جنب فتحات الصوت.\n5. **الرقبة** مستقيمة ومش مفكوكة.\n\n## جديدة ولا مستعملة؟\nالمستعملة ممكن تبقى أحسن بنفس الفلوس، بس لازم حد بيفهم يشوفها. الجديدة الرخيصة غالبًا محتاجة ظبط وأوتار أحسن عشان صوتها يتعدل.\n\n## أشهر غلطة\nتشتري قبل ما تعرف مقاسك. قيس دراعك الأول من [جدول مقاسات الكمان](/blog/violin-size-guide/).\n\n## أستنى ولا أشتري؟\nلو لسه مش متأكد، كلّم المدرّب قبل الشراء. ابعتلنا صورة الكمانجا أو اللينك على واتساب ونقولك رأينا.",
+        "en": "Beginner violin sets in Egypt are listed online at about 2200 to 3000 EGP, usually with a bow, rosin and a case. This comes from [the violin listings on Jumia](https://www.jumia.com.eg/ar/orchestral-strings-violins/) in December 2026, where better models go past 4000 and 6000 EGP. Prices change, so treat this as a guide and not a fixed number.\n\n## What should be in the set?\n- A violin in your size.\n- A bow.\n- Rosin.\n- A hard case.\n- A shoulder rest. If it isn't included, buy one separately.\n\n## How do you check a violin before paying?\n1. **The pegs** turn and stay put without slipping.\n2. **The bridge** stands straight and does not lean.\n3. **The strings** are not too high above the fingerboard, or your fingers will hurt.\n4. **The wood** has no cracks, especially near the sound holes.\n5. **The neck** is straight and firm.\n\n## New or used?\nA used violin can be better for the same money, but someone who knows should look at it. A cheap new one often needs adjusting and better strings before it sounds right.\n\n## The most common mistake\nBuying before you know your size. Measure your arm first with [the violin size chart](/blog/violin-size-guide/).\n\n## Wait or buy?\nIf you are not sure yet, ask a teacher before buying. Send us a photo of the violin or its link on WhatsApp and we'll tell you what we think."
+      }
+    },
+    {
+      "slug": "first-tune-on-violin",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "أول لحن على الكمان: 14 نوتة بأرقام الصوابع",
+        "en": "Your first violin tune: 14 notes with finger numbers"
+      },
+      "seoTitle": {
+        "ar": "عزف أول أغنية على الكمان للمبتدئين بأرقام الصوابع | Volcano",
+        "en": "First Song on Violin for Beginners, With Finger Numbers | Volcano"
+      },
+      "excerpt": {
+        "ar": "لحن Twinkle Twinkle على وترين بس، بأرقام الصوابع من غير ما تقرا نوتة. وخطة تتعلّمه بيها.",
+        "en": "Twinkle Twinkle on two strings, with finger numbers and no sheet music. Plus a plan to learn it."
+      },
+      "image": "assets/a-first.webp",
+      "imageAlt": {
+        "ar": "عازف بيعزف كمان في ضوء النهار",
+        "en": "Playing the violin in daylight"
+      },
+      "body": {
+        "ar": "من أسهل الألحان اللي تبدأ بيها على الكمان Twinkle Twinkle Little Star. أول جزء فيه 14 نوتة على وترين بس: لا ومي، وبأول 3 صوابع.\n\nالرقم 0 يعني الوتر مفتوح من غير صابع. 1 السبابة، 2 الأوسط، 3 البنصر.\n\n| الجملة | الوتر | الصوابع |\n| الأولى | لا، لا، مي، مي | 0، 0، 0، 0 |\n| الأولى (تكملة) | مي، مي، مي | 1، 1، 0 (طويلة) |\n| التانية | لا، لا، لا، لا | 3، 3، 2، 2 |\n| التانية (تكملة) | لا، لا، لا | 1، 1، 0 (طويلة) |\n\n## تتعلّمه إزاي؟\n1. **اسمعه** كام مرة لحد ما تعرف تدندنه. [اللحن موجود في الصفحة الرئيسية](/#tune).\n2. **القوس بس:** اعزف الإيقاع على وتر لا المفتوح.\n3. **الصوابع بس:** حرّك صوابعك من غير قوس وإنت بتقول الأرقام.\n4. **جملة جملة:** الأولى لحد ما تثبت، وبعدها التانية.\n5. **ركّبهم** ببطء. السرعة بتيجي لوحدها.\n\n## أصعب حتة\nالانتقال من لا لمي في الأول. حرّك كوعك اليمين لتحت شوية قبل النوتة بلحظة، عشان القوس ميلمسش الوترين.\n\n## محتاج قد إيه عشان أعزفه؟\nفي Volcano ده هدف أول باكدج: 4 حصص، كل حصة ساعة ونص، مع ربع ساعة تمرين في اليوم. فيه ناس أسرع وناس محتاجة وقت أكتر.\n\n## بعده إيه؟\nنشيد الفرح لبيتهوفن (Ode to Joy)، وبعده Jingle Bells. ولو بتحب الشرقي، اتعلّم الأول [الفرق بين الكمان الشرقي والغربي](/blog/eastern-vs-western-violin/).",
+        "en": "One of the easiest tunes to start with on the violin is Twinkle Twinkle Little Star. Its first part is 14 notes on just two strings, A and E, using your first three fingers.\n\nThe number 0 means an open string with no finger. 1 is the index finger, 2 the middle and 3 the ring finger.\n\n| Phrase | String | Fingers |\n| First | A, A, E, E | 0, 0, 0, 0 |\n| First (continued) | E, E, E | 1, 1, 0 (long) |\n| Second | A, A, A, A | 3, 3, 2, 2 |\n| Second (continued) | A, A, A | 1, 1, 0 (long) |\n\n## How do you learn it?\n1. **Listen** a few times until you can hum it. [The tune is on our home page](/#tune).\n2. **Bow only:** play the rhythm on the open A string.\n3. **Fingers only:** move your fingers without the bow while saying the numbers.\n4. **One phrase at a time:** the first until it is steady, then the second.\n5. **Put them together** slowly. Speed comes by itself.\n\n## The hardest part\nMoving from A to E at the start. Lower your right elbow slightly, just before the note, so the bow doesn't touch both strings.\n\n## How long until I can play it?\nAt Volcano this is the goal of the first package: 4 lessons of 90 minutes, with 15 minutes of practice a day. Some people are faster and some need longer.\n\n## What comes next?\nBeethoven's Ode to Joy, then Jingle Bells. If you like eastern music, first read about [the difference between eastern and western violin](/blog/eastern-vs-western-violin/)."
+      }
+    },
+    {
+      "slug": "how-to-hold-violin-and-bow",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "مسكة الكمان والقوس الصح من أول يوم",
+        "en": "How to hold the violin and bow from day one"
+      },
+      "seoTitle": {
+        "ar": "مسكة القوس والكمان الصحيحة للمبتدئين بالخطوات | Volcano",
+        "en": "How to Hold a Violin and Bow Correctly | Volcano"
+      },
+      "excerpt": {
+        "ar": "الكمان على الترقوة، والدقن مرتاح، وصوابع القوس مدوّرة. خطوات واختبار سريع تعرف بيه إن مسكتك صح.",
+        "en": "The violin on the collarbone, the chin relaxed, the bow fingers curved. Steps and a quick test for your hold."
+      },
+      "image": "assets/a-hold.webp",
+      "imageAlt": {
+        "ar": "إيد ماسكة رقبة كمان",
+        "en": "A hand holding a violin neck"
+      },
+      "body": {
+        "ar": "المسكة الصح: الكمان على الترقوة والكتف الشمال، والفك مرتاح على مسند الدقن، وصوابع إيد القوس مدوّرة ومرتاحة. لو كتفك مرفوع أو صباعك الكبير مشدود، حاجة محتاجة تتظبط.\n\n## مسكة الكمان\n1. اقف عدل ورجليك بعرض كتافك.\n2. حط الكمان على الترقوة الشمال، ولفّه ناحية الشمال شوية.\n3. نزّل دقنك على المسند من غير ضغط.\n4. خلّي الراس في مستوى الكتف تقريبًا، مش نازل للأرض.\n5. إيدك الشمال بتسند الرقبة بس، مش بتشيل الكمان.\n\n## مسكة القوس\n1. امسك القوس بإيدك الشمال من النص عشان يبقى خفيف.\n2. الصباع الكبير اليمين يتني ويتحط جنب الكعب من تحت.\n3. الصباع الأوسط قصاده من فوق.\n4. السبابة ترتاح على العصاية، والبنصر جنب الأوسط.\n5. الصباع الصغير مدوّر وواقف فوق العصاية.\n\n## تمرين القلم\nقبل القوس، اعمل نفس المسكة على قلم رصاص. القلم خفيف، فإيدك هتتعلّم الشكل من غير شد. دقيقتين في اليوم وإنت بتتفرج على أي حاجة.\n\n## اختبار سريع\n- سيب إيدك الشمال ثانيتين: الكمان ثابت؟\n- هزّ إيد القوس: الصوابع مرنة ولا ناشفة؟\n- خد نفس: كتافك نازلة؟\n\n## لو بتوجعك\nالوجع مش علامة إنك بتتعلّم. وقّف، ونزّل كتافك، وجرّب مسند كتف بارتفاع تاني. لو الوجع مستمر، اسأل دكتور.\n\nصوتك لسه مش نضيف؟ شوف [ليه الكمان بيزيّق](/blog/why-violin-squeaks/).",
+        "en": "The right hold: the violin rests on your collarbone and left shoulder, your jaw rests on the chin rest, and the fingers of your bow hand are curved and relaxed. If your shoulder is raised or your thumb is locked, something needs adjusting.\n\n## Holding the violin\n1. Stand straight with your feet shoulder-width apart.\n2. Place the violin on your left collarbone, turned slightly to the left.\n3. Lower your chin onto the rest without pressing.\n4. Keep the scroll roughly at shoulder height, not pointing at the floor.\n5. Your left hand supports the neck. It does not carry the violin.\n\n## Holding the bow\n1. Hold the middle of the bow in your left hand so it feels light.\n2. Bend your right thumb and place it underneath, next to the frog.\n3. Put your middle finger opposite it, on top.\n4. Rest your index finger on the stick, with your ring finger beside the middle one.\n5. Keep your little finger curved and standing on top of the stick.\n\n## The pencil exercise\nBefore using the bow, practise the same hold on a pencil. A pencil is light, so your hand learns the shape without tension. Two minutes a day while you watch something is enough.\n\n## A quick test\n- Let go with your left hand for two seconds. Does the violin stay put?\n- Wiggle your bow hand. Are the fingers soft or stiff?\n- Take a breath. Are your shoulders down?\n\n## If it hurts\nPain is not a sign that you are learning. Stop, lower your shoulders and try a shoulder rest at another height. If the pain continues, ask a doctor.\n\nStill not a clean sound? Read [why a violin squeaks](/blog/why-violin-squeaks/)."
+      }
+    },
+    {
+      "slug": "violin-parts-and-strings",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "أجزاء الكمان وأوتاره بالأسماء",
+        "en": "The parts of the violin and its strings"
+      },
+      "seoTitle": {
+        "ar": "أجزاء الكمان وأوتاره بالترتيب: الكمنجة بالأسماء | Volcano",
+        "en": "Violin Parts and String Names Explained | Volcano"
+      },
+      "excerpt": {
+        "ar": "أوتار الكمان 4: صول، ري، لا، مي. وكل جزء في الآلة اسمه إيه وبيعمل إيه.",
+        "en": "The violin has 4 strings: G, D, A and E. What each part is called and what it does."
+      },
+      "image": "assets/a-family.webp",
+      "imageAlt": {
+        "ar": "كمان من قدّام ومن ورا",
+        "en": "A violin from the front and the back"
+      },
+      "body": {
+        "ar": "الكمان (الكمنجة) ليه 4 أوتار من التخين للرفيع: صول، ري، لا، مي. وأهم أجزاءه: الراس، والمفاتيح، والرقبة، ولوحة الصوابع، والفرسة، وفتحات الصوت، والقوس.\n\n| الجزء | بيعمل إيه |\n| الراس (الحلزونة) | آخر الآلة من فوق، شكل بس |\n| المفاتيح | بتشد الأوتار أو ترخيها للدوزان |\n| الأنف | الحتة الصغيرة اللي الأوتار بتعدّي عليها فوق |\n| لوحة الصوابع | المكان الأسود اللي بتدوس عليه |\n| الفرسة | بتشيل الأوتار وتنقل الصوت للخشب |\n| فتحات الصوت | على شكل حرف f، بتطلّع الصوت |\n| عمود الصوت | خشبة صغيرة جوه بين الوش والضهر |\n| ماسك الأوتار | بيمسك الأوتار من تحت |\n| مسند الدقن | الفك بيرتاح عليه |\n\n## ترتيب أوتار الكمان\n| الوتر | الرمز | صوته |\n| صول | G | أتخن وأغلظ وتر |\n| ري | D | دافي ومتوسط |\n| لا | A | بيتظبط عليه الدوزان |\n| مي | E | أرفع وأحدّ وتر |\n\nلو الكمان على كتفك، وتر صول ناحيتك من جوه، ومي ناحية برّه.\n\n## أجزاء القوس\n- **العصاية:** الخشب نفسه.\n- **الشعر:** اللي بيلمس الأوتار، وغالبًا شعر حصان.\n- **الكعب:** الحتة اللي بتمسك منها.\n- **المسمار:** بتلفّه عشان تشد الشعر. ارخيه بعد كل عزف.\n\n## الكمان والكمانجا نفس الحاجة؟\nأيوه. كمان، وكمانجا، وكمنجة، وفيولين كلها نفس الآلة. الفيولا أكبر شوية وصوتها أغلظ، والتشيلو بيتعزف وإنت قاعد وهو بين رجليك.\n\nالخطوة الجاية: [دوزان الكمان](/blog/how-to-tune-a-violin/).",
+        "en": "The violin has 4 strings, from thick to thin: G, D, A and E. Its main parts are the scroll, the pegs, the neck, the fingerboard, the bridge, the sound holes and the bow.\n\n| Part | What it does |\n| Scroll | The carved end at the top, for looks only |\n| Pegs | Tighten or loosen the strings for tuning |\n| Nut | The small ridge the strings cross at the top |\n| Fingerboard | The black surface you press on |\n| Bridge | Holds the strings up and passes the sound to the wood |\n| Sound holes | Shaped like an f, they let the sound out |\n| Sound post | A small stick inside, between front and back |\n| Tailpiece | Holds the strings at the bottom |\n| Chin rest | Where your jaw rests |\n\n## Violin strings in order\n| String | Letter | Sound |\n| Sol | G | The thickest and lowest |\n| Re | D | Warm and in the middle |\n| La | A | The one you tune from |\n| Mi | E | The thinnest and brightest |\n\nWith the violin on your shoulder, G is on the inside and E is on the outside.\n\n## Parts of the bow\n- **The stick:** the wood itself.\n- **The hair:** the part that touches the strings, usually horsehair.\n- **The frog:** where you hold it.\n- **The screw:** turn it to tighten the hair. Loosen it after every session.\n\n## Are kaman and kamanga the same thing?\nYes. In Egypt, kaman, kamanga and kamangah all mean the violin. The viola is slightly larger with a deeper sound, and the cello is played sitting down, between the knees.\n\nNext step: [how to tune a violin](/blog/how-to-tune-a-violin/)."
+      }
+    },
+    {
+      "slug": "how-to-tune-a-violin",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "دوزان الكمانجا: تظبط الأوتار إزاي لوحدك؟",
+        "en": "How to tune a violin by yourself"
+      },
+      "seoTitle": {
+        "ar": "دوزان الكمان: ترتيب أوتار الكمنجة وخطوات الظبط | Volcano",
+        "en": "How to Tune a Violin: String Order and Steps | Volcano"
+      },
+      "excerpt": {
+        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بـ لا على 440 هرتز، ولفّ المفتاح ببطء.",
+        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz and turn the peg slowly."
+      },
+      "image": "assets/a-tune.webp",
+      "imageAlt": {
+        "ar": "رأس كمانجا ومفاتيح الدوزان",
+        "en": "A violin scroll and tuning pegs"
+      },
+      "body": {
+        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بوتر لا على 440 هرتز، وبعده ري، وبعده صول، وآخر حاجة مي لأنه أرفع واحد وأسهل واحد يتقطع.\n\n| الوتر | الرمز على التطبيق | التردد |\n| صول | G3 | 196 هرتز |\n| ري | D4 | 293.7 هرتز |\n| لا | A4 | 440 هرتز |\n| مي | E5 | 659.3 هرتز |\n\n## الخطوات\n1. افتح أي تطبيق دوزان مجاني، واختار Violin لو الاختيار موجود.\n2. اعزف وتر لا لوحده بالقوس أو بصباعك.\n3. لو الصوت واطي، لفّ المفتاح لقدّام ببطء وإنت بتزقّه لجوّه، عشان يثبت.\n4. لو الصوت قريب جدًا، استعمل البرغي الصغير اللي تحت عند آخر الوتر. ده للفرق البسيط بس.\n5. كرّر مع باقي الأوتار، وارجع راجع الأول، لأن شد وتر بيأثّر على الباقي.\n\n## عشان الوتر ميتقطعش\n- لفّ ربع لفة أو أقل في المرة.\n- لو تايه، نزّل الوتر الأول وبعدين اطلع لحد الصوت المظبوط.\n- اتأكد إنك بتقارن بنفس الرقم: E5 مش E4. الغلطة في الرقم معناها شد زيادة بكتير.\n\n## المفتاح بيفلت؟\nده بيحصل كتير لما الجو ينشف أو يتغيّر. زقّه لجوّه وإنت بتلف. لو فضل يفلت، ورّيه لحد بيصلّح آلات، ومتحطش عليه أي زيت.\n\n## الدوزان الشرقي\nفي الموسيقى العربي كتير من العازفين بيدوزنوا صول، ري، صول، ري بدل صول، ري، لا، مي. لو بتبدأ، خليك على الدوزان العادي، لأن أغلب كتب التعليم ماشية عليه.\n\nلو لسه متعرفش أسماء أجزاء الآلة، ابدأ بـ [أجزاء الكمان وأوتاره](/blog/violin-parts-and-strings/).",
+        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz, then D, then G, and leave E for last because it is the thinnest and the easiest to snap.\n\n| String | On the app | Frequency |\n| G | G3 | 196 Hz |\n| D | D4 | 293.7 Hz |\n| A | A4 | 440 Hz |\n| E | E5 | 659.3 Hz |\n\n## The steps\n1. Open any free tuning app and choose Violin if it is an option.\n2. Play the A string alone with the bow or your finger.\n3. If the note is low, turn the peg slowly while pushing it inwards so it stays put.\n4. If the note is very close, use the small screw at the tailpiece end of the string. It is for small changes only.\n5. Repeat with the other strings, then check the first one again, because tightening one string affects the rest.\n\n## How to avoid snapping a string\n- Turn a quarter turn or less at a time.\n- If you are lost, loosen the string first, then come up to the right note.\n- Check the number as well as the letter: E5, not E4. The wrong number can mean far too much tension.\n\n## Is the peg slipping?\nThis is common when the weather turns dry or changes. Push the peg inwards as you turn. If it keeps slipping, take it to a repairer, and don't put oil on it.\n\n## Arabic tuning\nIn Arabic music many players tune to G, D, G, D instead of G, D, A, E. If you are starting out, stay with the standard tuning, because most teaching books use it.\n\nIf the names are new to you, start with [the parts of the violin and its strings](/blog/violin-parts-and-strings/)."
+      }
+    },
+    {
+      "slug": "violin-scales-for-beginners",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "السلم الموسيقي على الكمان للمبتدئين",
+        "en": "Your first scales on the violin"
+      },
+      "seoTitle": {
+        "ar": "السلم الموسيقي على الكمان للمبتدئين: ري ولا الكبير | Volcano",
+        "en": "Violin Scales for Beginners: D and A Major | Volcano"
+      },
+      "excerpt": {
+        "ar": "ابدأ بسلم ري الكبير على وترين بس. جدول بالصوابع، وإزاي تتمرّن عليه في 5 دقايق.",
+        "en": "Start with D major on just two strings. A finger chart and a 5-minute way to practise it."
+      },
+      "image": "assets/a-kids.webp",
+      "imageAlt": {
+        "ar": "كمان وقوس على خلفية غامقة",
+        "en": "A violin and bow on a dark background"
+      },
+      "body": {
+        "ar": "أسهل سلم تبدأ بيه على الكمان هو ري الكبير، لأنه بيتعزف على وترين بس وبأول 3 صوابع. بعده سلم لا الكبير بنفس شكل الصوابع بالظبط على الوترين اللي بعدهم.\n\n## سلم ري الكبير\n| الوتر | مفتوح | الأول | التاني | التالت |\n| ري | ري | مي | فا دييز | صول |\n| لا | لا | سي | دو دييز | ري |\n\n## سلم لا الكبير\n| الوتر | مفتوح | الأول | التاني | التالت |\n| لا | لا | سي | دو دييز | ري |\n| مي | مي | فا دييز | صول دييز | لا |\n\n## شكل الصوابع\nالصباع التاني والتالت لازقين في بعض، والباقي بينهم مسافة. احفظ الشكل ده وهتلاقي نفسك بتعزف السلمين من غير تفكير.\n\n## تتمرّن إزاي في 5 دقايق؟\n1. اعزف كل نوتة بقوس طويل كامل.\n2. اطلع السلم وانزله مرة ببطء.\n3. لما ترجع لوتر مفتوح، قارن صوت الصباع التالت على وتر ري بوتر صول المفتوح: نفس النوتة بس أعلى.\n4. سجّل نفسك مرة في الأسبوع.\n\n## ليه السلم مهم أصلًا؟\nلأن أغلب الألحان الأولى معمولة من نفس النوتات دي. لما تتقن سلم لا الكبير، [أول لحن على الكمان](/blog/first-tune-on-violin/) هيبقى أسهل بكتير.\n\n## وماذا عن المقامات الشرقية؟\nمقامات زي الراست والبياتي والصبا فيها أرباع نغمة، يعني الصابع بيقف في مكان بين مكانين. ابدأ بالسلالم دي لحد ما ودنك تثبت، وبعدها ادخل على [الكمان الشرقي](/blog/eastern-vs-western-violin/).",
+        "en": "The easiest first scale on the violin is D major, because it uses only two strings and your first three fingers. After it comes A major, with exactly the same finger shape on the next two strings.\n\n## D major\n| String | Open | 1st | 2nd | 3rd |\n| D | D | E | F sharp | G |\n| A | A | B | C sharp | D |\n\n## A major\n| String | Open | 1st | 2nd | 3rd |\n| A | A | B | C sharp | D |\n| E | E | F sharp | G sharp | A |\n\n## The finger shape\nYour second and third fingers touch, and the others are spaced apart. Learn this shape and you will play both scales without thinking.\n\n## How do you practise in 5 minutes?\n1. Play every note with one long, full bow.\n2. Go up and down the scale once, slowly.\n3. Compare your third finger on the D string with the open G string. It is the same note, one octave higher.\n4. Record yourself once a week.\n\n## Why do scales matter?\nMost first tunes are made of these same notes. Once A major feels easy, [your first tune on the violin](/blog/first-tune-on-violin/) becomes much simpler.\n\n## What about Arabic maqamat?\nMaqamat such as Rast, Bayati and Saba use quarter tones, so the finger lands between two familiar places. Start with these scales until your ear settles, then move on to [the eastern violin](/blog/eastern-vs-western-violin/)."
+      }
+    },
+    {
       "slug": "violin-size-guide",
       "visible": true,
       "date": "2026-12-28",
@@ -686,7 +908,7 @@
         "en": "Violin sizes: how to find yours or your child’s"
       },
       "seoTitle": {
-        "ar": "مقاسات الكمانجا حسب السن وطول الدراع (جدول) | Volcano",
+        "ar": "مقاسات الكمان حسب السن وطول الدراع (جدول) | Volcano",
         "en": "Violin Size Chart by Age and Arm Length | Volcano"
       },
       "excerpt": {
@@ -704,6 +926,58 @@
       }
     },
     {
+      "slug": "why-violin-squeaks",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "ليه صوت الكمان بيزيّق؟ وتصلّحه إزاي",
+        "en": "Why does my violin squeak, and how do I fix it?"
+      },
+      "seoTitle": {
+        "ar": "ليه الكمان بيزيّق وصوته مبحوح؟ 6 أسباب وحلها | Volcano",
+        "en": "Why Does My Violin Squeak? 6 Causes and Fixes | Volcano"
+      },
+      "excerpt": {
+        "ar": "أشهر سبب: القوس مش ماشي مستقيم، أو بيلمس وترين. 6 أسباب بالترتيب وحل كل واحد.",
+        "en": "The usual cause is a bow that is not straight or touches two strings. Six causes in order, and a fix for each."
+      },
+      "image": "assets/a-squeak.webp",
+      "imageAlt": {
+        "ar": "قوس على أوتار كمان",
+        "en": "A bow on violin strings"
+      },
+      "body": {
+        "ar": "أشهر سبب إن الكمان يزيّق هو إن القوس مش ماشي مستقيم، أو بيضغط زيادة، أو بيلمس وترين في نفس الوقت. الآلة نفسها غالبًا سليمة. جرّب الأسباب دي بالترتيب.\n\n| اللي بتسمعه | السبب غالبًا | الحل |\n| خربشة ناشفة | ضغط زيادة أو قوس بطيء | خفّف وامشي أسرع شوية |\n| صفير على وتر مي | القوس مايل أو خفيف زيادة | قوس مستقيم وضغط ثابت |\n| صوت وترين سوا | زاوية الكوع | ارفع أو نزّل كوعك اليمين |\n| القوس بيتزحلق ومفيش صوت | مفيش قلفونية | حط قلفونية |\n| صوت مبحوح | القوس قريب من لوحة الصوابع | قرّبه للنص |\n| زنّة | وتر قديم أو فرسة مايلة | ورّيه لحد بيفهم |\n\n## 1. اتفرّج على القوس\nاقف قدّام مراية. القوس لازم يفضل موازي للفرسة من أوله لآخره. أغلب المبتدئين القوس بيهرب منهم في آخره.\n\n## 2. قلفونية قد إيه؟\n4 أو 5 مسحات قبل العزف كفاية. القوس الجديد محتاج أكتر في الأول. لو فيه بودرة كتير على الكمان، إنت مكتّر.\n\n## 3. وتر واحد بس\nاعزف على وتر لا المفتوح دقيقتين كل يوم، قوس طويل من غير صوابع. لو الصوت نضيف هنا، المشكلة في الصوابع مش في القوس.\n\n## 4. دوس الوتر كويس\nلو صابعك مش ضاغط كفاية، الصوت هيطلع مكتوم أو بيزيّق حتى لو القوس تمام.\n\n## طبيعي قد إيه؟\nفي أول كام حصة، طبيعي جدًا. بيقل بسرعة لما القوس يستقيم. لو عدّى شهر تمرين ولسه زي ما هو، خلّي مدرّب يشوفك، غالبًا حاجة صغيرة في [المسكة](/blog/how-to-hold-violin-and-bow/).",
+        "en": "The usual reason a violin squeaks is a bow that is not running straight, is pressing too hard, or is touching two strings at once. The instrument itself is usually fine. Work through these causes in order.\n\n| What you hear | Likely cause | Fix |\n| Dry scratching | Too much pressure or a slow bow | Lighten up and move a little faster |\n| Whistling on the E string | A tilted or too light bow | A straight bow and steady weight |\n| Two strings together | Elbow angle | Raise or lower your right elbow |\n| The bow slides with no sound | No rosin | Apply rosin |\n| A hoarse sound | The bow is near the fingerboard | Move it to the middle |\n| Buzzing | An old string or a leaning bridge | Show it to someone who knows |\n\n## 1. Watch your bow\nStand in front of a mirror. The bow should stay parallel to the bridge from end to end. Most beginners drift near the tip.\n\n## 2. How much rosin?\nFour or five strokes before playing is enough. A new bow needs more at first. If there is a lot of dust on the violin, you are using too much.\n\n## 3. One string only\nPlay the open A string for two minutes a day, with long bows and no fingers. If that sounds clean, the problem is in your fingers and not your bow.\n\n## 4. Press the string firmly\nIf your finger does not press enough, the sound comes out muffled or squeaky even with a perfect bow.\n\n## How normal is it?\nIn the first few lessons, very normal. It drops quickly once the bow straightens. If nothing has changed after a month of practice, let a teacher look. It is usually something small in [the hold](/blog/how-to-hold-violin-and-bow/)."
+      }
+    },
+    {
+      "slug": "eastern-vs-western-violin",
+      "visible": true,
+      "date": "2026-12-28",
+      "title": {
+        "ar": "الكمان الشرقي والغربي: الفرق إيه؟ وتبدأ بأنهي؟",
+        "en": "Eastern or western violin: what is the difference?"
+      },
+      "seoTitle": {
+        "ar": "الكمان الشرقي والكمان الغربي: الفرق وتبدأ بأنهي | Volcano",
+        "en": "Eastern vs Western Violin: The Difference | Volcano"
+      },
+      "excerpt": {
+        "ar": "نفس الآلة بالظبط. الفرق في الدوزان والمقامات والزخارف. وللمبتدئ، الغربي بداية أسهل.",
+        "en": "It is exactly the same instrument. The difference is in tuning, scales and ornaments. For beginners, western is an easier start."
+      },
+      "image": "assets/a-care.webp",
+      "imageAlt": {
+        "ar": "كمان قديم من قريب",
+        "en": "An old violin close up"
+      },
+      "body": {
+        "ar": "الكمان الشرقي والكمان الغربي نفس الآلة ونفس القوس. الفرق في طريقة العزف: الدوزان، والمقامات اللي فيها أرباع نغمة، والزخارف بين النوتات.\n\n| | الغربي | الشرقي |\n| الدوزان | صول، ري، لا، مي | غالبًا صول، ري، صول، ري |\n| السلالم | كبير وصغير | مقامات زي راست وبياتي وصبا |\n| أرباع النغمة | مش مستعملة غالبًا | أساسية |\n| الانتقال بين النوتات | واضح ومفصول | فيه زحلقة وزخارف كتير |\n| النوتة | بتتعزف زي ما هي مكتوبة | العازف بيضيف من عنده |\n\n## يعني محتاج كمان تاني؟\nلأ. نفس الكمان ينفع للاتنين. بيتغيّر الدوزان، وبعض العازفين بيختاروا أوتار معيّنة للشرقي.\n\n## تبدأ بأنهي؟\nلو لسه بتبدأ، الغربي أسهل كبداية: النوتات أماكنها ثابتة، وأغلب كتب التعليم ماشية عليه، وودنك بتتعوّد على المظبوط. بعد ما المسكة والقوس يثبتوا، الشرقي هيبقى أسهل بكتير.\n\nلو هدفك من الأول تعزف أم كلثوم وعبد الوهاب، قول للمدرّب من أول حصة. هتاخد نفس الأساس، بس هتسمع وتقلّد شرقي من بدري.\n\n## أصعب حاجة في الشرقي\nربع النغمة. مفيش علامة على لوحة الصوابع تقولك مكانه، فالسمع هو كل حاجة. اسمع نفس المقطوعة كذا مرة قبل ما تحاول تعزفها.\n\n## تمرين بسيط للودن\nشغّل تقسيمة كمان على مقام واحد، وغنّي معاها آخر نوتة في كل جملة. دي النوتة اللي المقام بيرجعلها.\n\nعايز الأساس الأول؟ ابدأ بـ [السلم الموسيقي على الكمان](/blog/violin-scales-for-beginners/).",
+        "en": "The eastern violin and the western violin are the same instrument with the same bow. The difference is in how they are played: the tuning, the maqamat with their quarter tones, and the ornaments between notes.\n\n| | Western | Eastern |\n| Tuning | G, D, A, E | Often G, D, G, D |\n| Scales | Major and minor | Maqamat such as Rast, Bayati and Saba |\n| Quarter tones | Mostly not used | Essential |\n| Moving between notes | Clear and separate | Slides and many ornaments |\n| Sheet music | Played as written | The player adds to it |\n\n## Do I need a second violin?\nNo. The same violin works for both. The tuning changes, and some players choose particular strings for eastern music.\n\n## Which should you start with?\nIf you are new, western is an easier start. The notes have fixed places, most teaching books follow it, and your ear gets used to playing in tune. Once your hold and bow are steady, eastern playing becomes much easier.\n\nIf your goal from the start is Umm Kulthum and Abdel Wahab, tell your teacher in the first lesson. You will get the same foundation, but you will listen to and copy eastern playing from early on.\n\n## The hardest part of eastern playing\nThe quarter tone. No mark on the fingerboard shows you where it is, so listening is everything. Hear a piece several times before you try to play it.\n\n## A simple ear exercise\nPlay a violin taqsim in one maqam and sing the last note of each phrase along with it. That is the note the maqam returns to.\n\nWant the foundation first? Start with [your first scales on the violin](/blog/violin-scales-for-beginners/)."
+      }
+    },
+    {
       "slug": "how-long-to-learn-violin",
       "visible": true,
       "date": "2026-12-28",
@@ -712,7 +986,7 @@
         "en": "How long does it take to learn the violin?"
       },
       "seoTitle": {
-        "ar": "مدة تعلم الكمانجا: هتعزف بعد قد إيه؟ | Volcano",
+        "ar": "تعلم الكمان بياخد قد إيه؟ من أول لحن لحد 6 شهور | Volcano",
         "en": "How Long Does It Take to Learn Violin? | Volcano"
       },
       "excerpt": {
@@ -730,32 +1004,6 @@
       }
     },
     {
-      "slug": "how-to-tune-a-violin",
-      "visible": true,
-      "date": "2026-12-28",
-      "title": {
-        "ar": "دوزان الكمانجا: تظبط الأوتار إزاي لوحدك؟",
-        "en": "How to tune a violin by yourself"
-      },
-      "seoTitle": {
-        "ar": "دوزان الكمانجا: ترتيب الأوتار وخطوات الظبط | Volcano",
-        "en": "How to Tune a Violin: String Order and Steps | Volcano"
-      },
-      "excerpt": {
-        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بـ لا على 440 هرتز، ولفّ المفتاح ببطء.",
-        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz and turn the peg slowly."
-      },
-      "image": "assets/a-tune.webp",
-      "imageAlt": {
-        "ar": "رأس كمانجا ومفاتيح الدوزان",
-        "en": "A violin scroll and tuning pegs"
-      },
-      "body": {
-        "ar": "أوتار الكمانجا من التخين للرفيع: صول، ري، لا، مي. ابدأ بوتر لا على 440 هرتز، وبعده ري، وبعده صول، وآخر حاجة مي لأنه أرفع واحد وأسهل واحد يتقطع.\n\n| الوتر | الرمز على التطبيق | التردد |\n| صول | G3 | 196 هرتز |\n| ري | D4 | 293.7 هرتز |\n| لا | A4 | 440 هرتز |\n| مي | E5 | 659.3 هرتز |\n\n## الخطوات\n1. افتح أي تطبيق دوزان مجاني، واختار Violin لو الاختيار موجود.\n2. اعزف وتر لا لوحده بالقوس أو بصباعك.\n3. لو الصوت واطي، لفّ المفتاح لقدّام ببطء وإنت بتزقّه لجوّه، عشان يثبت.\n4. لو الصوت قريب جدًا، استعمل البرغي الصغير اللي تحت عند آخر الوتر. ده للفرق البسيط بس.\n5. كرّر مع باقي الأوتار، وارجع راجع الأول، لأن شد وتر بيأثّر على الباقي.\n\n## عشان الوتر ميتقطعش\n- لفّ ربع لفة أو أقل في المرة.\n- لو تايه، نزّل الوتر الأول وبعدين اطلع لحد الصوت المظبوط.\n- اتأكد إنك بتقارن بنفس الرقم: E5 مش E4. الغلطة في الرقم معناها شد زيادة بكتير.\n\n## المفتاح بيفلت؟\nده بيحصل كتير لما الجو ينشف أو يتغيّر. زقّه لجوّه وإنت بتلف. لو فضل يفلت، ورّيه لحد بيصلّح آلات، ومتحطش عليه أي زيت.\n\n## الدوزان الشرقي\nفي الموسيقى العربي كتير من العازفين بيدوزنوا صول، ري، صول، ري بدل صول، ري، لا، مي. لو بتبدأ، خليك على الدوزان العادي، لأن أغلب كتب التعليم ماشية عليه.\n\nتقدر تسمع صوت كل وتر من [أول صفحة في الموقع](/#home): الأوتار اللي هناك بتتعزف.",
-        "en": "Violin strings from thick to thin are G, D, A, E. Start with A at 440 Hz, then D, then G, and leave E for last because it is the thinnest and the easiest to snap.\n\n| String | On the app | Frequency |\n| G | G3 | 196 Hz |\n| D | D4 | 293.7 Hz |\n| A | A4 | 440 Hz |\n| E | E5 | 659.3 Hz |\n\n## The steps\n1. Open any free tuning app and choose Violin if it is an option.\n2. Play the A string alone with the bow or your finger.\n3. If the note is low, turn the peg slowly while pushing it inwards so it stays put.\n4. If the note is very close, use the small screw at the tailpiece end of the string. It is for small changes only.\n5. Repeat with the other strings, then check the first one again, because tightening one string affects the rest.\n\n## How to avoid snapping a string\n- Turn a quarter turn or less at a time.\n- If you are lost, loosen the string first, then come up to the right note.\n- Check the number as well as the letter: E5, not E4. The wrong number can mean far too much tension.\n\n## Is the peg slipping?\nThis is common when the weather turns dry or changes. Push the peg inwards as you turn. If it keeps slipping, take it to a repairer, and don't put oil on it.\n\n## Arabic tuning\nIn Arabic music many players tune to G, D, G, D instead of G, D, A, E. If you are starting out, stay with the standard tuning, because most teaching books use it.\n\nYou can hear each string on [our home page](/#home). The strings there really play."
-      }
-    },
-    {
       "slug": "learn-violin-as-an-adult",
       "visible": true,
       "date": "2026-12-28",
@@ -764,7 +1012,7 @@
         "en": "Can I learn the violin as an adult?"
       },
       "seoTitle": {
-        "ar": "تعلم الكمانجا للكبار: ينفع تبدأ بعد الـ 20 والـ 30؟ | Volcano",
+        "ar": "تعلم الكمان للكبار: ينفع تبدأ بعد الـ 20 والـ 30؟ | Volcano",
         "en": "Learning Violin as an Adult: Is It Too Late? | Volcano"
       },
       "excerpt": {

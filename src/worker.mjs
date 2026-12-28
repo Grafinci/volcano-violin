@@ -1,6 +1,6 @@
 import css from '../public/css/site.css?raw'; import seed from './content.json'; import cfg from './config.json'; import { pages } from './site.mjs';
 
-const SITE = cfg.siteUrl, KEEP = 30, enc = new TextEncoder();
+const SITE = cfg.siteUrl, INDEXNOW = '7c1f0e5ab2d9463c8e10f4a6b3d27915', KEEP = 30, enc = new TextEncoder();
 const LEADS = ['id', 'created', 'status', 'name', 'phone', 'course', 'price', 'paid', 'group', 'level', 'days', 'times', 'note', 'memo', 'lang', 'source'];
 const SESSIONS = ['id', 'date', 'time', 'minutes', 'title', 'leadId', 'group', 'course', 'status', 'memo'];
 const TYPES = { html: 'text/html; charset=utf-8', xml: 'application/xml; charset=utf-8', txt: 'text/plain; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8' };
@@ -50,7 +50,12 @@ async function patch(env, t, cols, id, p) {
 const del = async (env, t, id) => (await env.DB.prepare(`DELETE FROM ${t} WHERE id = ?`).bind(String(id)).run()).meta.changes ? { ok: true } : { ok: false, error: 'not_found' };
 const cairo = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
 
-async function api(b, env, ip) {
+async function ping(c) {
+  const urls = Object.keys(pages(c, { site: SITE, backend: '/api', ssr: true }, css)).filter(p => p.endsWith('index.html')).map(p => SITE + p.slice(0, -10));
+  const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: new URL(SITE).hostname, key: INDEXNOW, urlList: urls }) }); console.log('indexnow', r.status, urls.length);
+}
+
+async function api(b, env, ip, later) {
   if (b.a === 'event') {
     if (!['visit', 'whatsapp'].includes(b.name)) return { ok: false };
     await env.DB.prepare('INSERT INTO events (date, event, count) VALUES (?, ?, 1) ON CONFLICT(date, event) DO UPDATE SET count = count + 1').bind(cairo(), b.name).run(); return { ok: true };
@@ -74,7 +79,7 @@ async function api(b, env, ip) {
       if (r && Number(b.base) !== r) return { ok: false, error: 'conflict' };
       c.rev = r + 1; const s = JSON.stringify(c); if (enc.encode(s).length > 1.8e6) return { ok: false, error: 'too_big' };
       try { for (const f of Object.values(pages(c, { site: SITE, backend: '/api', ssr: true }, css))) f(); } catch (e) { console.error('render', e.message); return { ok: false, error: 'bad_content' }; } // never publish content that cannot be drawn
-      await env.DB.batch([env.DB.prepare('INSERT INTO versions (rev, date, json) VALUES (?, ?, ?)').bind(c.rev, new Date().toISOString(), s), env.DB.prepare('DELETE FROM versions WHERE rev <= ?').bind(c.rev - KEEP)]); return { ok: true, rev: c.rev };
+      await env.DB.batch([env.DB.prepare('INSERT INTO versions (rev, date, json) VALUES (?, ?, ?)').bind(c.rev, new Date().toISOString(), s), env.DB.prepare('DELETE FROM versions WHERE rev <= ?').bind(c.rev - KEEP)]); later(c); return { ok: true, rev: c.rev };
     }
     case 'versions': return { ok: true, versions: (await env.DB.prepare('SELECT rev, date FROM versions ORDER BY rev DESC').all()).results };
     case 'version': { const v = await env.DB.prepare('SELECT json FROM versions WHERE rev = ?').bind(Number(b.rev)).first(); return v ? { ok: true, content: JSON.parse(v.json) } : { ok: false, error: 'not_found' }; }
@@ -89,7 +94,7 @@ async function api(b, env, ip) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url), p = u.pathname;
     if (u.protocol === 'http:' && u.hostname.endsWith(new URL(SITE).hostname)) return Response.redirect(SITE.slice(0, -1) + p + u.search, 301);
     if (u.hostname === 'www.' + new URL(SITE).hostname) return Response.redirect(SITE.slice(0, -1) + p + u.search, 301);
@@ -99,9 +104,10 @@ export default {
         if (req.headers.get('Origin') !== u.origin) return json({ ok: false, error: 'origin' }, 403);
         if (Number(req.headers.get('Content-Length') || 0) > 3e6) return json({ ok: false, error: 'too_big' }, 413);
         let b; try { b = await req.json(); } catch { return json({ ok: false, error: 'json' }, 400); }
-        return json(await api(b, env, req.headers.get('CF-Connecting-IP') || ''));
+        return json(await api(b, env, req.headers.get('CF-Connecting-IP') || '', c => { if (u.origin + '/' === SITE) ctx.waitUntil(ping(c).catch(e => console.error('indexnow', e.message))); }));
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405 });
+      if (p === `/${INDEXNOW}.txt`) return new Response(INDEXNOW, { headers: { 'Content-Type': 'text/plain' } });
       const im = /^\/img\/([a-f0-9]{24})$/.exec(p);
       if (im) { const r = await env.DB.prepare('SELECT type, data FROM images WHERE id = ?').bind(im[1]).first(); return r ? new Response(new Uint8Array(r.data), { headers: { 'Content-Type': r.type, 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } }) : new Response('Not found', { status: 404 }); }
       if (p.startsWith('/dash/') && p !== '/dash/config.js') return env.ASSETS.fetch(req);

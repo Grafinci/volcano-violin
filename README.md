@@ -10,4 +10,7 @@ https://volcano-academy.com: Arabic (`/`), English (`/en/`), articles (`/blog/`)
 - Local check: `npx cf dev --port 8799`, then `python test/check.py`.
 - `python test/og.py` remakes the share images. Run it if prices change.
 
-Photos: hero by [Yash Sant](https://unsplash.com/photos/brown-violin-on-black-textile-kg4bbebsBA0), teacher section by [Ria Nurul Kamariah](https://unsplash.com/photos/a-violin-sitting-on-top-of-sheet-music-Ro7BTZEuqwE), articles by [ethan](https://unsplash.com/photos/a-violin-and-a-bow-laying-on-a-bed-wnU4CcoB8kI), [Raymond Petrik](https://unsplash.com/photos/a-violin-and-bow-rest-on-a-wooden-surface-MwiVcpSElHs), [The Met](https://unsplash.com/photos/violin-with-dark-fingerboard-GIjJs86wAhA), [Johanna Vogt](https://unsplash.com/photos/brown-violin-H7kVzJgum3M), [Ani Adigyozalyan](https://unsplash.com/photos/a-close-up-of-a-violin-on-a-table-2n4REtL9XHo), [Ria Nurul Kamariah](https://unsplash.com/photos/a-violin-sitting-on-top-of-a-white-chair-J3saetBXWBQ). All Unsplash licence. Fonts: OFL.
+- `public/js/mode.js`: day / night. The default is set in the dashboard (theme). `python test/look.py ar "" 1440 900 day` takes local screenshots.
+- After each publish the Worker tells Bing and others about the pages through IndexNow.
+
+Photos, all Unsplash licence: [Roberto Delfanti](https://unsplash.com/photos/brown-violin-with-white-background-M6-6v-vZhHc) (day), [Michelen Studios](https://unsplash.com/photos/brown-violin-with-black-background-Do1EdrDi1ac) (night), Ani Adigyozalyan, Kit, Xingchen Yan, Circe Denyer, Joel Timothy, Raymond Petrik, Ria Nurul Kamariah, ethan, The Met, Johanna Vogt, Natalie Kinnear, Baher Khairy, Imre Zsolt. Font: Alexandria (OFL).

@@ -13,13 +13,14 @@ export const prettyPhone = p => { const d = String(p || '').replace(/\D/g, ''); 
 export const FONTS_AR = ['Alexandria', 'Readex Pro', 'Cairo'];
 export const FONTS_EN = ['Poppins', 'Figtree', 'Alexandria', 'Readex Pro', 'Cairo'];
 
+export const modeOf = c => (c.theme || {}).mode === 'night' ? 'night' : 'day';
 export function themeCSS(c, lang) {
   const t = c.theme || {};
   const f = lang === 'ar'
     ? (FONTS_AR.includes(t.fontAr) ? t.fontAr : 'Alexandria')
     : (FONTS_EN.includes(t.fontEn) ? t.fontEn : 'Poppins');
   const r = Math.max(0, Math.min(40, Number(t.radius ?? 20)));
-  return `:root{--wine:${hex(t.primary, '#5B1E24')};--paper:${hex(t.paper, '#F4EFE9')};--r:${r}px;--font:"${f}"}`;
+  return `:root{--wine:${hex(t.primary, '#5B1E24')};--paper:${hex(t.paper, '#F5F1EB')};--r:${r}px;--font:"${f}"}`;
 }
 
 export const sprite = () => `<svg class="sprite" aria-hidden="true" width="0" height="0"><defs>
@@ -36,7 +37,7 @@ export const articlesOf = c => (c.articles || []).filter(a => a.visible !== fals
 
 // Small text format for articles: ## heading, - list, 1. steps, | table |, **bold**, [text](link)
 export function article(text, home = '') {
-  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u.startsWith('/#') ? `<a href="${home}${u.slice(1)}">${t}</a>` : safeUrl(u.replace(/&amp;/g, '&')) ? `<a href="${u}">${t}</a>` : t);
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u.startsWith('/') ? `<a href="${home}${u.slice(1)}">${t}</a>` : safeUrl(u.replace(/&amp;/g, '&')) ? `<a href="${u}">${t}</a>` : t);
   const out = []; let kind = '', buf = [];
   const flush = () => {
     if (kind === 'ul' || kind === 'ol') out.push(`<${kind}>${buf.map(x => `<li>${inl(x)}</li>`).join('')}</${kind}>`);
@@ -55,7 +56,7 @@ export function article(text, home = '') {
 
 export function cards(c, lang, list, pre, blog) {
   const T = v => esc(pick(v, lang));
-  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(/^(assets|img)\//.test(s) ? pre + s : s); return `<li>${src ? `<img src="${src}" alt="" loading="lazy" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
+  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(/^(assets|img)\//.test(s) ? pre + s : s); return `<li>${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
 }
 
 // o.main: ready HTML for another page (article), wrapped in the same header and footer. o.home: path back to the home page.
@@ -68,68 +69,65 @@ export function renderBody(c, lang, o = {}) {
   const wa = esc(waLink(c, pick(S.waMessage, lang)));
   const booking = secs.find(s => s.type === 'booking');
   const bookHref = booking ? home + '#' + esc(booking.id) : wa;
-  const arts = articlesOf(c), navs = secs.filter(s => pick(s.nav, lang) && s !== booking && (s.type !== 'articles' || arts.length));
+  const arts = articlesOf(c), navs = secs.filter(s => pick(s.nav, lang) && (s.type !== 'articles' || arts.length));
   const other = lang === 'ar' ? 'en' : 'ar';
   const otherHref = o.otherHref || (lang === 'ar' ? 'en/' : '../');
-  const img = (s, cls = '', eager = false) => src(s.image) ? `<img class="${cls}" src="${src(s.image)}" alt="${T(s.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${s.image === 'assets/hero.webp' ? ` srcset="${pre}assets/hero-640.webp 640w, ${pre}assets/hero.webp 1280w" sizes="(max-width:820px) 90vw, 56vw" width="1280" height="1645"` : ''}>` : '';
-  const head = s => `<div class="head">${pick(s.title, lang) ? `<h2>${R(s.title)}</h2>` : ''}${pick(s.text, lang) ? `<p>${R(s.text)}</p>` : ''}</div>`;
-  const btn = (label, href, cls = '') => pick(label, lang) && href ? `<a class="btn ${cls}" href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${T(label)}</a>` : '';
+  const both = (s, cls = '', eager = false) => ['image', 'imageNight'].map((k, n) => { const u = src(s[k] || s.image); return u ? `<img class="${n ? 'nt' : 'dy'} ${cls}" src="${u}" alt="${T(s.imageAlt)}" ${eager && !n ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : ''; }).join('');
+  const img = s => src(s.image) ? `<img src="${src(s.image)}" alt="${T(s.imageAlt)}" loading="lazy" decoding="async">` : '';
+  const has = v => !!pick(v, lang);
+  const head = s => `<div class="head">${has(s.title) ? `<h2>${R(s.title)}</h2>` : ''}${has(s.text) ? `<p>${R(s.text)}</p>` : ''}</div>`;
+  const btn = (label, href) => has(label) && href ? `<a class="cta" href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ''}>${T(label)}</a>` : '';
+  const play = l => has(l) ? `<button type="button" class="lk" data-play>${T(l)}</button>` : '';
+  const small = (u, w) => u === `assets/${w}.webp` ? ` srcset="${pre}assets/${w}-s.webp ${w === 'day' ? 760 : 900}w, ${pre}assets/${w}.webp ${w === 'day' ? 1077 : 1700}w" sizes="(max-width:820px) 90vw, ${w === 'day' ? 48 : 76}vw"` : '';
+  const plan = (p, i, type) => `<label class="pl"><input type="radio" name="course" value="${esc(p.id)}"${i ? '' : ' checked'}><b>${T(p.name)}</b><small>${R(p.line)}</small><span>${money(p.price)}<small>${cur}</small></span></label>`;
 
   const V = {
-    hero: s => `<div class="stage ${src(s.image) ? '' : 'noimg'}" data-stage>${img(s, 'stage-img', true)}<svg class="strings" aria-hidden="true"></svg>
-      <div class="pegs" role="group" aria-label="${T(s.playHint)}">${[['صول', 'G'], ['ري', 'D'], ['لا', 'A'], ['مي', 'E']].map((n, i) => `<button type="button" class="peg" data-peg="${i}">${lang === 'ar' ? n[0] : n[1]}</button>`).join('')}</div></div>
-      <div class="hero-copy"><h1>${R(s.title)}</h1><p>${R(s.text)}</p><div class="row">${btn(s.cta, bookHref)}${btn(s.cta2, waLink(c, pick(S.waMessage, lang)), 'ghost')}</div>${pick(s.playHint, lang) ? `<p class="hint">${T(s.playHint)}</p>` : ''}</div>`,
+    hero: s => `<div class="pic" data-light>${src(s.imageNight) ? `<img class="dim nt" src="${src(s.imageNight)}"${small(s.imageNight, 'night')} alt="${T(s.imageAlt)}" loading="lazy" decoding="async"><img class="lit nt" src="${src(s.imageNight)}"${small(s.imageNight, 'night')} alt="" loading="lazy" decoding="async">` : ''}${src(s.image) ? `<div class="sunv dy"><img src="${src(s.image)}"${small(s.image, 'day')} alt="${T(s.imageAlt)}" fetchpriority="high" decoding="async"></div>` : ''}<div class="win dy"></div></div>
+      <div class="tx"><h1>${R(s.title)}</h1><p>${R(s.text)}</p><div class="acts">${btn(s.cta, bookHref)}${play(s.play)}</div></div>`,
 
-    strings: s => `${head(s)}<ol class="lessons">${(s.items || []).map((x, i) => `<li data-row="${i % 4}"><svg class="line" aria-hidden="true"></svg><button type="button" class="note" data-pluck="${i % 4}" aria-label="${lang === 'ar' ? 'اسمع وتر' : 'Hear string'} ${T(x.string)}">${T(x.string)}</button><h3>${R(x.title)}</h3><p>${R(x.text)}</p></li>`).join('')}</ol>`,
+    say: s => `<p data-say>${T(s.text)}</p>`,
 
-    courses: s => `${head(s)}<div class="plans n${Math.min(courses.length, 3)}">${courses.map(p => `<article class="plan ${p.dark ? 'inv' : ''}">
-      <div class="plan-top"><h3>${T(p.name)}</h3>${Number(p.seats) > 0 && Number(p.seats) <= 12 ? `<span class="seats" role="img" aria-label="${p.seats == 1 ? U('seatsOne') : Number(p.seats) + ' ' + U('seatsMany')}">${'<i></i>'.repeat(Number(p.seats))}</span>` : ''}</div>
-      <p class="line-t">${R(p.line)}</p>
-      <p class="price"><strong>${money(p.price)}</strong><span>${cur}<small>${U('perStudent')}</small></span></p>
-      <ul>${(p.points || []).map(x => `<li>${T(x)}</li>`).join('')}${Number(p.sessions) > 1 ? `<li>${money(Math.round(p.price / p.sessions))} ${cur} ${U('perLesson')}</li>` : ''}</ul>
-      <a class="btn" href="${bookHref}" data-course="${esc(p.id)}">${T(p.cta)}</a></article>`).join('')}</div>`,
+    steps: s => `<div class="six"><div>${head(s)}<ol class="steps">${(s.items || []).map(x => `<li><span class="when">${T(x.time)}</span><h3>${R(x.title)}</h3><p>${R(x.text)}</p>${both(x, 'mi')}</li>`).join('')}</ol></div><div class="eye"><div>${(s.items || []).map((x, i) => both(x, i ? 'st' : 'st on')).join('')}</div></div></div>`,
 
-    teacher: s => `<div class="teacher">${img(s, 'tall')}<div class="t-copy"><h2>${R(s.title)}</h2><p class="big">${R(s.text)}</p>${(s.stats || []).length ? `<dl>${s.stats.map(x => `<div><dt>${T(x.label)}</dt><dd dir="ltr">${T(x.value)}</dd></div>`).join('')}</dl>` : ''}</div></div>`,
+    moment: s => `${both(s)}<div class="tx"><h2>${R(s.title)}</h2><p>${R(s.text)}</p>${play(s.play)}</div>`,
 
-    soon: s => `${head(s)}<ul class="soon">${(s.items || []).map(x => `<li>${src(x.image) ? `<img src="${src(x.image)}" alt="" loading="lazy">` : ''}<h3>${T(x.name)}</h3><span>${U('soonTag')}</span><a href="${esc(waLink(c, lang === 'ar' ? `أهلًا Volcano، بلّغوني لما ${pick(x.name, lang)} يفتح.` : `Hi Volcano, please tell me when ${pick(x.name, lang)} opens.`))}" target="_blank" rel="noopener" aria-label="${T(s.cta)}: ${T(x.name)}">${T(s.cta)}</a></li>`).join('')}</ul>`,
+    teacher: s => `<div class="teacher"><h2>${R(s.title)}</h2><div><p class="big">${R(s.text)}</p>${(s.stats || []).length ? `<dl>${s.stats.map(x => `<div><dt>${T(x.label)}</dt><dd dir="ltr">${T(x.value)}</dd></div>`).join('')}</dl>` : ''}</div></div>`,
 
     faq: s => `<div class="split">${head(s)}<div class="faqs">${(s.items || []).map((x, i) => `<details${i ? '' : ' open'}><summary>${T(x.q)}</summary><p>${R(x.a)}</p></details>`).join('')}</div></div>`,
 
+    courses: s => `${head(s)}<div class="plans ro">${courses.map(p => `<div class="pl"><b>${T(p.name)}</b><small>${R(p.line)}</small><span>${money(p.price)}<small>${cur}</small></span></div>`).join('')}</div>`,
+
+    soon: s => `<div class="soon">${head(s)}<ul>${(s.items || []).map(x => `<li><a href="${esc(waLink(c, lang === 'ar' ? `أهلًا Volcano، بلّغوني لما ${pick(x.name, lang)} يفتح.` : `Hi Volcano, please tell me when ${pick(x.name, lang)} opens.`))}" target="_blank" rel="noopener">${T(x.name)}<small>${T(s.cta)}</small></a></li>`).join('')}</ul></div>`,
+
     booking: s => {
-      const radios = (name, list, type) => list.map((x, i) => `<label class="chip"><input type="${type}" name="${name}" value="${esc(x.v)}"${type === 'radio' && !i ? ' checked' : ''}><span>${x.l}</span></label>`).join('');
-      const opt = a => (a || []).map(x => ({ v: pick(x, lang), l: T(x) }));
-      const field = (k, inner) => `<fieldset><legend>${U(k)}</legend><div class="chips">${inner}</div></fieldset>`;
-      return `<div class="split book">${head(s).replace('</div>', `<a class="tel" href="${wa}" target="_blank" rel="noopener" dir="ltr">${icon('wa')}${esc(prettyPhone(S.whatsapp))}</a></div>`)}
-      <form class="form" novalidate data-form>
-        ${courses.length ? field('course', radios('course', courses.map(p => ({ v: p.id, l: `${T(p.name)} <b>${money(p.price)} ${cur}</b>` })), 'radio')) : ''}
+      const chips = (name, list, type) => (list || []).length ? `<fieldset><legend>${U(name)}</legend><div class="chips">${list.map(x => `<label class="chip"><input type="${type}" name="${name}" value="${T(x)}"><span>${T(x)}</span></label>`).join('')}</div></fieldset>` : '';
+      return `<div class="split">${head(s)}<form class="form" novalidate data-form>
+        ${courses.length ? `<fieldset class="plans"><legend class="sr">${U('course')}</legend>${courses.map(plan).join('')}</fieldset>` : ''}
         <div class="two"><label class="f"><span>${U('name')}</span><input name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><small id="e-name" class="err" role="alert"></small></label>
         <label class="f"><span>${U('phone')}</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01012345678" maxlength="20" required aria-describedby="e-phone"><small id="e-phone" class="err" role="alert"></small></label></div>
-        ${(s.levels || []).length ? field('level', radios('level', opt(s.levels), 'radio')) : ''}
-        ${(s.days || []).length ? field('days', radios('days', opt(s.days), 'checkbox')) : ''}
-        ${(s.times || []).length ? field('times', radios('times', opt(s.times), 'checkbox')) : ''}
-        <label class="f"><span>${U('note')}</span><textarea name="note" rows="2" maxlength="500"></textarea></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <button class="btn" type="submit">${U('submit')}</button>
-      </form></div>`;
+        <details class="extra"><summary>${U('extra')}</summary><div>${chips('level', s.levels, 'radio')}${chips('days', s.days, 'checkbox')}${chips('times', s.times, 'checkbox')}<label class="f"><span>${U('note')}</span><textarea name="note" rows="2" maxlength="500"></textarea></label></div></details>
+        <button class="cta" type="submit">${U('submit')}</button></form></div>`;
     },
 
-    articles: s => arts.length ? `<div class="head-row">${head(s)}${pick(s.cta, lang) ? `<a class="all" href="${blog}">${T(s.cta)}</a>` : ''}</div>${cards(c, lang, arts.slice(0, Number(s.count) || 3), pre, blog)}` : '',
-
+    articles: s => arts.length ? `<div class="head-row">${head(s)}${has(s.cta) ? `<a class="lk" href="${blog}">${T(s.cta)}</a>` : ''}</div>${cards(c, lang, arts.slice(0, Number(s.count) || 3), pre, blog)}` : '',
     custom: s => `<div class="custom ${src(s.image) ? '' : 'solo'}">${img(s)}<div>${head(s)}${btn(s.button, safeUrl(s.link) || bookHref)}</div></div>`,
-    gallery: s => `${head(s)}<div class="gallery">${(s.items || []).map(x => img(x)).join('')}</div>`,
+    gallery: s => `${head(s)}<div class="gallery">${(s.items || []).map(img).join('')}</div>`,
     reviews: s => `${head(s)}<div class="reviews">${(s.items || []).map(x => `<figure><blockquote>${R(x.text)}</blockquote><figcaption>${T(x.name)}</figcaption></figure>`).join('')}</div>`,
     video: s => { const m = /(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(s.youtube || ''); return `${head(s)}${m ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${T(s.title)}" loading="lazy" allowfullscreen></iframe></div>` : ''}`; }
   };
 
   const links = navs.map(s => `<a href="${s.type === 'articles' && o.main ? blog : `${home}#${esc(s.id)}`}">${T(s.nav)}</a>`).join('');
   const langLink = `<a class="lang" href="${otherHref}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'عربي'}</a>`;
+  const M = { sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>', moon: '<path d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z"/>' };
+  const mode = `<button type="button" class="mode" data-mode-btn>${[['dy', 'moon', 'night'], ['nt', 'sun', 'day']].map(([k, i, u]) => `<span class="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${M[i]}</svg><b>${U(u)}</b></span>`).join('')}</button>`;
+  const full = { hero: 1, moment: 1 };
   return `<header class="top"><a class="logo" href="${o.main ? home || './' : '#' + esc(secs[0] ? secs[0].id : '')}" aria-label="${T(S.name)}">${icon('mark')}${icon('word')}</a>
-  <nav class="nav" aria-label="${U('menu')}">${links}</nav>${langLink}<a class="btn sm" href="${bookHref}">${T(S.headerCta)}</a>
-  ${links ? `<details class="menu"><summary aria-label="${U('menu')}"><i></i><i></i></summary><div>${links}</div></details>` : ''}</header>
-  <main>${o.main || secs.map(s => V[s.type] ? `<section id="${esc(s.id)}" class="s is-${esc(s.type)} ${s.dark || s.type === 'hero' ? 'dark' : ''}"><div class="wrap">${V[s.type](s)}</div></section>` : '').join('\n')}</main>
-  <footer><div class="wrap"><div class="f-brand">${icon('mark')}<div>${icon('word')}<p>${T(S.footerNote)}</p></div></div>
-  <div class="f-links">${links}<a href="${wa}" target="_blank" rel="noopener" dir="ltr">${esc(prettyPhone(S.whatsapp))}</a>${S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ''}${(S.socials || []).filter(x => safeUrl(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener me">${T(x.label)}</a>`).join('')}${langLink}</div></div></footer>
-  ${S.waFloat !== false ? `<a class="wa" href="${wa}" target="_blank" rel="noopener" data-wa>${icon('wa')}<span>${T(S.waLabel)}</span></a>` : ''}`;
+  <nav class="nav" aria-label="${U('menu')}">${links}</nav>${mode}${langLink}
+  ${`<details class="menu"><summary aria-label="${U('menu')}"><i></i><i></i></summary><div>${links}${langLink}</div></details>`}</header>
+  <main>${o.main || secs.map(s => V[s.type] ? `<section id="${esc(s.id)}" class="s is-${esc(s.type)}${s.dark ? ' tint' : ''}">${full[s.type] ? V[s.type](s) : `<div class="wrap">${V[s.type](s)}</div>`}</section>` : '').join('\n')}</main>
+  <footer><div class="wrap"><p>${T(S.name)}. ${T(S.footerNote)}</p>
+  <nav class="f-links" aria-label="${T(S.name)}">${links}<a href="${wa}" target="_blank" rel="noopener" dir="ltr">${esc(prettyPhone(S.whatsapp))}</a>${S.email ? `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ''}${(S.socials || []).filter(x => safeUrl(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener me">${T(x.label)}</a>`).join('')}</nav></div></footer>
+  ${S.waFloat !== false ? `<a class="wa" href="${wa}" target="_blank" rel="noopener" data-wa aria-label="${T(S.waLabel)}">${icon('wa')}<span>${T(S.waLabel)}</span></a>` : ''}`;
 }
 
 // courseMode (online / in person) is left out on purpose: the client has not stated it.
@@ -142,10 +140,10 @@ export function jsonLd(c, lang, site) {
   const g = [
     { '@type': 'EducationalOrganization', '@id': org, name: P(S.name), alternateName: 'Volcano Music Academy', slogan: P(S.tagline), url: site, logo: site + 'assets/icon-512.png', image: site + 'assets/og-' + lang + '.jpg', description: P(c.seo.llmsSummary), telephone: tel, email: S.email || undefined, areaServed: { '@type': 'Country', name: 'Egypt' }, knowsAbout: ['Violin', 'Violin lessons', 'تعليم الكمانجا'], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: tel, availableLanguage: ['ar', 'en'] }, sameAs: (S.socials || []).map(x => x.url).filter(Boolean) },
     { '@type': 'WebSite', '@id': site + '#web', url: site, name: P(S.name), inLanguage: ['ar-EG', 'en'], publisher: { '@id': org } },
-    { '@type': 'WebPage', '@id': url + '#page', url, name: P(c.seo.title), description: P(c.seo.description), inLanguage: lang === 'ar' ? 'ar-EG' : 'en', isPartOf: { '@id': site + '#web' }, about: { '@id': org }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.hero-copy p', '.faqs'] } },
-    ...(by('courses') ? (c.courses || []).filter(p => p.visible !== false).map(p => ({
+    { '@type': 'WebPage', '@id': url + '#page', url, name: P(c.seo.title), description: P(c.seo.description), inLanguage: lang === 'ar' ? 'ar-EG' : 'en', isPartOf: { '@id': site + '#web' }, about: { '@id': org }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.is-hero .tx p', '.faqs'] } },
+    ...(by('courses') || by('booking') ? (c.courses || []).filter(p => p.visible !== false).map(p => ({
       '@type': 'Course', '@id': url + '#course-' + p.id, name: (lang === 'ar' ? 'حصص كمانجا ' : 'Violin lessons: ') + P(p.name), description: P(p.line) + ' ' + (p.points || []).map(P).join(lang === 'ar' ? '، ' : ', ') + '.', provider: { '@id': org }, inLanguage: 'ar',
-      offers: { '@type': 'Offer', category: 'Paid', price: Number(p.price), priceCurrency: 'EGP', url: url + '#prices' },
+      offers: { '@type': 'Offer', category: 'Paid', price: Number(p.price), priceCurrency: 'EGP', url: url + '#' + ((by('booking') || by('courses')).id) },
       hasCourseInstance: { '@type': 'CourseInstance', courseWorkload: `PT${Math.round(p.sessions * p.minutes)}M`, maximumAttendeeCapacity: Number(p.seats) || undefined }
     })) : []),
     ...(faq.length ? [{ '@type': 'FAQPage', '@id': url + '#faq', inLanguage: lang, mainEntity: faq.map(x => ({ '@type': 'Question', name: P(x.q), acceptedAnswer: { '@type': 'Answer', text: P(x.a) } })) }] : [])
