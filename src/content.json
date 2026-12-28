@@ -1,0 +1,600 @@
+{
+  "rev": 0,
+  "settings": {
+    "name": {
+      "ar": "Volcano",
+      "en": "Volcano"
+    },
+    "tagline": {
+      "ar": "Path to Mastery",
+      "en": "Path to Mastery"
+    },
+    "whatsapp": "201154430545",
+    "email": "",
+    "currency": {
+      "ar": "ج",
+      "en": "EGP"
+    },
+    "waFloat": true,
+    "waLabel": {
+      "ar": "كلّمنا واتساب",
+      "en": "Chat on WhatsApp"
+    },
+    "waMessage": {
+      "ar": "أهلًا Volcano، حابب أعرف تفاصيل حصص الكمانجا.",
+      "en": "Hi Volcano, I'd like to know more about violin lessons."
+    },
+    "headerCta": {
+      "ar": "احجز",
+      "en": "Book"
+    },
+    "footerNote": {
+      "ar": "أكاديمية موسيقى في مصر، متخصصة في الكمانجا.",
+      "en": "A music academy in Egypt, specialised in violin."
+    },
+    "socials": []
+  },
+  "seo": {
+    "title": {
+      "ar": "تعليم كمانجا في مصر | حصص برايفت وجروب | Volcano",
+      "en": "Violin Lessons in Egypt | Private & Group | Volcano"
+    },
+    "description": {
+      "ar": "اتعلّم كمانجا من الصفر مع Volcano. برايفت 1200 ج أو جروب من 5 طلاب 800 ج للطالب، 4 حصص، كل حصة ساعة ونص. احجز في دقيقة أو كلّمنا واتساب.",
+      "en": "Learn violin from scratch with Volcano. Private 1,200 EGP or a group of 5 at 800 EGP each, 4 lessons of 90 minutes. Book in a minute or message us on WhatsApp."
+    },
+    "llmsSummary": {
+      "ar": "Volcano أكاديمية موسيقى في مصر متخصصة في تعليم الكمانجا للمبتدئين وكل المستويات، برايفت أو في جروب من 5 طلاب.",
+      "en": "Volcano is a music academy in Egypt that specialises in violin lessons for beginners and every level, taught privately or in groups of 5."
+    }
+  },
+  "theme": {
+    "primary": "#5B1E24",
+    "paper": "#F4EFE9",
+    "fontAr": "Alexandria",
+    "fontEn": "Poppins",
+    "radius": 20
+  },
+  "courses": [
+    {
+      "id": "private",
+      "visible": true,
+      "dark": true,
+      "name": {
+        "ar": "برايفت",
+        "en": "Private"
+      },
+      "line": {
+        "ar": "إنت والمدرّب بس. الحصة ماشية على سرعتك.",
+        "en": "Just you and the teacher. The lesson moves at your pace."
+      },
+      "price": 1200,
+      "sessions": 4,
+      "minutes": 90,
+      "seats": 1,
+      "points": [
+        {
+          "ar": "4 حصص، كل حصة ساعة ونص",
+          "en": "4 lessons, 90 minutes each"
+        },
+        {
+          "ar": "طالب واحد في الحصة",
+          "en": "One student per lesson"
+        },
+        {
+          "ar": "المواعيد بنتفق عليها سوا",
+          "en": "Times agreed around your week"
+        }
+      ],
+      "cta": {
+        "ar": "احجز برايفت",
+        "en": "Book private"
+      }
+    },
+    {
+      "id": "group",
+      "visible": true,
+      "dark": false,
+      "name": {
+        "ar": "جروب",
+        "en": "Group"
+      },
+      "line": {
+        "ar": "5 طلاب بيتعلّموا ويعزفوا مع بعض.",
+        "en": "Five students learning and playing together."
+      },
+      "price": 800,
+      "sessions": 4,
+      "minutes": 90,
+      "seats": 5,
+      "points": [
+        {
+          "ar": "4 حصص، كل حصة ساعة ونص",
+          "en": "4 lessons, 90 minutes each"
+        },
+        {
+          "ar": "5 طلاب بس في الجروب",
+          "en": "Only 5 students in a group"
+        },
+        {
+          "ar": "السعر للطالب الواحد",
+          "en": "Price is per student"
+        }
+      ],
+      "cta": {
+        "ar": "احجز في جروب",
+        "en": "Join a group"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "home",
+      "type": "hero",
+      "visible": true,
+      "nav": {
+        "ar": "",
+        "en": ""
+      },
+      "title": {
+        "ar": "اتعلّم كمانجا،\nوتر وتر.",
+        "en": "Learn the violin,\nstring by string."
+      },
+      "text": {
+        "ar": "حصص كمانجا من الصفر، برايفت أو في جروب صغير. 4 حصص، كل حصة ساعة ونص.",
+        "en": "Violin lessons from scratch, private or in a small group. 4 lessons, 90 minutes each."
+      },
+      "cta": {
+        "ar": "احجز حصصك",
+        "en": "Book your lessons"
+      },
+      "cta2": {
+        "ar": "اسأل على واتساب",
+        "en": "Ask on WhatsApp"
+      },
+      "playHint": {
+        "ar": "الأوتار دي بتتعزف. جرّب.",
+        "en": "These strings play. Try them."
+      },
+      "image": "assets/hero.webp",
+      "imageAlt": {
+        "ar": "كمانجا خشب وأوتارها في إضاءة دافية",
+        "en": "A wooden violin and its strings in warm light"
+      }
+    },
+    {
+      "id": "lessons",
+      "type": "strings",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "الحصص",
+        "en": "Lessons"
+      },
+      "title": {
+        "ar": "4 أوتار، 4 حصص",
+        "en": "4 strings, 4 lessons"
+      },
+      "text": {
+        "ar": "ده شكل أول باكدج لو بتبدأ من الصفر. لو عزفت قبل كده، بنبدأ من مستواك.",
+        "en": "This is a first package if you are starting from zero. If you already play, we start from your level."
+      },
+      "items": [
+        {
+          "string": {
+            "ar": "صول",
+            "en": "G"
+          },
+          "title": {
+            "ar": "المسكة",
+            "en": "The hold"
+          },
+          "text": {
+            "ar": "تمسك الكمانجا والقوس صح، ومن غير شد في الكتف.",
+            "en": "Hold the violin and bow properly, with no tension in the shoulder."
+          }
+        },
+        {
+          "string": {
+            "ar": "ري",
+            "en": "D"
+          },
+          "title": {
+            "ar": "الصوت",
+            "en": "The sound"
+          },
+          "text": {
+            "ar": "تطلّع صوت نضيف بالقوس على الأوتار المفتوحة.",
+            "en": "Draw a clean sound with the bow on open strings."
+          }
+        },
+        {
+          "string": {
+            "ar": "لا",
+            "en": "A"
+          },
+          "title": {
+            "ar": "الصوابع",
+            "en": "The fingers"
+          },
+          "text": {
+            "ar": "أول نوتات بإيدك الشمال، وودنك تتعوّد على المظبوط.",
+            "en": "First notes with your left hand, and an ear that knows when they are in tune."
+          }
+        },
+        {
+          "string": {
+            "ar": "مي",
+            "en": "E"
+          },
+          "title": {
+            "ar": "أول لحن",
+            "en": "The first tune"
+          },
+          "text": {
+            "ar": "تجمع اللي فات وتعزف لحن بسيط من أوله لآخره.",
+            "en": "Put it together and play a simple tune from start to finish."
+          }
+        }
+      ]
+    },
+    {
+      "id": "prices",
+      "type": "courses",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "الأسعار",
+        "en": "Prices"
+      },
+      "title": {
+        "ar": "برايفت ولا جروب؟",
+        "en": "Private or group?"
+      },
+      "text": {
+        "ar": "نفس عدد الحصص ونفس الوقت. الفرق في العدد والسعر.",
+        "en": "Same number of lessons, same length. The difference is company and price."
+      }
+    },
+    {
+      "id": "teacher",
+      "type": "teacher",
+      "visible": true,
+      "dark": true,
+      "nav": {
+        "ar": "المدرّب",
+        "en": "Teacher"
+      },
+      "title": {
+        "ar": "مين هيعلّمك؟",
+        "en": "Who will teach you?"
+      },
+      "text": {
+        "ar": "أنا مدرّب موسيقى بعزف 8 آلات، وبدرّس من 6 سنين. بدأت Volcano بالكمانجا، وبعلّمك من أول ما تمسك القوس لحد ما تكمّل لوحدك.",
+        "en": "I’m a music teacher who plays 8 instruments and has been teaching for 6 years. I started Volcano with the violin, and I teach you from your first hold of the bow until you can carry on alone."
+      },
+      "image": "assets/violin.webp",
+      "imageAlt": {
+        "ar": "كمانجا وقوس على نوت موسيقية",
+        "en": "A violin and bow resting on sheet music"
+      },
+      "stats": [
+        {
+          "value": "6",
+          "label": {
+            "ar": "سنين خبرة",
+            "en": "years teaching"
+          }
+        },
+        {
+          "value": {
+            "ar": "+1350",
+            "en": "1350+"
+          },
+          "label": {
+            "ar": "طالب اتعلّموا معانا",
+            "en": "students taught"
+          }
+        },
+        {
+          "value": "8",
+          "label": {
+            "ar": "آلات",
+            "en": "instruments played"
+          }
+        }
+      ]
+    },
+    {
+      "id": "soon",
+      "type": "soon",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "",
+        "en": ""
+      },
+      "title": {
+        "ar": "قريبًا في Volcano",
+        "en": "Coming soon to Volcano"
+      },
+      "text": {
+        "ar": "بدأنا بالكمانجا، والباقي جاي. قولّنا مستني إيه ونبلّغك أول ما يفتح.",
+        "en": "We started with violin, and more is on the way. Tell us what you're waiting for and we'll message you when it opens."
+      },
+      "cta": {
+        "ar": "بلّغني",
+        "en": "Tell me"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بيانو",
+            "en": "Piano"
+          },
+          "image": "assets/piano.webp"
+        },
+        {
+          "name": {
+            "ar": "جيتار",
+            "en": "Guitar"
+          },
+          "image": "assets/guitar.webp"
+        },
+        {
+          "name": {
+            "ar": "طبلة",
+            "en": "Tabla"
+          },
+          "image": "assets/tabla.webp"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "type": "faq",
+      "visible": true,
+      "dark": false,
+      "nav": {
+        "ar": "أسئلة",
+        "en": "Questions"
+      },
+      "title": {
+        "ar": "أسئلة بتتسأل كتير",
+        "en": "Questions we get a lot"
+      },
+      "items": [
+        {
+          "q": {
+            "ar": "حصص الكمانجا بكام؟",
+            "en": "How much do violin lessons cost?"
+          },
+          "a": {
+            "ar": "البرايفت 1200 ج للطالب، والجروب 800 ج للطالب. الاتنين 4 حصص، كل حصة ساعة ونص. يعني حصة البرايفت بـ 300 ج وحصة الجروب بـ 200 ج.",
+            "en": "Private is 1,200 EGP per student and group is 800 EGP per student. Both are 4 lessons of 90 minutes. That is 300 EGP per private lesson and 200 EGP per group lesson."
+          }
+        },
+        {
+          "q": {
+            "ar": "ينفع أبدأ من الصفر؟",
+            "en": "Can I start from zero?"
+          },
+          "a": {
+            "ar": "أيوه. أول باكدج معمول للي عمره ما مسك كمانجا: المسكة، الصوت، الصوابع، وبعدها أول لحن.",
+            "en": "Yes. The first package is made for people who have never held a violin: the hold, the sound, the fingers, then a first tune."
+          }
+        },
+        {
+          "q": {
+            "ar": "هتعلّم الكمانجا في قد إيه؟",
+            "en": "How long does it take to learn the violin?"
+          },
+          "a": {
+            "ar": "بيختلف من طالب للتاني حسب سرعته وتمرينه. المتوسط عندنا حوالي 6 شهور لحد ما تقدر تكمّل لوحدك.",
+            "en": "It depends on the student and how much they practise. Our average is about 6 months until you can carry on by yourself."
+          }
+        },
+        {
+          "q": {
+            "ar": "إيه الفرق بين البرايفت والجروب؟",
+            "en": "What is the difference between private and group?"
+          },
+          "a": {
+            "ar": "في البرايفت الحصة ليك لوحدك وماشية على سرعتك. في الجروب 5 طلاب مع بعض وبسعر أقل. عدد الحصص ومدتها واحد.",
+            "en": "In private lessons the time is all yours and moves at your pace. In a group you learn with 4 other students for less. The number and length of lessons are the same."
+          }
+        },
+        {
+          "q": {
+            "ar": "لازم أشتري كمانجا قبل ما أبدأ؟",
+            "en": "Do I need to buy a violin first?"
+          },
+          "a": {
+            "ar": "كلّمنا على واتساب قبل ما تشتري، ونقولك المقاس والنوع المناسبين ليك.",
+            "en": "Message us on WhatsApp before you buy, and we'll tell you which size and type suit you."
+          }
+        },
+        {
+          "q": {
+            "ar": "المواعيد بتتحدد إزاي؟",
+            "en": "How are the times set?"
+          },
+          "a": {
+            "ar": "بتختار في الفورم الأيام والوقت اللي يناسبوك، وبنأكّد معاك الميعاد والمكان على واتساب.",
+            "en": "Pick the days and time that suit you in the form, and we confirm the exact time and place with you on WhatsApp."
+          }
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "type": "booking",
+      "visible": true,
+      "dark": true,
+      "nav": {
+        "ar": "احجز",
+        "en": "Book"
+      },
+      "title": {
+        "ar": "احجز في دقيقة",
+        "en": "Book in a minute"
+      },
+      "text": {
+        "ar": "ابعت بياناتك، وهنكلّمك على واتساب نأكّد الميعاد.",
+        "en": "Send your details and we'll confirm the time with you on WhatsApp."
+      },
+      "days": [
+        {
+          "ar": "السبت",
+          "en": "Sat"
+        },
+        {
+          "ar": "الأحد",
+          "en": "Sun"
+        },
+        {
+          "ar": "الاتنين",
+          "en": "Mon"
+        },
+        {
+          "ar": "التلات",
+          "en": "Tue"
+        },
+        {
+          "ar": "الأربع",
+          "en": "Wed"
+        },
+        {
+          "ar": "الخميس",
+          "en": "Thu"
+        },
+        {
+          "ar": "الجمعة",
+          "en": "Fri"
+        }
+      ],
+      "times": [
+        {
+          "ar": "الصبح",
+          "en": "Morning"
+        },
+        {
+          "ar": "الضهر",
+          "en": "Afternoon"
+        },
+        {
+          "ar": "بالليل",
+          "en": "Evening"
+        }
+      ],
+      "levels": [
+        {
+          "ar": "أول مرة",
+          "en": "First time"
+        },
+        {
+          "ar": "عزفت شوية",
+          "en": "Played a little"
+        },
+        {
+          "ar": "بعزف",
+          "en": "I play"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "course": {
+      "ar": "نوع الحصص",
+      "en": "Lesson type"
+    },
+    "name": {
+      "ar": "اسمك",
+      "en": "Your name"
+    },
+    "phone": {
+      "ar": "رقم الواتساب",
+      "en": "WhatsApp number"
+    },
+    "level": {
+      "ar": "مستواك",
+      "en": "Your level"
+    },
+    "days": {
+      "ar": "أيام تناسبك (اختياري)",
+      "en": "Days that suit you (optional)"
+    },
+    "times": {
+      "ar": "وقت يناسبك (اختياري)",
+      "en": "Time that suits you (optional)"
+    },
+    "note": {
+      "ar": "حاجة تحب تقولها؟ (اختياري)",
+      "en": "Anything to add? (optional)"
+    },
+    "submit": {
+      "ar": "ابعت الحجز",
+      "en": "Send booking"
+    },
+    "sending": {
+      "ar": "بيتبعت…",
+      "en": "Sending…"
+    },
+    "errName": {
+      "ar": "اكتب اسمك.",
+      "en": "Write your name."
+    },
+    "errPhone": {
+      "ar": "الرقم مش مظبوط. اكتبه كده: 01012345678",
+      "en": "That number doesn't look right. Write it like 01012345678"
+    },
+    "doneTitle": {
+      "ar": "وصلنا حجزك.",
+      "en": "We got your booking."
+    },
+    "doneText": {
+      "ar": "هنكلّمك على واتساب نأكّد الميعاد. لو مستعجل، ابعتلنا إنت.",
+      "en": "We'll message you on WhatsApp to confirm the time. In a hurry? Message us first."
+    },
+    "waTitle": {
+      "ar": "فاضل خطوة واحدة.",
+      "en": "One last step."
+    },
+    "waText": {
+      "ar": "ابعت الرسالة الجاهزة على واتساب عشان حجزك يوصلنا.",
+      "en": "Send the ready message on WhatsApp so your booking reaches us."
+    },
+    "waButton": {
+      "ar": "افتح واتساب",
+      "en": "Open WhatsApp"
+    },
+    "again": {
+      "ar": "حجز تاني",
+      "en": "Another booking"
+    },
+    "perLesson": {
+      "ar": "للحصة",
+      "en": "per lesson"
+    },
+    "perStudent": {
+      "ar": "للطالب",
+      "en": "per student"
+    },
+    "seatsOne": {
+      "ar": "طالب واحد",
+      "en": "1 student"
+    },
+    "seatsMany": {
+      "ar": "طلاب",
+      "en": "students"
+    },
+    "soonTag": {
+      "ar": "قريبًا",
+      "en": "Soon"
+    },
+    "menu": {
+      "ar": "القائمة",
+      "en": "Menu"
+    }
+  }
+}
