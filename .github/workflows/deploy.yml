@@ -1,31 +1,15 @@
-name: Build and publish
-on:
-  push: { branches: [main] }
-  schedule: [{ cron: '13,43 * * * *' }]   # picks up what was published from the dashboard
-  workflow_dispatch:
-permissions: { contents: write, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: false }
+name: Point the old GitHub address to volcano-academy.com
+on: { workflow_dispatch: {} }
+permissions: { contents: read, pages: write, id-token: write }
 jobs:
-  site:
+  redirects:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    environment: { name: github-pages }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 24 }
-      - run: node test/backend.test.mjs
-      - run: node build.mjs --pull
-      - id: c
-        name: Keep a copy of the published content in the repo
-        run: |
-          if [ -n "$(git status --porcelain src/content.json)" ]; then
-            git config user.name "volcano-dashboard"; git config user.email "actions@users.noreply.github.com"
-            git add src/content.json; git commit -m "Content from the dashboard"; git push
-            echo "go=1" >> "$GITHUB_OUTPUT"
-          elif [ "$GITHUB_EVENT_NAME" != "schedule" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.c.outputs.go == '1'
-        uses: actions/upload-pages-artifact@v5
+      - run: node tools/redirects.mjs
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
-      - if: steps.c.outputs.go == '1'
-        id: d
-        uses: actions/deploy-pages@v5
+      - uses: actions/deploy-pages@v5

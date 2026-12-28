@@ -1,4 +1,5 @@
 dist/
+.static/
+.cloudflare/
 node_modules/
 test/shots/
-dist-test/

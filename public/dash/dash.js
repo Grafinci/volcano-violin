@@ -9,7 +9,7 @@ const fmt = (d, o) => new Intl.DateTimeFormat('ar-EG-u-nu-latn', o).format(d);
 const t12 = t => { const [h, m] = String(t || '0:0').split(':').map(Number); return `${h % 12 || 12}:${pad(m || 0)} ${h < 12 ? 'ص' : 'م'}`; };
 const STATUS = { new: 'جديد', contacted: 'اتكلّمنا', confirmed: 'مؤكّد', done: 'خلّص', cancelled: 'اتلغى' };
 const SSTAT = { planned: 'جاية', done: 'تمّت', missed: 'غاب', cancelled: 'اتلغت' };
-const ERR = { password: 'الباسورد غلط.', locked: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.', setup: 'شغّل الدالة setup في Apps Script الأول.', busy: 'السيرفر مشغول. جرّب تاني بعد ثواني.', conflict: 'حد نشر نسخة أحدث من مكان تاني. حدّث الصفحة قبل ما تنشر.', too_big: 'المحتوى كبير جدًا. قلّل الصور المرفوعة.', image: 'الصورة دي مش مدعومة.', short: 'الباسورد لازم يكون 8 حروف على الأقل.', not_found: 'العنصر ده مش موجود. حدّث الصفحة.' };
+const ERR = { password: 'الباسورد غلط.', locked: 'محاولات كتير. استنى ربع ساعة وجرّب تاني.', setup: 'الباسورد لسه متحددش.', busy: 'السيرفر مشغول. جرّب تاني بعد ثواني.', conflict: 'حد نشر نسخة أحدث من مكان تاني. حدّث الصفحة قبل ما تنشر.', too_big: 'المحتوى كبير جدًا. قلّل الصور المرفوعة.', image: 'الصورة دي مش مدعومة.', short: 'الباسورد لازم يكون 8 حروف على الأقل.', not_found: 'العنصر ده مش موجود. حدّث الصفحة.' };
 const I = { up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', x: 'M6 6l12 12M18 6L6 18', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6', off: 'M3 3l18 18M10 5.2A10 10 0 0112 5c6 0 10 7 10 7a18 18 0 01-3 3.7M6.500 6.600C3.700 8.400 2 12 2 12s4 7 10 7c1.700 0 3.200-.5 4.500-1.200', bin: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13' };
 const ic = (n, label, attrs = '') => `<button type="button" class="ic" title="${label}" aria-label="${label}" ${attrs}><svg viewBox="0 0 24 24"><path d="${I[n]}"/></svg></button>`;
 
@@ -18,7 +18,7 @@ const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('v
 let token = DEMO ? 'demo' : sessionStorage.getItem('vlc_token');
 async function api(a, b = {}) {
   if (DEMO) return demo(a, b);
-  let r; try { r = await (await fetch(cfg.backend, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a, token, ...b }) })).json(); } catch { throw Error('مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); }
+  let r; try { r = await (await fetch(cfg.backend, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ a, token, ...b }) })).json(); } catch { throw Error('مفيش اتصال بالسيرفر. اتأكد من النت وجرّب تاني.'); }
   if (!r.ok) { if (r.error === 'auth') { sessionStorage.removeItem('vlc_token'); token = null; login('الجلسة خلصت. ادخل تاني.'); } throw Error(ERR[r.error] || 'حصلت مشكلة: ' + r.error); }
   return r;
 }
@@ -64,7 +64,7 @@ function shell() {
   root.innerHTML = `<div class="app"><nav class="side" aria-label="أقسام الداشبورد"><div class="brand"><img src="../assets/icon-light.svg" alt=""><span>Volcano</span></div>
   ${Object.entries(TABS).map(([k, v]) => `<button data-tab="${k}" ${view === k ? 'aria-current="page"' : ''}>${v}${k === 'leads' && fresh ? `<b>${fresh}</b>` : ''}</button>`).join('')}<div class="sp"></div>
   <a href="${live()}" target="_blank" rel="noopener">افتح الموقع</a>${DEMO ? '' : '<button data-out>خروج</button>'}</nav>
-  <main class="main">${DEMO ? '<p class="demo"><b>وضع التجربة.</b> كل حاجة شغالة، بس محفوظة على المتصفح ده بس. بعد ربط Google Sheet (الخطوات في backend/SETUP.md) تعديلاتك هتظهر لكل الناس، وبياناتك هتفتح من أي جهاز.</p>' : ''}<div id="v"></div></main></div><div id="sv"></div>`;
+  <main class="main">${DEMO ? '<p class="demo"><b>وضع التجربة.</b> كل حاجة شغالة، بس محفوظة على المتصفح ده بس. الداشبورد الحقيقية على volcano-academy.com/dash.</p>' : ''}<div id="v"></div></main></div><div id="sv"></div>`;
   root.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { view = b.dataset.tab; shell(); scrollTo(0, 0); });
   const o = $('[data-out]'); if (o) o.onclick = async () => { await api('logout').catch(() => { }); sessionStorage.removeItem('vlc_token'); token = null; login(); };
   V[view](); saveBar();
@@ -123,7 +123,7 @@ const V = {
 
   content() { editor('محتوى الموقع', el => sections(el)); },
   courses() { editor('الكورسات والأسعار', el => { const b = document.createElement('div'); el.append(b); arr(b, C, 'courses', 'courses', true); }, 'prices'); },
-  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. المقال الجديد صفحته بتتعمل بعد النشر بحوالي نص ساعة.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
+  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. المقال الجديد بيبدأ مخفي: اضغط العين عشان يظهر، وبعدها انشر.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
   theme() {
     editor('الشكل', el => {
       const t = C.theme, box = document.createElement('div'); box.className = 'box'; el.append(box);
@@ -211,7 +211,7 @@ function editor(title, fill, focus) {
   $('#v').innerHTML = `<div class="hd"><h1>${title}</h1></div><div class="edit"><div id="ed"></div><div class="pv"><div class="bar"><span class="m">معاينة</span><button class="b" data-l="ar">عربي</button><button class="b" data-l="en">English</button><button class="b" data-m="">كمبيوتر</button><button class="b" data-m="1">موبايل</button></div><div class="frame"><iframe title="معاينة الموقع"></iframe></div></div></div>`;
   frame = $('iframe'); const box = $('.frame');
   const fit = () => { const w = mob ? 390 : 1280, k = Math.min(1, box.clientWidth / w); frame.style.cssText = `width:${w}px;height:${box.clientHeight / k}px;transform:scale(${k});left:${Math.max(0, (box.clientWidth - w * k) / 2)}px`; document.querySelectorAll('[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === plang)); document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', !!b.dataset.m === mob)); };
-  const load = () => { frame.src = (plang === 'en' ? '../en/index.html' : '../index.html') + '?preview=1'; fit(); };
+  const load = () => { frame.src = (plang === 'en' ? '../en/' : '../') + '?preview=1'; fit(); };
   editor.focus = focus; document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { plang = b.dataset.l; load(); }); document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mob = !!b.dataset.m; fit(); });
   new ResizeObserver(fit).observe(box); load(); fill($('#ed'));
 }
@@ -243,7 +243,7 @@ function field(el, o, k, path) {
   else { const num = typeof v === 'number'; w.innerHTML = fld(l, `<input ${num ? 'type="number" min="0"' : 'dir="ltr"'} value="${esc(v)}">`); $('input', w).oninput = e => { o[k] = num ? Number(e.target.value) || 0 : k === 'whatsapp' ? norm(e.target.value) : e.target.value.trim(); changed(); }; }
 }
 function image(w, o, k, l) {
-  const s = o[k]; w.innerHTML = `<span class="l">${l}</span><div class="imgf">${s ? `<img src="${esc(s.startsWith('assets/') ? '../' + s : s)}" alt="">` : ''}<label class="b">${s ? 'غيّرها' : 'ارفع صورة'}<input type="file" accept="image/*" hidden></label>${s ? '<button type="button" class="b d">شيلها</button>' : ''}</div>`;
+  const s = o[k]; w.innerHTML = `<span class="l">${l}</span><div class="imgf">${s ? `<img src="${esc(/^(assets|img)\//.test(s) ? '../' + s : s)}" alt="">` : ''}<label class="b">${s ? 'غيّرها' : 'ارفع صورة'}<input type="file" accept="image/*" hidden></label>${s ? '<button type="button" class="b d">شيلها</button>' : ''}</div>`;
   $('input', w).onchange = e => { const f = e.target.files[0]; if (!f) return; $('.b', w).firstChild.textContent = 'بترفع…'; run(null, async () => {
     const im = await createImageBitmap(f).catch(() => { throw Error(ERR.image); }), m = DEMO ? 900 : 1600, r = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * r; c.height = im.height * r; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
     let u = c.toDataURL('image/webp', .8); if (!u.startsWith('data:image/webp')) u = c.toDataURL('image/jpeg', .82);
@@ -285,4 +285,4 @@ function sections(el) {
 }
 
 root.innerHTML = '<p style="padding:40px">بيحمّل…</p>';
-if (token) start().catch(e => { if (token) root.innerHTML = `<div class="empty" style="margin:40px"><p>${esc(e.message)}</p><button class="b" onclick="location.reload()">جرّب تاني</button></div>`; }); else login();
+if (token) start().catch(e => { if (token) root.innerHTML = `<div class="empty" style="margin:40px"><p>${esc(e.message)}</p><button class="b" data-re>جرّب تاني</button></div>`; const r = $('[data-re]'); if (r) r.onclick = () => location.reload(); }); else login();

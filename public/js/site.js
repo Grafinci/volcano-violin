@@ -104,7 +104,7 @@ export function normPhone(v) {
   if (/^201[0125]\d{8}$/.test(d)) return d;
   return intl && !d.startsWith('20') && d.length >= 9 && d.length <= 15 ? d : '';
 }
-const post = b => fetch(cfg.backend, { method: 'POST', body: JSON.stringify(b), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, keepalive: true }).then(r => r.json());
+const post = b => fetch(cfg.backend, { method: 'POST', body: JSON.stringify(b), headers: { 'Content-Type': 'application/json' }, keepalive: true }).then(r => r.json());
 function count(name) { if (!preview && cfg.backend) post({ a: 'event', name }).catch(() => { }); }
 
 function form(f, on) {
@@ -153,7 +153,7 @@ if (preview) {
 } else if (cfg.backend) {
   let touched = false; const t = () => touched = true;
   app.addEventListener('input', t, { once: true });
-  fetch(`${cfg.backend}?a=content&rev=${content.rev || 0}`).then(r => r.json()).then(r => { if (r.content && r.content.rev > (content.rev || 0) && !touched) apply(r.content); }).catch(() => { });
+  if (!cfg.ssr) fetch(`${cfg.backend}?a=content&rev=${content.rev || 0}`).then(r => r.json()).then(r => { if (r.content && r.content.rev > (content.rev || 0) && !touched) apply(r.content); }).catch(() => { });
   if (!sessionStorage.vlc_v) { sessionStorage.vlc_v = 1; count('visit'); }
 }
 init(true);

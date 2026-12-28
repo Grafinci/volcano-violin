@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL, exp INTEGER);
+CREATE TABLE IF NOT EXISTS versions (rev INTEGER PRIMARY KEY, date TEXT NOT NULL, json TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, created TEXT NOT NULL, status TEXT, name TEXT, phone TEXT, course TEXT, price TEXT, paid TEXT, "group" TEXT, level TEXT, days TEXT, times TEXT, note TEXT, memo TEXT, lang TEXT, source TEXT);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, date TEXT, time TEXT, minutes TEXT, title TEXT, leadId TEXT, "group" TEXT, course TEXT, status TEXT, memo TEXT);
+CREATE TABLE IF NOT EXISTS events (date TEXT NOT NULL, event TEXT NOT NULL, count INTEGER NOT NULL, PRIMARY KEY (date, event));
+CREATE TABLE IF NOT EXISTS images (id TEXT PRIMARY KEY, type TEXT NOT NULL, data BLOB NOT NULL, created TEXT NOT NULL);

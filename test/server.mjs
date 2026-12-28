@@ -1,6 +1,0 @@
-// Serves a build with the real Code.gs behind /api. node test/server.mjs <dir> <port>; password is printed.
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { load } from './fake-google.mjs';
-const [, , dir, port] = process.argv, g = load(); g.ctx.setup(); const pw = /: (\S{12})/.exec(g.mails[0].b)[1];
-const M = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.png': 'image/png' };
-http.createServer((q, s) => { const u = new URL(q.url, 'http://x'); if (u.pathname === '/api') { let b = ''; q.on('data', d => b += d).on('end', () => { s.setHeader('content-type', 'application/json'); s.end(JSON.stringify(q.method === 'POST' ? g.post(JSON.parse(b)) : g.get(Object.fromEntries(u.searchParams)))); }); return; }
-  let f = path.join(dir, decodeURIComponent(u.pathname)); if (f.endsWith(path.sep)) f += 'index.html'; if (!fs.existsSync(f)) { s.statusCode = 404; return s.end(); } s.setHeader('content-type', M[path.extname(f)] || 'text/plain'); s.end(fs.readFileSync(f)); }).listen(+port, '127.0.0.1', () => console.log('PW ' + pw));

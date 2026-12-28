@@ -4,7 +4,7 @@ import { BADGE, CLEF, WORD } from './logo.js';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
 export const pick = (v, l) => v && typeof v === 'object' ? (v[l] || v.ar || v.en || '') : (v ?? '');
-const safeUrl = u => /^(https?:|mailto:|tel:|#|assets\/|data:image\/)/i.test(u || '') ? u : '';
+const safeUrl = u => /^(https?:|mailto:|tel:|#|assets\/|img\/|data:image\/)/i.test(u || '') ? u : '';
 const hex = (v, d) => /^#[0-9a-f]{6}$/i.test(v || '') ? v : d;
 export const money = n => Number(n || 0).toLocaleString('en-US').replace(/,/g, Number(n) >= 10000 ? ',' : '');
 export const waLink = (c, text) => `https://wa.me/${String(c.settings.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
@@ -55,13 +55,13 @@ export function article(text, home = '') {
 
 export function cards(c, lang, list, pre, blog) {
   const T = v => esc(pick(v, lang));
-  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(s.startsWith('assets/') ? pre + s : s); return `<li>${src ? `<img src="${src}" alt="" loading="lazy" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
+  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(/^(assets|img)\//.test(s) ? pre + s : s); return `<li>${src ? `<img src="${src}" alt="" loading="lazy" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
 }
 
 // o.main: ready HTML for another page (article), wrapped in the same header and footer. o.home: path back to the home page.
 export function renderBody(c, lang, o = {}) {
   const pre = o.pre || '', home = o.home || '', blog = home + 'blog/', T = v => esc(pick(v, lang)), R = v => rich(pick(v, lang)), U = k => T((c.ui || {})[k]);
-  const src = u => { const s = safeUrl(u); return esc(s.startsWith('assets/') ? pre + s : s); };
+  const src = u => { const s = safeUrl(u); return esc(/^(assets|img)\//.test(s) ? pre + s : s); };
   const S = c.settings, cur = T(S.currency);
   const secs = (c.sections || []).filter(s => s.visible !== false && (s.type !== 'articles' || articlesOf(c).length));
   const courses = (c.courses || []).filter(x => x.visible !== false);
@@ -135,7 +135,7 @@ export function renderBody(c, lang, o = {}) {
 // courseMode (online / in person) is left out on purpose: the client has not stated it.
 export function jsonLd(c, lang, site) {
   const url = lang === 'ar' ? site : site + 'en/', P = v => String(pick(v, lang)).replace(/\*/g, '').replace(/\n/g, ' ');
-  const abs = u => !u || u.startsWith('data:') ? undefined : u.startsWith('assets/') ? site + u : u;
+  const abs = u => !u || u.startsWith('data:') ? undefined : /^(assets|img)\//.test(u) ? site + u : u;
   const secs = (c.sections || []).filter(s => s.visible !== false), by = t => secs.find(s => s.type === t);
   const org = site + '#org', S = c.settings, teacher = by('teacher'), faq = secs.filter(s => s.type === 'faq').flatMap(s => s.items || []);
   const tel = '+' + String(S.whatsapp).replace(/\D/g, '');
