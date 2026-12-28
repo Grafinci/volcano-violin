@@ -1,4 +1,4 @@
-import { renderBody, themeCSS, pick, waLink, money, paths, articlePage, slugOf } from './render.js';
+import { renderBody, themeCSS, pick, waLink, money, paths, articlePage, slugOf, seasonOf } from './render.js';
 
 const root = document.documentElement, app = document.getElementById('app');
 const cfg = JSON.parse(document.getElementById('cfg').textContent);
@@ -25,6 +25,14 @@ function bow(hz, dur, vol, when) {
 }
 // Twinkle in A: A A E E F# F# E, D D C# C# B B A
 const TUNE = [[440], [440], [659.25], [659.25], [740], [740], [659.25, 2], [587.33], [587.33], [554.37], [554.37], [493.88], [493.88], [440, 2]];
+
+// The ribbon is cut: two snips of the blades, then two open strings.
+addEventListener('vlc-open', () => {
+  try {
+    const t = audio().currentTime + .15; for (const [d, v] of [[0, .3], [.035, .5]]) { const n = Math.floor(ac.sampleRate * .05), b = ac.createBuffer(1, n, ac.sampleRate), a = b.getChannelData(0), s = ac.createBufferSource(), h = ac.createBiquadFilter(), g = ac.createGain(); for (let i = 0; i < n; i++) a[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 5); s.buffer = b; h.type = 'highpass'; h.frequency.value = 3200; g.gain.value = v; s.connect(h).connect(g).connect(out); s.start(t + d); }
+    bow(440, .7, .12, .5); bow(659.25, 1.5, .12, 1.15);
+  } catch (e) { }
+});
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), all = (s, r = app) => [...r.querySelectorAll(s)];
 let ctl, pulse = 0, busy = false;
@@ -102,7 +110,7 @@ let edit = null, open = '';
 function apply(c) {
   const y = scrollY; content = c; document.getElementById('theme').textContent = themeCSS(c, lang); document.title = pick(c.seo.title, lang);
   const P = edit && paths(c), a = open && (c.articles || []).find(x => slugOf(x) === open);
-  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre, edit: P, main: a ? articlePage(c, lang, a, { pre, P }) : '' }); if (edit) edit.decorate(app); init(); scrollTo({ top: y, behavior: 'instant' });
+  app.classList.add('calm'); app.innerHTML = renderBody(c, lang, { pre, edit: P, main: a ? articlePage(c, lang, a, { pre, P }) : '' }); if (edit) edit.decorate(app); dispatchEvent(new CustomEvent('vlc-snow', { detail: seasonOf(c).snow })); init(); scrollTo({ top: y, behavior: 'instant' });
 }
 if (preview) {
   import('./edit.js').then(m => {

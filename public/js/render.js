@@ -13,6 +13,9 @@ export const prettyPhone = p => { const d = String(p || '').replace(/\D/g, ''); 
 export const FONTS_AR = ['Alexandria', 'Readex Pro', 'Cairo'];
 export const FONTS_EN = ['Poppins', 'Figtree', 'Alexandria', 'Readex Pro', 'Cairo'];
 
+// New Year opening and snow. Content saved before this existed simply uses these values.
+export const SEASON = { ribbon: true, snow: true, until: '2027-01-15', openTitle: { ar: 'السنة دي هتعزف.', en: 'This is the year you play.' }, openBtn: { ar: 'قصّ الشريط وادخل', en: 'Cut the ribbon' }, openSkip: { ar: 'ادخل على طول', en: 'Go straight in' } };
+export const seasonOf = c => ({ ...SEASON, ...(c.season || {}) });
 export const modeOf = c => (c.theme || {}).mode === 'night' ? 'night' : 'day';
 export function themeCSS(c, lang) {
   const t = c.theme || {};

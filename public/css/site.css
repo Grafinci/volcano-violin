@@ -126,3 +126,5 @@ footer{border-top:1px solid var(--hl);padding-block:44px 110px;color:var(--m);fo
 .two{gap:14px}.a-top{padding-top:120px}.a-body>.wrap{grid-template-columns:minmax(0,1fr)}.a-body .wrap>img{grid-column:1;position:static;aspect-ratio:4/3}.prose{grid-row:2}
 .wa{width:58px;height:58px;padding:0;justify-content:center;border-radius:50%}.wa span{display:none}}
 @media(max-width:360px){.logo .i-word{display:none}}
+
+html.shut{overflow:hidden}html.shut::before{content:"";position:fixed;inset:0;z-index:99;background:#EFE8DE}html.shut[data-mode=night]::before{background:#1B1213}
