@@ -43,8 +43,10 @@ export const articlesOf = c => (c.articles || []).filter(a => a.visible !== fals
 export function paths(c) { const m = new Map(), walk = (o, p) => { if (!o || typeof o !== 'object') return; m.set(o, p); for (const k of Object.keys(o)) walk(o[k], p ? p + '.' + k : k); }; walk(c, ''); return m; }
 const marker = P => (v, s) => P && v && typeof v === 'object' && P.has(v) ? `\uE000${P.get(v)}\uE001${s}\uE002` : s;
 
-// Small text format for articles: ## heading, - list, 1. steps, | table |, **bold**, [text](link)
-export function article(text, home = '', edit = false) {
+// Small text format for articles: ## heading, - list, 1. steps, | table |, **bold**, [text](link), ![picture description](assets/x.webp)
+const PIC = /^!\[([^\]]*)\]\(((?:assets|img)\/[\w.-]+|https:\/\/[^)\s]+)\)$/;
+export const picsOf = text => String(text || '').split('\n').map(s => PIC.exec(s.trim())).filter(Boolean).map(m => ({ alt: m[1], src: m[2] }));
+export function article(text, home = '', edit = false, pre = '') {
   const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u.startsWith('/') ? `<a href="${home}${u.slice(1)}">${t}</a>` : safeUrl(u.replace(/&amp;/g, '&')) ? `<a href="${u}">${t}</a>` : t);
   const out = [], L = i => edit ? ` data-line="${i}"` : ''; let kind = '', buf = [], at = [];
   const flush = () => {
@@ -57,7 +59,9 @@ export function article(text, home = '', edit = false) {
   for (const raw of String(text || '').split('\n')) {
     n++;
     const s = raw.trim();
-    if (!s) flush(); else if (s.startsWith('## ')) { flush(); out.push(`<h2${L(n)}>${inl(s.slice(3))}</h2>`); }
+    const pic = PIC.exec(s);
+    if (pic) { flush(); out.push(`<figure${edit ? ` data-goto="${n}"` : ''}><img src="${esc(/^https:/.test(pic[2]) ? pic[2] : pre + pic[2])}" alt="${esc(pic[1])}" width="1080" height="1350" loading="lazy" decoding="async"></figure>`); }
+    else if (!s) flush(); else if (s.startsWith('## ')) { flush(); out.push(`<h2${L(n)}>${inl(s.slice(3))}</h2>`); }
     else if (/^[-*] /.test(s)) put('ul', s.slice(2)); else if (/^\d+\. /.test(s)) put('ol', s.replace(/^\d+\. /, '')); else if (s.startsWith('|')) put('tb', s); else put('p', s);
   }
   flush(); return out.join('\n');
@@ -65,7 +69,7 @@ export function article(text, home = '', edit = false) {
 
 export function cards(c, lang, list, pre, blog, P) {
   const M = marker(P), T = v => M(v, esc(pick(v, lang)));
-  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(/^(assets|img)\//.test(s) ? pre + s : s); return `<li${P ? ` data-article="${slugOf(a)}"` : ''}>${src ? `<img${P ? ` data-img="${P.get(a)}.image"` : ''} src="${src}" alt="" loading="lazy" decoding="async" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
+  return `<ul class="arts">${list.map(a => { const s = safeUrl(a.image), src = esc(/^(assets|img)\//.test(s) ? pre + s : s); return `<li${P ? ` data-article="${slugOf(a)}"` : ''}>${src ? `<img${P ? ` data-img="${P.get(a)}.image"` : ''} src="${src}" alt="${esc(pick(a.imageAlt, lang))}" loading="lazy" decoding="async" width="600" height="600">` : ''}<h3><a href="${blog}${slugOf(a)}/">${T(a.title)}</a></h3><p>${T(a.excerpt)}</p></li>`; }).join('')}</ul>`;
 }
 
 const DATE = a => /^\d{4}-\d\d-\d\d$/.test(a.date) ? a.date : new Date().toISOString().slice(0, 10);
@@ -74,7 +78,7 @@ export function articlePage(c, lang, a, { home = '', pre = '', P } = {}) {
   const S = c.sections.find(s => s.type === 'articles') || { title: { ar: 'مقالات', en: 'Articles' } }, booking = c.sections.find(s => s.type === 'booking' && s.visible !== false);
   const shown = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { dateStyle: 'long' }).format(new Date(date + 'T12:00:00Z')), u = safeUrl(a.image), src = esc(/^(assets|img)\//.test(u) ? pre + u : u);
   return `<article><header class="s a-top"><div class="wrap"><nav class="crumb"><a href="${home || './'}">${U('home')}</a><a href="../">${T(S.title)}</a></nav><h1>${T(a.title)}</h1><p>${T(a.excerpt)}</p><p class="meta"><time datetime="${date}">${shown}</time></p></div></header>
-<div class="s a-body"><div class="wrap">${src ? `<img${P ? ` data-img="${P.get(a)}.image"` : ''} src="${src}" alt="${T(a.imageAlt)}" width="1000" height="1000" decoding="async">` : ''}<div class="prose"${P ? ` data-body="${P.get(a.body)}"` : ''}>${article(pick(a.body, lang), home || './', !!P)}
+<div class="s a-body"><div class="wrap">${src ? `<img${P ? ` data-img="${P.get(a)}.image"` : ''} src="${src}" alt="${T(a.imageAlt)}" width="1000" height="1000" decoding="async">` : ''}<div class="prose"${P ? ` data-body="${P.get(a.body)}"` : ''}>${article(pick(a.body, lang), home || './', !!P, pre)}
 <aside class="a-cta"><h2>${U('articleCta')}</h2><p>${U('articleCtaText')}</p><a class="cta" href="${booking ? home + '#' + esc(booking.id) : esc('https://wa.me/' + c.settings.whatsapp)}">${U('articleBtn')}</a></aside></div></div></div></article>
 ${next.length ? `<section class="s"><div class="wrap"><div class="head"><h2>${U('more')}</h2></div>${cards(c, lang, next, pre, '../', P)}</div></section>` : ''}`;
 }
@@ -159,11 +163,11 @@ export function jsonLd(c, lang, site) {
   const org = site + '#org', S = c.settings, teacher = by('teacher'), faq = secs.filter(s => s.type === 'faq').flatMap(s => s.items || []);
   const tel = '+' + String(S.whatsapp).replace(/\D/g, '');
   const g = [
-    { '@type': 'EducationalOrganization', '@id': org, name: P(S.name), alternateName: 'Volcano Music Academy', slogan: P(S.tagline), url: site, logo: site + 'assets/icon-512.png', image: site + 'assets/og-' + lang + '.jpg', description: P(c.seo.llmsSummary), telephone: tel, email: S.email || undefined, areaServed: { '@type': 'Country', name: 'Egypt' }, knowsAbout: ['Violin', 'Violin lessons', 'تعليم الكمانجا'], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: tel, availableLanguage: ['ar', 'en'] }, sameAs: (S.socials || []).map(x => x.url).filter(Boolean) },
+    { '@type': 'EducationalOrganization', '@id': org, name: P(S.name), alternateName: 'Volcano Music Academy', slogan: P(S.tagline), url: site, logo: site + 'assets/icon-512.png', image: site + 'assets/og-' + lang + '.jpg', description: P(c.seo.llmsSummary), telephone: tel, email: S.email || undefined, areaServed: { '@type': 'Country', name: 'Egypt' }, knowsAbout: ['Violin', 'Violin lessons', 'تعليم الكمانجا', 'كورسات كمانجا'], contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: tel, availableLanguage: ['ar', 'en'] }, sameAs: (S.socials || []).map(x => x.url).filter(Boolean) },
     { '@type': 'WebSite', '@id': site + '#web', url: site, name: P(S.name), inLanguage: ['ar-EG', 'en'], publisher: { '@id': org } },
     { '@type': 'WebPage', '@id': url + '#page', url, name: P(c.seo.title), description: P(c.seo.description), inLanguage: lang === 'ar' ? 'ar-EG' : 'en', isPartOf: { '@id': site + '#web' }, about: { '@id': org }, speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.is-hero .tx p', '.faqs'] } },
     ...(by('courses') || by('booking') ? (c.courses || []).filter(p => p.visible !== false).map(p => ({
-      '@type': 'Course', '@id': url + '#course-' + p.id, name: (lang === 'ar' ? 'حصص كمانجا ' : 'Violin lessons: ') + P(p.name), description: P(p.line) + ' ' + (p.points || []).map(P).join(lang === 'ar' ? '، ' : ', ') + '.', provider: { '@id': org }, inLanguage: 'ar',
+      '@type': 'Course', '@id': url + '#course-' + p.id, name: (lang === 'ar' ? 'كورس كمانجا ' : 'Violin course: ') + P(p.name), description: P(p.line) + ' ' + (p.points || []).map(P).join(lang === 'ar' ? '، ' : ', ') + '.', provider: { '@id': org }, inLanguage: 'ar',
       offers: { '@type': 'Offer', category: 'Paid', price: Number(p.price), priceCurrency: 'EGP', url: url + '#' + ((by('booking') || by('courses')).id) },
       hasCourseInstance: { '@type': 'CourseInstance', courseWorkload: `PT${Math.round(p.sessions * p.minutes)}M`, maximumAttendeeCapacity: Number(p.seats) || undefined }
     })) : []),

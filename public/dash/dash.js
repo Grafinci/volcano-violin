@@ -123,7 +123,7 @@ const V = {
 
   content() { editor('محتوى الموقع', el => sections(el)); },
   courses() { editor('الكورسات والأسعار', el => { const b = document.createElement('div'); el.append(b); arr(b, C, 'courses', 'courses', true); }, 'prices'); },
-  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. المقال الجديد بيبدأ مخفي: اضغط العين عشان يظهر، وبعدها انشر. افتح أي مقال وهتشوفه كامل في المعاينة.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
+  articles() { C.articles ||= []; editor('المقالات', el => { const n = document.createElement('p'); n.className = 'm'; n.style.marginBottom = '14px'; n.textContent = 'في نص المقال: ## قبل العنوان، - قبل النقطة، 1. للخطوات، **كلمة** للخط التقيل، و | بين خانات الجدول. والصورة في سطر لوحدها: ![وصف الصورة](assets/اسم-الصورة.webp). المقال الجديد بيبدأ مخفي: اضغط العين عشان يظهر، وبعدها انشر. افتح أي مقال وهتشوفه كامل في المعاينة.'; const b = document.createElement('div'); el.append(n, b); arr(b, C, 'articles', 'articles', true); }, C.sections.find(s => s.type === 'articles')?.id); },
   theme() {
     editor('الشكل', el => {
       const t = C.theme, box = document.createElement('div'); box.className = 'box'; el.append(box);

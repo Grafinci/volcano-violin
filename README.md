@@ -15,3 +15,6 @@ https://volcano-academy.com: Arabic (`/`), English (`/en/`), articles (`/blog/`)
 - After each publish the Worker tells Bing and others about the pages through IndexNow.
 
 Photos, all Unsplash licence: [Roberto Delfanti](https://unsplash.com/photos/brown-violin-with-white-background-M6-6v-vZhHc) (day), [Michelen Studios](https://unsplash.com/photos/brown-violin-with-black-background-Do1EdrDi1ac) (night), Ani Adigyozalyan, Kit, Xingchen Yan, Circe Denyer, Joel Timothy, Raymond Petrik, Ria Nurul Kamariah, ethan, The Met, Johanna Vogt, Natalie Kinnear, Baher Khairy, Imre Zsolt. Font: Alexandria (OFL).
+
+## Pictures for Google Images
+`python test/posters.py` draws Volcano's own posters and charts (no prices on them) into `public/assets/` and JPG copies into `Social/Violin Posters`. In an article, a line like `![description](assets/name.webp)` shows a picture. `sitemap.xml` lists every page's pictures.

@@ -107,6 +107,7 @@ fieldset{border:0;padding:0;min-width:0}
 .prose>:is(ul,ol){margin-top:.8em;padding-inline-start:1.4em;list-style:disc}.prose>ol{list-style:decimal}.prose>:is(ul,ol) li{padding-block:3px;padding-inline-start:6px}.prose li::marker{color:var(--m)}
 .prose a:not(.cta){text-decoration-thickness:1px;text-underline-offset:.35em}
 .tbl{overflow-x:auto;margin-block:1.5em}.tbl table{border-collapse:collapse;width:100%}.tbl :is(th,td){text-align:start;padding-block:12px;padding-inline:0 14px;border-bottom:1px solid var(--hl);font-weight:300}.tbl thead :is(th,td){color:var(--m);border-color:var(--m)}.tbl tbody th{font-weight:400}
+.prose figure{margin:2em 0}.prose figure img{display:block;width:100%;max-width:30rem;height:auto;border-radius:calc(var(--r)*.25)}
 .a-cta{margin-top:60px;padding-top:30px;border-top:1px solid var(--hl)}.prose .a-cta h2{margin:0}.a-cta p{color:var(--m);margin:4px 0 22px}
 
 footer{border-top:1px solid var(--hl);padding-block:44px 110px;color:var(--m);font-size:1rem}footer .wrap{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}.f-links{display:flex;gap:4px 26px;flex-wrap:wrap}.f-links a{text-decoration:none;padding-block:6px}.f-links a:hover{color:var(--c)}
